@@ -1,0 +1,33 @@
+{
+  "id": 17,
+  "name": "乌龟",
+  "aha": "龟壳没露出来之前,壳上花纹的颜色一个都别放。",
+  "palette": {"u":"#4f8fe0","s":"#8ecdf0","g":"#6cbf5a","G":"#3f8f4f","k":"#4a3b3b","n":"#a8703f","o":"#f28c38","y":"#ffc93c"},
+  "art": [
+    "uuuuuuuuuuuuuuuuuuuuuuuuu",
+    "uuuuuuuukkkkgkkkkuuuuuuuu",
+    "uuuuuukkskgggggkskkuuuuuu",
+    "uuuuukssskgkgkgkssskuuuuu",
+    "uuuuksssskgggggksssskuuuu",
+    "uuukkkkskGGGGGGGkskkkkuuu",
+    "uukggggkGGnnonnGGkggggkuu",
+    "uugggggGnnnooonnnGggggguu",
+    "ukggggGGnnnoyonnnGGggggku",
+    "ukkgggGoonnooonnooGgggkku",
+    "ukskkGnoyonnonnoyonGkksku",
+    "uksskGnooonooonooonGkssku",
+    "uksskGnnnnooyoonnnnGkssku",
+    "uksskGnnnnoyyyonnnnGkssku",
+    "uksskGnoonooyoonoonGkssku",
+    "uksskGnoyonooonoyonGkssku",
+    "uksskGGooonnnnnoooGGkssku",
+    "uukkggGnonnooonnonGggkkuu",
+    "uukgggGGnnnoyonnnGGgggkuu",
+    "uuuggggGGnnooonnGGgggguuu",
+    "uuuggggkGGGnnnGGGkgggguuu",
+    "uuuukkkskkGGGGGkkskkkuuuu",
+    "uuuuukkssskkgkkssskkuuuuu",
+    "uuuuuuukksskgksskkuuuuuuu",
+    "uuuuuuuuukssksskuuuuuuuuu"
+  ]
+}

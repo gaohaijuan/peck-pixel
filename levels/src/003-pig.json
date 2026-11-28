@@ -1,0 +1,31 @@
+{
+  "id": 3,
+  "name": "小猪",
+  "aha": "看一眼后两排:哪一列下面压着马上要用的颜色,就先挖哪一列。",
+  "palette": {"s":"#8ecdf0","g":"#6cbf5a","p":"#f59bb4","m":"#d6408f","k":"#4a3b3b","w":"#fff7e8","y":"#ffc93c"},
+  "art": [
+    "sssssssssssssssssssssss",
+    "sssssssssssssssssssssss",
+    "sssskkkssssssssskkkssss",
+    "ssskpppkkssssskkpppksss",
+    "ssskpmpppkkkkkpppmpksss",
+    "ssskpmmmpppppppmmmpksss",
+    "ssskpmmmwwwppppmmmpksss",
+    "ssskppmwppppppppmppksss",
+    "ssskpppppppppppppppksss",
+    "sskpppwkpppppppwkpppkss",
+    "sskpppkkpppppppkkpppkss",
+    "sskpppppppppppppppppkss",
+    "sskpppppmmmmmmmpppppkss",
+    "sskmmpppmkmmmkmpppmmkss",
+    "sskmmpppmkmmmkmpppmmkss",
+    "ssskpppppmmmmmpppppksss",
+    "sssskppppkpppkppppkssss",
+    "ssssskppppkkkppppksssss",
+    "sssssskkpppppppkkssssss",
+    "kkkkkkkkkkkkkkkkkkkkkkk",
+    "ggggggwgggggggggwgggggg",
+    "ggyggggggggyggggggggygg",
+    "ggggggggggggggggggggggg"
+  ]
+}

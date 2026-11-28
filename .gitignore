@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-wx/
+.playwright-mcp/
+*.log
+levels/preview.png

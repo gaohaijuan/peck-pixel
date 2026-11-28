@@ -1,0 +1,32 @@
+{
+  "id": 11,
+  "name": "小房子",
+  "aha": "连体盒要两个空窝:两半都到前排之前,先别把窝塞满。",
+  "palette": {"s":"#8ecdf0","y":"#ffc93c","n":"#a8703f","c":"#f0d08c","r":"#e8554e","k":"#4a3b3b","g":"#6cbf5a","w":"#fff7e8","u":"#4f8fe0"},
+  "art": [
+    "ssssssssssssssssssssksss",
+    "sssssssssssssssssskkykks",
+    "ssssskksssssssssskyyyyyk",
+    "ssssknnksskkkkssskyyyyyk",
+    "ssssknnkskrrrrksskyyyyyk",
+    "ssssknnkkrrrrrrkskyyyyyk",
+    "ssssknnkrrrrrrrrkskkykks",
+    "ssssknnrrrrwwrrrrkssksss",
+    "ssssknrrrrwwwwrrrrksssss",
+    "sssskrrrrrrwwrrrrrrkssss",
+    "sskkrrrrrrrrrrrrrrrrkkss",
+    "skrrrrrrrrrrrrrrrrrrrrks",
+    "sskkkcccccccccccccckkkss",
+    "sssskcwuwccccccwuwckssss",
+    "sssskcuuuccccccuuuckssss",
+    "sssskcwuwcnnnncwuwckssss",
+    "sssskcccccnnnnccccckssss",
+    "sssskcccccnnynccccckssss",
+    "sssskcccccnnnnccccckssss",
+    "sssskcccccnnnnccccckssss",
+    "gggggggggggggggggggggggg",
+    "ggygggggggggggggyggwgggg",
+    "ggggwgggyggggggggggggygg",
+    "gggggggggggggggggggggggg"
+  ]
+}

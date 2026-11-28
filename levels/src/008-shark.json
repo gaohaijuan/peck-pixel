@@ -1,0 +1,30 @@
+{
+  "id": 8,
+  "name": "鲨鱼",
+  "aha": "窝里已经等着两个盒子时,不要再去碰问号盒那一列。",
+  "palette": {"u":"#4f8fe0","c":"#f0d08c","g":"#6cbf5a","a":"#5fd3e0","k":"#4a3b3b","t":"#2a9d8f","w":"#fff7e8","r":"#e8554e","p":"#f59bb4"},
+  "art": [
+    "uuuuuuuuuuuuuuuuuuuuuuuuuu",
+    "uuuuwuuuuuuuuukuuuuuuuwuuu",
+    "uuuuuuuuuuuuukakuuuuuuuuuu",
+    "uuuwuuuuuuukkaakuuuuwuuuuu",
+    "uuuuuuuuukkattakuuuuuuuuuu",
+    "uuuuuukkkaaaatakuuuuuuuuku",
+    "uuuukkaaaaaaaaaakkuuuuukak",
+    "uuukaaaaaaaaaaaaaakuuukaak",
+    "uukakaaaakaaaaaaaaakuuktak",
+    "uukakaaaakaaaatataaakkttak",
+    "ukppaaaaaappaatataaaaattak",
+    "ukppwrwwrwwpaatataaaaattak",
+    "uukwwrrrrwwwaaaaaaaaaattak",
+    "uukwwwwwwwwwwaaaaaakkkatak",
+    "ukgkwwwwwwwwaaaaaakuuukaak",
+    "ukgkkkwwwwtttaaakkuuukggak",
+    "ukggkukkkaatakkkuuuuukggku",
+    "ukggkuuuukktkuuuuuuuukggku",
+    "ukggkuuuuukakuuuuuuuukggku",
+    "cckkccccccckcccccccccckkcc",
+    "cccccccccccccccccccccccccc",
+    "cccccccccccccccccccccccccc"
+  ]
+}

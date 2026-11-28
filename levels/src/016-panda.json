@@ -1,0 +1,33 @@
+{
+  "id": 16,
+  "name": "熊猫画家",
+  "aha": "问号盒和连体盒在同一列时,先处理另外几列,给它们留出两个空窝。",
+  "palette": {"m":"#9fe0c8","k":"#4a3b3b","w":"#fff7e8","p":"#f59bb4","g":"#6cbf5a","n":"#a8703f","u":"#4f8fe0","c":"#f0d08c","r":"#e8554e","y":"#ffc93c"},
+  "art": [
+    "mmmmmmmmmmmmmmmmmmmmmmmmm",
+    "mmmmmmmmmmmmmmmmmmmmmmmmm",
+    "mmmmkkkmmkkkkkkmmkkkmmmmm",
+    "mmmkkkkkkwwwwwwkkkkkkmmmm",
+    "mmmkkkkwwwwwwwwwwkkkkmmmm",
+    "mmmkkkwwwwwwwwwwwwkkkmmmm",
+    "mmmmkwwwwwwwwwwwwwwkmmmmm",
+    "mmmkwwwwkwwwwwwkwwwwkmmmm",
+    "mmmkwwwkwkwwwwkwkwwwkmmmm",
+    "mumkwwwkkkwwwwkkkwwwkmmmm",
+    "uuukwwwkkkwwwwkkkwwwkmmmm",
+    "uuukwppwkwwkkwwkwppwkmmmm",
+    "mummkppwwwkwwkwwwppkmmmmm",
+    "mnmmmkwwwwwwwwwwwwkmmmmmm",
+    "mnmmmkkwwwwwwwwwwkkmmmmmm",
+    "mnmmkkkkggggggggkkkkmmmmm",
+    "mnmmkkkwwwwwwwwwwkkkmmmmm",
+    "mnmmkkkwwwwwwwwwwkrrcggmm",
+    "mnmmkkkwwwwwwwwwwkrrcggcm",
+    "mnmmmkwwwwwwwwwwwwccccccc",
+    "mnmmmmkwwwwwwwwwwkyycuucc",
+    "mnmmmmmkkkkwwkkkkmyycuucm",
+    "mmmmmmmkkkkwwkkkkmmccccmm",
+    "mmmmmmmkkkkwwkkkkmmmmmmmm",
+    "mmmmmmmmmmmkkmmmmmmmmmmmm"
+  ]
+}

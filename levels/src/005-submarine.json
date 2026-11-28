@@ -1,0 +1,33 @@
+{
+  "id": 5,
+  "name": "潜水艇",
+  "aha": "留一个空窝,专门用来接“挡路但暂时没用”的盒子。",
+  "palette": {"s":"#8ecdf0","w":"#fff7e8","u":"#4f8fe0","g":"#6cbf5a","y":"#ffc93c","v":"#9a77d6","k":"#4a3b3b","o":"#f28c38","p":"#f59bb4"},
+  "art": [
+    "wwwwwwwwwwwwwwwwwwwwwwwww",
+    "wwwwwwwwwwwkkkwwwwwwwwwww",
+    "wwwsswwwsskvvvkwwwsswwwss",
+    "sssssssssskvkkssssswsssss",
+    "sssssssskkkvkksssssssssss",
+    "ssssssskooooooksssssswsss",
+    "ssswssskyyyyyykssssssssss",
+    "ssssssskyyyyyykksssssssss",
+    "ssssskkyyyyyyyyykksssksss",
+    "sswskyyyyyyyyyyyyykskvkss",
+    "ssskyyvvvvyyyyvvyyykkvkss",
+    "sskywvppppvyyvvvvyyyvvvks",
+    "sskyyvpwwpvyyvwwvyyyvvvks",
+    "sskyyvppppvyyvvvvyyyvvvks",
+    "sskyyyvvvvyyyyvvyyyykvkss",
+    "ssskoooooooooooooookkvkss",
+    "sksskoooooooooooooksskgks",
+    "kgksskkoooooooookkssskgks",
+    "kgksssskkkkkkkkkssssskggk",
+    "kggkssuuusssuuusssuuukggk",
+    "kggkuuuuuuuuuuuuuuuuukggk",
+    "kggkuuuuuuuuuuuuuuuuukggk",
+    "kggkuuuuuuuuuuuuuuuuukggk",
+    "ukkuuuuuuuuuuuuuuuuuuukku",
+    "uuuuuuuuuuuuuuuuuuuuuuuuu"
+  ]
+}

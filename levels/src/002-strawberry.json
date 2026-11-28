@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "name": "草莓",
+  "aha": "红色要等黑边搬走才露出来:现在搬不了的颜色先别放,它会一直占着窝。",
+  "palette": {"p":"#f59bb4","r":"#e8554e","d":"#a83236","G":"#3f8f4f","l":"#b5e06a","k":"#4a3b3b","y":"#ffc93c","w":"#fff7e8"},
+  "art": [
+    "ppppppppppkkpppppppppp",
+    "pppppppppkGGkppppppwpp",
+    "pppppppppklGkpppppwwwp",
+    "ppppppkkkklGkkkkpwwwww",
+    "pppppkGGGGlGGGGGkpwwwp",
+    "ppppkGGllllllllGGkpwpp",
+    "pppppklGGGlGGGGlkppppp",
+    "ppppkrlrrrlGdddldkpppp",
+    "pppkrrGrrrrrrddGddkppp",
+    "pppkrrrrrrrrrdddddkppp",
+    "pppkrryrrrrrrrydddkppp",
+    "pppkrrrrrryrrrddddkppp",
+    "pppkrrrrrrrrrrrdddkppp",
+    "pppkryrryrrryrryddkppp",
+    "ppppkrrrrrrrrrrddkpppp",
+    "ppyppkrrrryrrrrrkppppp",
+    "pyyyppkkrrrrrykkpppppp",
+    "yyyyyppkrrrrrrkppppppp",
+    "pyyyppppkryrrkpppppppp",
+    "ppyppppppkrrkppppppppp",
+    "ppppppppppkkpppppppppp",
+    "pppppppppppppppppppppp"
+  ]
+}

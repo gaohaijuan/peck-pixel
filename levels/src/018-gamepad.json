@@ -1,0 +1,32 @@
+{
+  "id": 18,
+  "name": "游戏手柄",
+  "aha": "同一种颜色分在好几个地方(手柄两头都是粉色):看清楚是哪一头先露出来,再放这个颜色。",
+  "palette": {"l":"#9fe0c8","c":"#f0d08c","w":"#fff7e8","p":"#f59bb4","v":"#5b3d8f","u":"#4f8fe0","m":"#d6408f","y":"#ffc93c","r":"#e8554e"},
+  "art": [
+    "llllllllllllllllllllllllllllll",
+    "llllllllllllllllllllllllllllll",
+    "llccccccccccccccccccccccccccll",
+    "llccccccccccccccccccccccccccll",
+    "llccccvvvvvvvvvvvvvvvvvvccccll",
+    "llccvvuuuummmmmmmmmmuuuuvvvcll",
+    "llcvuuwuuuuuuuuuuuuuuuuyuuuvll",
+    "llvuwwuwwwwwwwwwwwwwwwyyywwuvl",
+    "lvuwwwuwwwwwwvvwvvwwwwwywwruvl",
+    "lvuwuuuuuwwwwwwwwwwwwwwwwrrrul",
+    "lvuwwpupwwwwwwwwwwwwwwpppprwwl",
+    "lvuwppuppwwwwwwwwwwwwppupppwul",
+    "lvupppppppvvvwwwwwvvwppupppuvl",
+    "llvuppmpppvuvwwwwvvvvppmmppuvl",
+    "lvupmmmmmpvvvuuuuuvvppmmmmpuvl",
+    "lvupmmmmmpuvvvvvvvvvummmmmmuvl",
+    "lvupmmmmmpuvcccccccvummmmmmuvl",
+    "llvummmmmuvccccccccvummmmmmuvl",
+    "llvummmmmuvcccccccccvummmmuvll",
+    "llcvummmuvccccccccccvummmmuvll",
+    "llccvuuuvccccccccccccvuuuuvcll",
+    "llcccvvvccccccccccccccvvvvccll",
+    "llllllllllllllllllllllllllllll",
+    "llllllllllllllllllllllllllllll"
+  ]
+}

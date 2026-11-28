@@ -1,0 +1,26 @@
+{
+  "id": 1,
+  "name": "爱心",
+  "aha": "外面露着什么颜色,就先放什么颜色。",
+  "palette": {"s":"#8ecdf0","r":"#e8554e","k":"#4a3b3b","w":"#fff7e8"},
+  "art": [
+    "ssssssssssssssssss",
+    "ssssssssssssssssss",
+    "sssskkkksskkkkssss",
+    "ssskrrrrkkrrrrksss",
+    "sskrwwwrrrrrrrrkss",
+    "skrwwwrrrrrrrrrrks",
+    "skrwwrrrrrrrrrrrks",
+    "skrwwrrrrrrrrrrrks",
+    "skrrrrrrrrrrrrrrks",
+    "sskrrrrrrrrrrrrkss",
+    "ssskrrrrrrrrrrksss",
+    "sssskrrrrrrrrkssss",
+    "ssssskrrrrrrksssss",
+    "sssssskrrrrkssssss",
+    "ssssssskrrksssssss",
+    "ssssssskrrksssssss",
+    "sssssssskkssssssss",
+    "ssssssssssssssssss"
+  ]
+}

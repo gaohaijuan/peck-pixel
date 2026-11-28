@@ -1,0 +1,33 @@
+{
+  "id": 9,
+  "name": "煎蛋",
+  "aha": "从锅边往里一层一层来:锅底没露出来之前,蛋白和蛋黄的盒子都只会占窝。",
+  "palette": {"s":"#8ecdf0","k":"#4a3b3b","n":"#a8703f","a":"#6b7280","w":"#fff7e8","y":"#ffc93c","o":"#f28c38","r":"#e8554e","p":"#f59bb4"},
+  "art": [
+    "sssssssssssssssssssssssss",
+    "sssssssssssssssssssssssss",
+    "sssssssssssssssssssssssss",
+    "ssssssskkkkkkkkssssssssss",
+    "ssssskkkkaaaakkkkssssssss",
+    "sssskkaaaaaaaaaakksssssss",
+    "ssskkaaaaaaaaaaaakkssssss",
+    "sskkaawwwwwaaaaaaakksssss",
+    "sskaawwwwwwwaaarpraksssss",
+    "skkawwwwyywwwaarprakkssss",
+    "skkawwwwooywwaapprakkkkkk",
+    "skawwwyooooywwarpraaknnnn",
+    "skaawwyooooywwarpraaknnnn",
+    "skawwwwyooywwwwrppaaknnnn",
+    "skawwwwwyywwwwwrpraakkkkk",
+    "skkawwwwwwwwwwwrprakkssss",
+    "skkaawwwwwwwwwapprakkssss",
+    "sskaaaaaawwwaaarpraksssss",
+    "sskkaaaaaaaaaaaaaakksssss",
+    "ssskkaaaaaaaaaaaakkssssss",
+    "sssskkaaaaaaaaaakksssssss",
+    "ssssskkkkaaaakkkkssssssss",
+    "ssssssskkkkkkkkssssssssss",
+    "sssssssssssssssssssssssss",
+    "sssssssssssssssssssssssss"
+  ]
+}
