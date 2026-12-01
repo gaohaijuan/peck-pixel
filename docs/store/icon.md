@@ -41,4 +41,4 @@
 
 - c2_1:手边的空格最清楚;合成时缩到 90%,领头那只离左边约 10%。
 - c2_2:构图最接近原 c,手边的空格大半被黄方糖挡住;AI 图在草莓左上角留下两块碎屑，用 `feature.mjs` 的 `patch` 参数以背景色盖掉了。
-- 交付到 Windows `E:\work\peck-pixel-builds\store\`:`antparade-feature-1024x500-c2_{1,2}.png`、`antparade-play-icon-512.png`。
+- 交付到 Windows `C:\work\peck-pixel-builds\store\`:`antparade-feature-1024x500-c2_{1,2}.png`、`antparade-play-icon-512.png`。
