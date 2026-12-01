@@ -1,6 +1,6 @@
 {
   "name": "peck-pixel",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "private": true,
   "type": "module",
   "description": "糖画小蚂蚁(暂定名)— 像素画颜色排序解谜小游戏",
