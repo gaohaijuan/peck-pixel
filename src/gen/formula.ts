@@ -46,6 +46,8 @@ export const F = {
   randomFloor: 0.02,
   /** 画的边长(宽、高里较大的那个):sideMin + sideGain × (d/100) ^ sidePow。2026-11-29 参考竞品放大到 26–34 */
   sideMin: 26,
+  /** 教学关(d < 10,现在只有第 1 关)的边长:画小、块少，几盒就搬完(12-01 用户:第一关只为教学，不能 118 只一盒排半天) */
+  tutorialSide: 16,
   sideGain: 8,
   sidePow: 0.6,
   /** 实际边长允许和公式差几格(2026-12-01 曲线放缓后 2 → 3,原有的画不用改尺寸) */
@@ -125,7 +127,7 @@ export function mindlessCaps(d: number): { random: number; rote: number } {
 
 /** 这个难度的画该多大、至少几种颜色 */
 export function artSpec(d: number): { side: number; cellsMin: number; cellsMax: number; colorsMin: number } {
-  const side = Math.round(F.sideMin + F.sideGain * (d / 100) ** F.sidePow);
+  const side = d < 10 ? F.tutorialSide : Math.round(F.sideMin + F.sideGain * (d / 100) ** F.sidePow);
   return {
     side,
     cellsMin: Math.round(side * side * F.cellsMinRatio),

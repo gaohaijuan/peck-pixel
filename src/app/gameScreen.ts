@@ -1254,7 +1254,13 @@ export class GameScreen {
   private tutorCache = { picks: -1, col: -1 };
   private tutorCol(): number {
     if (this.tutorCache.picks !== this.game.picks) {
-      this.tutorCache = { picks: this.game.picks, col: lookaheadPick(this.game, new Rng(1)) };
+      const g = this.game;
+      let col = lookaheadPick(g, new Rng(1));
+      // 新手引导只指“点下去马上有蚂蚁去搬”的颜色:推演机器人有时会先把里面的颜色放进窝里等着(策略上没错),
+      // 新玩家点了却看不到动静(12-01 第 1 关加木框后真机发现:箭头指着木框里面的天蓝盒)
+      const now = g.legalPicks().filter((c) => !g.tray[c][0].hidden && g.board.avail[g.tray[c][0].c] > 0);
+      if (now.length && !now.includes(col)) col = now[0];
+      this.tutorCache = { picks: g.picks, col };
     }
     return this.tutorCache.col;
   }
