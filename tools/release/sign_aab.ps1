@@ -5,11 +5,11 @@ param(
     [Parameter(Mandatory = $true)][string]$Unsigned,
     [Parameter(Mandatory = $true)][string]$Version,
     [Parameter(Mandatory = $true)][int]$Code,
-    [string]$Out = 'E:\work\peck-pixel-builds',
-    [string]$Vault = 'E:\Vault\TengdaGames-PlayUpload\com.tengdagames.antparade',
+    [string]$Out = 'C:\work\peck-pixel-builds',
+    [string]$Vault = 'C:\Vault\TengdaGames-PlayUpload\com.tengdagames.antparade',
     [string]$Alias = 'antparade-upload',
-    [string]$Jdk = 'E:\work\android\jdk\jdk-17.0.21+9',
-    [string]$Bundletool = 'E:\work\android\tools\bundletool-all-1.18.3.jar'
+    [string]$Jdk = 'C:\work\android\jdk\jdk-17.0.21+9',
+    [string]$Bundletool = 'C:\work\android\tools\bundletool-all-1.18.3.jar'
 )
 $ErrorActionPreference = 'Stop'
 $keytool = Join-Path $Jdk 'bin\keytool.exe'; $jarsigner = Join-Path $Jdk 'bin\jarsigner.exe'; $java = Join-Path $Jdk 'bin\java.exe'

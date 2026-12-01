@@ -2,8 +2,8 @@
 # 上传密钥放仓库外保险库,密码随机生成、只以 DPAPI(当前 Windows 用户)加密保存,
 # 不打印、不进日志、不进仓库、不发给任何人。已存在就拒绝,避免覆盖 Play 已登记的证书。
 param(
-    [string]$Vault = 'E:\Vault\TengdaGames-PlayUpload\com.tengdagames.antparade',
-    [string]$Jdk = 'E:\work\android\jdk\jdk-17.0.21+9',
+    [string]$Vault = 'C:\Vault\TengdaGames-PlayUpload\com.tengdagames.antparade',
+    [string]$Jdk = 'C:\work\android\jdk\jdk-17.0.21+9',
     [string]$Alias = 'antparade-upload'
 )
 $ErrorActionPreference = 'Stop'
