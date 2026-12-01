@@ -8,16 +8,34 @@ export type Mechanic = 'mystery' | 'chain' | 'ice';
 
 /** 公式里的全部常数。上线后拿真人数据回来校准的就是这一张表。 */
 export const F = {
-  /** 基线:第 2 关的难度值、最多再涨多少、涨得多快(每过 tau 关,剩下的涨幅吃掉 63%) */
-  base0: 25,
-  baseGain: 58,
-  tau: 15,
-  /** 波浪:按 关卡号 % 5 取。逢 5、10、15…是难关(+20),难关后面一关放松(−10),然后一关一关往上爬 */
-  wave: [20, -10, -3, 3, 9],
+  /**
+   * 通关率曲线(2026-12-01 按 game-tuner 体检放缓,大总管定的目标;以谨慎型 = 随手玩、每关最多试 8 次为准):
+   *   第 1 关人人能过;第 2–5 关从 open0 每关降 openStep(≥70%);
+   *   第 6–11 关按 early 表(50–65%,机关教学关 6、11 ≥ 50%);
+   *   第 12 关起每 5 关一轮:逢 5 的倍数是难关(hard,15–25%;第 25、30 关是超难 superHard,≥10%),
+   *   难关后一关喘口气(relief ≥ 50%,第 21 关冰块教学关也在这个位置),其余三关是常规关(35–50%),
+   *   常规关的基准从 normal0 慢慢降到 normal0 − normalDrop(第 30 关),一轮里依次 +2、0、−3 个点。
+   */
+  open0: 0.85,
+  openStep: 0.05,
+  early: { 6: 0.62, 7: 0.6, 8: 0.56, 9: 0.53, 10: 0.5, 11: 0.56 } as Record<number, number>,
+  normal0: 0.47,
+  normalDrop: 0.08,
+  normalWave: { 2: 0.02, 3: 0, 4: -0.03 } as Record<number, number>,
+  relief: 0.55,
+  hard: { 15: 0.22, 20: 0.21, 25: 0.14, 30: 0.13 } as Record<number, number>,
+  /**
+   * 按 game-tuner 复测逐关微调的目标(覆盖上面的曲线)。验收允许 ±8 个难度值,比大总管定的区间宽,
+   * 体检落在区间外的关把目标往区间中间挪,只重排这几关。2026-12-01:9、10 偏难(调了两轮),15 偏易,21 差一点到 50%,29 偏难。
+   */
+  tuned: { 9: 0.6, 10: 0.62, 15: 0.2, 21: 0.58, 29: 0.42 } as Record<number, number>,
+  /** 第 30 关以后的难关(还没有这些关;以后加关时再按体检定) */
+  hardLater: 0.2,
+  /** 难关的输法:谨慎型输掉的局里,在搬完 earlyAt 之前就堵死的不能超过 earlyMax(要让玩家输在后半程,差一点就过) */
+  earlyAt: 0.35,
+  earlyMax: 0.7,
   /** 难度值上限 */
   dMax: 95,
-  /** 机关教学关(第一次出现某个机关)的难度值上限:人人能过,心思放在看懂机关上 */
-  introCap: 35,
   /** 难度值 → 谨慎型机器人通关率:(1 − d/100) ^ gamma */
   gamma: 1.5,
   /** 实测难度值和目标差多少以内算合格 */
@@ -26,12 +44,16 @@ export const F = {
   randomRatio: 0.4,
   /** 乱点上限最低不低于这个数:只打 200 局,1% 以下量不准 */
   randomFloor: 0.02,
-  /** 画的边长:sideMin + sideGain × (d/100) ^ sidePow */
-  sideMin: 18,
-  sideGain: 10,
+  /** 画的边长(宽、高里较大的那个):sideMin + sideGain × (d/100) ^ sidePow。2026-11-29 参考竞品放大到 26–34 */
+  sideMin: 26,
+  sideGain: 8,
   sidePow: 0.6,
-  /** 画的格子数允许偏离 边长² 的比例 */
-  cellsTol: 0.2,
+  /** 实际边长允许和公式差几格(2026-12-01 曲线放缓后 2 → 3,原有的画不用改尺寸) */
+  sideTol: 3,
+  /** 格子数占 边长² 的比例要在这个范围里。上限 1.1:手画的关卡可以铺满整块底色(docs/art/level-art-standard.md 第 5 条);
+   *  加了天蓝底 + 木框的关(12-01 用户定)比画大一圈，边长在容差内时格数会略超 边长² */
+  cellsMinRatio: 0.4,
+  cellsMaxRatio: 1.1,
 } as const;
 
 /** 每 5 关一段。段内用哪些机关:单个机关先练 5 关,再出下一个,然后两两融合(用户定的编排节奏) */
@@ -57,17 +79,27 @@ export function mechanicsOf(n: number): { mechanics: Mechanic[]; intro?: Mechani
   return { mechanics, intro: mechanics.find((m) => !before.has(m)) };
 }
 
+/** 第 n 关的目标通关率(谨慎型机器人),见 F 里的曲线说明 */
+export function targetRateOf(n: number): number {
+  if (n <= 1) return 1;
+  if (F.tuned[n] !== undefined) return F.tuned[n];
+  if (n <= 5) return F.open0 - F.openStep * (n - 2);
+  if (n <= 11) return F.early[n];
+  const p = n % 5;
+  if (p === 0) return F.hard[n] ?? F.hardLater;
+  if (p === 1) return F.relief;
+  return F.normal0 - F.normalDrop * Math.min(1, (n - 12) / 18) + F.normalWave[p];
+}
+
+/** 第 n 关是不是难关(逢 5 的倍数,从第 15 关起) */
+export const isHardLevel = (n: number): boolean => n >= 15 && n % 5 === 0;
+
 /**
- * 第 n 关的难度值 d(0–95,整数)。
- *   d(1) = 0
- *   d(n) = base0 + baseGain × (1 − e^(−(n−2)/tau)) + wave[n % 5]      (n ≥ 2)
- *   机关教学关不超过 introCap
+ * 第 n 关的难度值 d(0–95,整数):由目标通关率反推,d = 100 × (1 − 通关率^(1/gamma))。
+ * 难度值决定画多大、几种颜色、盒子多碎、机关几个(下面几个函数),和档位。
  */
 export function levelDifficulty(n: number): number {
-  if (n <= 1) return 0;
-  let d = F.base0 + F.baseGain * (1 - Math.exp(-(n - 2) / F.tau)) + F.wave[n % 5];
-  if (mechanicsOf(n).intro) d = Math.min(d, F.introCap);
-  return Math.round(clamp(d, 0, F.dMax));
+  return Math.round(clamp(measuredDifficulty(targetRateOf(n)), 0, F.dMax));
 }
 
 /** 难度值 d 对应的目标:谨慎型机器人(只放马上能搬的颜色)的通关率 */
@@ -96,8 +128,8 @@ export function artSpec(d: number): { side: number; cellsMin: number; cellsMax: 
   const side = Math.round(F.sideMin + F.sideGain * (d / 100) ** F.sidePow);
   return {
     side,
-    cellsMin: Math.round(side * side * (1 - F.cellsTol)),
-    cellsMax: Math.round(side * side * (1 + F.cellsTol)),
+    cellsMin: Math.round(side * side * F.cellsMinRatio),
+    cellsMax: Math.round(side * side * F.cellsMaxRatio),
     // 颜色不够多的画怎么排都难不起来(5 个窝正好一种颜色放一个)
     colorsMin: Math.min(10, 4 + Math.floor(d / 15)),
   };

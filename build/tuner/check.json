@@ -1,0 +1,1024 @@
+[
+ {
+  "id": 1,
+  "n": 1,
+  "name": "草莓",
+  "role": "learn",
+  "group": "basic",
+  "mechanics": [],
+  "difficulty": 0,
+  "tier": "入门",
+  "target": {
+   "casual": 0.9,
+   "expert": 0.1
+  },
+  "casual": 1.0,
+  "expert": 1.0,
+  "casualMoves": 8.0,
+  "casualSecs": 91.80020833333322,
+  "moves": 8.0,
+  "earlyLoss": 0.0,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 2,
+  "n": 2,
+  "name": "甜甜圈",
+  "role": "easy",
+  "group": "basic",
+  "mechanics": [],
+  "difficulty": 10,
+  "tier": "普通",
+  "target": {
+   "casual": 0.8538149682454624,
+   "expert": 0.1
+  },
+  "casual": 0.8375,
+  "expert": 1.0,
+  "casualMoves": 25.9375,
+  "casualSecs": 150.57785416666673,
+  "moves": 30.0,
+  "earlyLoss": 0.1625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 3,
+  "n": 3,
+  "name": "青蛙",
+  "role": "easy",
+  "group": "basic",
+  "mechanics": [],
+  "difficulty": 14,
+  "tier": "普通",
+  "target": {
+   "casual": 0.7975311906126306,
+   "expert": 0.1
+  },
+  "casual": 0.88375,
+  "expert": 0.99375,
+  "casualMoves": 28.19,
+  "casualSecs": 178.99014583333323,
+  "moves": 30.85,
+  "earlyLoss": 0.11625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 4,
+  "n": 4,
+  "name": "小房子",
+  "role": "easy",
+  "group": "basic",
+  "mechanics": [],
+  "difficulty": 17,
+  "tier": "普通",
+  "target": {
+   "casual": 0.7561659870689768,
+   "expert": 0.1
+  },
+  "casual": 0.7125,
+  "expert": 0.99375,
+  "casualMoves": 20.9625,
+  "casualSecs": 132.22883333333348,
+  "moves": 26.86875,
+  "earlyLoss": 0.2875,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 5,
+  "n": 5,
+  "name": "棒棒糖",
+  "role": "easy",
+  "group": "basic",
+  "mechanics": [],
+  "difficulty": 21,
+  "tier": "普通",
+  "target": {
+   "casual": 0.7021673589679316,
+   "expert": 0.1
+  },
+  "casual": 0.71125,
+  "expert": 0.93125,
+  "casualMoves": 21.88625,
+  "casualSecs": 143.55114583333332,
+  "moves": 26.5,
+  "earlyLoss": 0.28874999999999995,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 6,
+  "n": 6,
+  "name": "企鹅",
+  "role": "learn",
+  "group": "mystery",
+  "mechanics": [
+   "mystery"
+  ],
+  "difficulty": 27,
+  "tier": "普通",
+  "target": {
+   "casual": 0.6237122734081798,
+   "expert": 0.1
+  },
+  "casual": 0.66375,
+  "expert": 1.0,
+  "casualMoves": 17.1725,
+  "casualSecs": 105.8190833333333,
+  "moves": 23.0,
+  "earlyLoss": 0.33625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 7,
+  "n": 7,
+  "name": "猫头鹰",
+  "role": "normal",
+  "group": "mystery",
+  "mechanics": [
+   "mystery"
+  ],
+  "difficulty": 29,
+  "tier": "普通",
+  "target": {
+   "casual": 0.5982566338955214,
+   "expert": 0.1
+  },
+  "casual": 0.61875,
+  "expert": 1.0,
+  "casualMoves": 18.715,
+  "casualSecs": 105.74699999999993,
+  "moves": 26.0,
+  "earlyLoss": 0.33375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 8,
+  "n": 8,
+  "name": "披萨",
+  "role": "normal",
+  "group": "mystery",
+  "mechanics": [
+   "mystery"
+  ],
+  "difficulty": 32,
+  "tier": "普通",
+  "target": {
+   "casual": 0.5607423650840018,
+   "expert": 0.1
+  },
+  "casual": 0.53625,
+  "expert": 0.93125,
+  "casualMoves": 19.09125,
+  "casualSecs": 98.53091666666666,
+  "moves": 24.7625,
+  "earlyLoss": 0.445,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 9,
+  "n": 9,
+  "name": "煎蛋",
+  "role": "normal",
+  "group": "mystery",
+  "mechanics": [
+   "mystery"
+  ],
+  "difficulty": 29,
+  "tier": "普通",
+  "target": {
+   "casual": 0.5982566338955214,
+   "expert": 0.1
+  },
+  "casual": 0.5412499999999999,
+  "expert": 0.94375,
+  "casualMoves": 19.78625,
+  "casualSecs": 112.86414583333338,
+  "moves": 30.5375,
+  "earlyLoss": 0.45875,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 10,
+  "n": 10,
+  "name": "向日葵",
+  "role": "normal",
+  "group": "mystery",
+  "mechanics": [
+   "mystery"
+  ],
+  "difficulty": 27,
+  "tier": "普通",
+  "target": {
+   "casual": 0.6237122734081798,
+   "expert": 0.1
+  },
+  "casual": 0.63125,
+  "expert": 0.9875,
+  "casualMoves": 20.61375,
+  "casualSecs": 122.24049999999995,
+  "moves": 28.76875,
+  "earlyLoss": 0.36875,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 11,
+  "n": 11,
+  "name": "蜗牛",
+  "role": "learn",
+  "group": "chain",
+  "mechanics": [
+   "chain"
+  ],
+  "difficulty": 32,
+  "tier": "普通",
+  "target": {
+   "casual": 0.5607423650840018,
+   "expert": 0.1
+  },
+  "casual": 0.57625,
+  "expert": 0.8625,
+  "casualMoves": 19.125,
+  "casualSecs": 102.1297083333333,
+  "moves": 24.00625,
+  "earlyLoss": 0.42375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 12,
+  "n": 12,
+  "name": "小汽车",
+  "role": "normal",
+  "group": "chain",
+  "mechanics": [
+   "chain"
+  ],
+  "difficulty": 38,
+  "tier": "普通",
+  "target": {
+   "casual": 0.4881884881887323,
+   "expert": 0.1
+  },
+  "casual": 0.42,
+  "expert": 0.7875,
+  "casualMoves": 12.24375,
+  "casualSecs": 52.66489583333328,
+  "moves": 18.49375,
+  "earlyLoss": 0.57875,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 13,
+  "n": 13,
+  "name": "长颈鹿",
+  "role": "normal",
+  "group": "chain",
+  "mechanics": [
+   "chain"
+  ],
+  "difficulty": 40,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.46475800154489,
+   "expert": 0.1
+  },
+  "casual": 0.425,
+  "expert": 0.48125,
+  "casualMoves": 15.75125,
+  "casualSecs": 71.81872916666661,
+  "moves": 18.21875,
+  "earlyLoss": 0.57,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 14,
+  "n": 14,
+  "name": "汉堡",
+  "role": "normal",
+  "group": "chain",
+  "mechanics": [
+   "chain"
+  ],
+  "difficulty": 43,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.4303405628104328,
+   "expert": 0.1
+  },
+  "casual": 0.44875,
+  "expert": 0.93125,
+  "casualMoves": 26.5225,
+  "casualSecs": 156.46877083333328,
+  "moves": 38.19375,
+  "earlyLoss": 0.4175,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 15,
+  "n": 15,
+  "name": "生日蛋糕",
+  "role": "hard",
+  "group": "chain",
+  "mechanics": [
+   "chain"
+  ],
+  "difficulty": 66,
+  "tier": "困难",
+  "target": {
+   "casual": 0.1982523644247402,
+   "expert": 0.1
+  },
+  "casual": 0.19875,
+  "expert": 0.18125,
+  "casualMoves": 17.69375,
+  "casualSecs": 84.02089583333341,
+  "moves": 21.30625,
+  "earlyLoss": 0.555,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 16,
+  "n": 16,
+  "name": "小熊",
+  "role": "normal",
+  "group": "chain+mystery",
+  "mechanics": [
+   "mystery",
+   "chain"
+  ],
+  "difficulty": 33,
+  "tier": "普通",
+  "target": {
+   "casual": 0.548418635715454,
+   "expert": 0.1
+  },
+  "casual": 0.5525,
+  "expert": 0.9,
+  "casualMoves": 25.26375,
+  "casualSecs": 146.1053749999997,
+  "moves": 35.99375,
+  "earlyLoss": 0.4475,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 17,
+  "n": 17,
+  "name": "飞碟",
+  "role": "normal",
+  "group": "chain+mystery",
+  "mechanics": [
+   "mystery",
+   "chain"
+  ],
+  "difficulty": 40,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.46475800154489,
+   "expert": 0.1
+  },
+  "casual": 0.44375,
+  "expert": 0.825,
+  "casualMoves": 19.035,
+  "casualSecs": 115.20631249999995,
+  "moves": 27.25625,
+  "earlyLoss": 0.55625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 18,
+  "n": 18,
+  "name": "巴士",
+  "role": "normal",
+  "group": "chain+mystery",
+  "mechanics": [
+   "mystery",
+   "chain"
+  ],
+  "difficulty": 42,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.44171484014010676,
+   "expert": 0.1
+  },
+  "casual": 0.455,
+  "expert": 0.9125,
+  "casualMoves": 18.665,
+  "casualSecs": 105.07827083333332,
+  "moves": 28.2375,
+  "earlyLoss": 0.545,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 19,
+  "n": 19,
+  "name": "爆米花",
+  "role": "normal",
+  "group": "chain+mystery",
+  "mechanics": [
+   "mystery",
+   "chain"
+  ],
+  "difficulty": 45,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.4078909167902615,
+   "expert": 0.1
+  },
+  "casual": 0.375,
+  "expert": 0.8,
+  "casualMoves": 16.73875,
+  "casualSecs": 92.63645833333331,
+  "moves": 29.28125,
+  "earlyLoss": 0.59375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 20,
+  "n": 20,
+  "name": "皇冠",
+  "role": "hard",
+  "group": "chain+mystery",
+  "mechanics": [
+   "mystery",
+   "chain"
+  ],
+  "difficulty": 65,
+  "tier": "困难",
+  "target": {
+   "casual": 0.20706279240848655,
+   "expert": 0.1
+  },
+  "casual": 0.1925,
+  "expert": 0.73125,
+  "casualMoves": 20.73875,
+  "casualSecs": 100.82781249999998,
+  "moves": 34.45625,
+  "earlyLoss": 0.335,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 21,
+  "n": 21,
+  "name": "雪人",
+  "role": "learn",
+  "group": "ice",
+  "mechanics": [
+   "ice"
+  ],
+  "difficulty": 30,
+  "tier": "普通",
+  "target": {
+   "casual": 0.5856620185738528,
+   "expert": 0.1
+  },
+  "casual": 0.57625,
+  "expert": 0.875,
+  "casualMoves": 17.74875,
+  "casualSecs": 101.50085416666666,
+  "moves": 24.25,
+  "earlyLoss": 0.335,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 22,
+  "n": 22,
+  "name": "冰淇淋",
+  "role": "normal",
+  "group": "ice",
+  "mechanics": [
+   "ice"
+  ],
+  "difficulty": 42,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.44171484014010676,
+   "expert": 0.1
+  },
+  "casual": 0.38375,
+  "expert": 1.0,
+  "casualMoves": 16.15625,
+  "casualSecs": 73.98316666666663,
+  "moves": 29.0,
+  "earlyLoss": 0.61625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 23,
+  "n": 23,
+  "name": "纸杯蛋糕",
+  "role": "normal",
+  "group": "ice",
+  "mechanics": [
+   "ice"
+  ],
+  "difficulty": 44,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.4190656273186815,
+   "expert": 0.1
+  },
+  "casual": 0.43625,
+  "expert": 1.0,
+  "casualMoves": 19.58125,
+  "casualSecs": 148.8419999999999,
+  "moves": 37.0,
+  "earlyLoss": 0.56375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 24,
+  "n": 24,
+  "name": "圣诞树",
+  "role": "normal",
+  "group": "ice",
+  "mechanics": [
+   "ice"
+  ],
+  "difficulty": 47,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.3858458241318675,
+   "expert": 0.1
+  },
+  "casual": 0.46625,
+  "expert": 0.69375,
+  "casualMoves": 21.0175,
+  "casualSecs": 106.26225000000005,
+  "moves": 26.96875,
+  "earlyLoss": 0.305,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 25,
+  "n": 25,
+  "name": "旋转木马",
+  "role": "boss",
+  "group": "ice",
+  "mechanics": [
+   "ice"
+  ],
+  "difficulty": 73,
+  "tier": "困难",
+  "target": {
+   "casual": 0.14029611541307907,
+   "expert": 0.1
+  },
+  "casual": 0.13625,
+  "expert": 0.4625,
+  "casualMoves": 23.7625,
+  "casualSecs": 124.23893750000003,
+  "moves": 34.61875,
+  "earlyLoss": 0.24875,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 26,
+  "n": 26,
+  "name": "小猫",
+  "role": "normal",
+  "group": "ice+mystery",
+  "mechanics": [
+   "ice",
+   "mystery"
+  ],
+  "difficulty": 33,
+  "tier": "普通",
+  "target": {
+   "casual": 0.548418635715454,
+   "expert": 0.1
+  },
+  "casual": 0.72625,
+  "expert": 0.98125,
+  "casualMoves": 32.00125,
+  "casualSecs": 225.43160416666638,
+  "moves": 40.38125,
+  "earlyLoss": 0.27375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "easy",
+  "why": [
+   "正常打法 72.6% > 64.8%"
+  ]
+ },
+ {
+  "id": 27,
+  "n": 27,
+  "name": "狐狸",
+  "role": "normal",
+  "group": "ice+mystery",
+  "mechanics": [
+   "ice",
+   "mystery"
+  ],
+  "difficulty": 44,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.4190656273186815,
+   "expert": 0.1
+  },
+  "casual": 0.36,
+  "expert": 0.61875,
+  "casualMoves": 24.6,
+  "casualSecs": 131.7865416666666,
+  "moves": 33.0375,
+  "earlyLoss": 0.6375,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 28,
+  "n": 28,
+  "name": "孔雀",
+  "role": "normal",
+  "group": "ice+mystery",
+  "mechanics": [
+   "ice",
+   "mystery"
+  ],
+  "difficulty": 46,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.3968173383308749,
+   "expert": 0.1
+  },
+  "casual": 0.39125,
+  "expert": 0.9625,
+  "casualMoves": 26.3725,
+  "casualSecs": 157.3331458333333,
+  "moves": 44.2,
+  "earlyLoss": 0.34,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 29,
+  "n": 29,
+  "name": "小老虎",
+  "role": "normal",
+  "group": "ice+mystery",
+  "mechanics": [
+   "ice",
+   "mystery"
+  ],
+  "difficulty": 44,
+  "tier": "进阶",
+  "target": {
+   "casual": 0.4190656273186815,
+   "expert": 0.1
+  },
+  "casual": 0.46875,
+  "expert": 0.8375,
+  "casualMoves": 29.98875,
+  "casualSecs": 182.094375,
+  "moves": 44.34375,
+  "earlyLoss": 0.53125,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ },
+ {
+  "id": 30,
+  "n": 30,
+  "name": "草莓蛋糕",
+  "role": "boss",
+  "group": "ice+mystery",
+  "mechanics": [
+   "ice",
+   "mystery"
+  ],
+  "difficulty": 74,
+  "tier": "困难",
+  "target": {
+   "casual": 0.13257450735341242,
+   "expert": 0.1
+  },
+  "casual": 0.17375,
+  "expert": 0.24375,
+  "casualMoves": 21.6525,
+  "casualSecs": 115.27460416666666,
+  "moves": 28.05625,
+  "earlyLoss": 0.56625,
+  "games": {
+   "casual": 800.0,
+   "expert": 160.0,
+   "casualMoves": 400,
+   "casualSecs": 400,
+   "moves": 80,
+   "earlyLoss": 400
+  },
+  "batch": 0,
+  "batches": 2,
+  "verdict": "ok",
+  "why": []
+ }
+]

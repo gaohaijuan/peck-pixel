@@ -18,13 +18,13 @@
 // 呆板点法很容易过(0.1.1 的教训),这一条主要靠微调里的“同列换位置”去打乱。
 
 import type { Board } from '../core/board.ts';
-import { roteWins, solve, winRate } from '../core/bots.ts';
+import { roteWins, solve, winRate, winStats } from '../core/bots.ts';
 import { TRAY_COLS } from '../core/config.ts';
 import { Game } from '../core/game.ts';
 import { compileLevel } from '../core/level.ts';
 import { Rng } from '../core/rng.ts';
 import type { CrateDef, LevelDef } from '../core/types.ts';
-import { crateRange, levelDifficulty, measuredDifficulty, mechanicCounts, mechanicsOf, mindlessCaps } from './formula.ts';
+import { crateRange, F, isHardLevel, levelDifficulty, measuredDifficulty, mechanicCounts, mechanicsOf, mindlessCaps } from './formula.ts';
 import { MEASURE_RUNS, SEED_TUNE } from './standard.ts';
 
 /** 颜色 c 现在单靠自己能连着搬多少块(最多数到 cap) */
@@ -77,15 +77,15 @@ function winningOrder(def: LevelDef, crate: [number, number], rng: Rng): CrateDe
   return order;
 }
 
-type Measured = { cautious: number; random: number; rote: number };
+type Measured = { cautious: number; early: number; random: number; rote: number };
 
 /** 谨慎型的通关率 + 两类无脑点法的成绩;谨慎型一局都没赢时再用 solve() 确认有没有解(没有解返回 null) */
 function measure(def: LevelDef, tray: CrateDef[][]): Measured | null {
   const lv = compileLevel({ ...def, tray });
   const make = () => new Game(lv);
-  const cautious = winRate(make, 'cautious', MEASURE_RUNS.cautiousTune, SEED_TUNE);
+  const { rate: cautious, early } = winStats(make, 'cautious', MEASURE_RUNS.cautiousTune, SEED_TUNE, F.earlyAt);
   if (cautious === 0 && !solve(make(), 1500)) return null;
-  return { cautious, random: winRate(make, 'random', MEASURE_RUNS.randomTune, SEED_TUNE), rote: roteWins(make) };
+  return { cautious, early, random: winRate(make, 'random', MEASURE_RUNS.randomTune, SEED_TUNE), rote: roteWins(make) };
 }
 
 /** 能不能通关(加连体盒时用,不用量难度) */
@@ -206,14 +206,17 @@ export function generateTray(def: LevelDef, attempt = 0): GenResult {
   const counts = { mystery: def.gen?.mystery ?? auto.mystery, chains: def.gen?.chains ?? auto.chains };
 
   const cap = mindlessCaps(d);
-  // 离目标多远:难度值的差距(每 100 点算 1),加上无脑点法超出上限的部分(呆板点法每多过一种算 0.2)
+  // 难关还要管输法:开局就堵死的局不能太多(出题时按上限少 0.1 留余量)
+  const earlyCap = isHardLevel(def.id) ? F.earlyMax - 0.1 : 1;
+  // 离目标多远:难度值的差距(每 100 点算 1),加上无脑点法超出上限的部分(呆板点法每多过一种算 0.2),加上开局堵死超出的部分
   const off = (m: Measured): number =>
     (d < 10 ? 1 - m.cautious : Math.abs(measuredDifficulty(m.cautious) - d) / 100) +
     Math.max(0, m.random - cap.random) +
-    Math.max(0, m.rote - cap.rote) * 0.2;
+    Math.max(0, m.rote - cap.rote) * 0.2 +
+    Math.max(0, m.early - earlyCap) * 0.5;
   // 出题时比验收(F.tol)严一点,给换种子以后的波动留余量
   const closeEnough = (m: Measured): boolean =>
-    (d < 10 ? m.cautious >= 0.97 : Math.abs(measuredDifficulty(m.cautious) - d) <= 4) && m.random <= cap.random * 0.8 && m.rote <= cap.rote;
+    (d < 10 ? m.cautious >= 0.97 : Math.abs(measuredDifficulty(m.cautious) - d) <= 4) && m.random <= cap.random * 0.8 && m.rote <= cap.rote && m.early <= earlyCap;
 
   // 第 4 步前半:扫一遍埋深
   let tray: CrateDef[][] | null = null;

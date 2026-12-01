@@ -3,7 +3,7 @@
 // 规则说明见 docs/GAMEPLAY.md,改规则时两边一起改。
 
 import { Board } from './board.ts';
-import { BARRAGE_SHOTS, BITE_TICKS, DISPATCH_TICKS, GATE_WALK, PICK_DELAY_TICKS, SLOT_COUNT, SPEED, UNDO_DEPTH } from './config.ts';
+import { AD_SLOTS, BARRAGE_SHOTS, BITE_TICKS, DISPATCH_TICKS, GATE_WALK, PICK_DELAY_TICKS, SLOT_COUNT, SPEED, UNDO_DEPTH } from './config.ts';
 import type { Compiled } from './level.ts';
 import { Rng } from './rng.ts';
 import type { Crate, Critter, GameEvent, GameStatus } from './types.ts';
@@ -19,6 +19,8 @@ type Snapshot = {
   slots: Crate[];
   critters: Critter[];
   slotCap: number;
+  adSlots: number;
+  boosterSlot: boolean;
   tick: number;
   picks: number;
   nextId: number;
@@ -33,6 +35,10 @@ export class Game {
   /** 槽位里的盒子,按进来的先后排;空出来的位置后面的会补上 */
   slots: Crate[] = [];
   slotCap = SLOT_COUNT;
+  /** 看广告解锁了几个窝(最多 AD_SLOTS 个) */
+  adSlots = 0;
+  /** 用过“加个窝”道具没有 */
+  boosterSlot = false;
   critters: Critter[] = [];
   tick = 0;
   status: GameStatus = 'playing';
@@ -175,9 +181,27 @@ export class Game {
 
   /** 加槽位:多一个槽位,一关只能加一次 */
   addSlot(): boolean {
-    if (this.slotCap > SLOT_COUNT || this.status === 'won') return false;
+    if (this.boosterSlot || this.status === 'won') return false;
+    this.boosterSlot = true;
     this.slotCap++;
     this.afterBooster('slot');
+    this.ev({ t: 'slotAdded' });
+    return true;
+  }
+
+  /**
+   * 看广告解锁一个窝(一关最多 AD_SLOTS 个)。不算道具,不影响星星;
+   * 但和道具一样清掉“时光倒流”的记录,免得倒回去把解锁的窝也倒没了。
+   */
+  unlockAdSlot(): boolean {
+    if (this.adSlots >= AD_SLOTS || this.status === 'won') return false;
+    this.adSlots++;
+    this.slotCap++;
+    this.history.length = 0;
+    this.log.push([this.tick, 'adSlot']);
+    this.settle();
+    if (this.status === 'stuck') this.status = 'playing';
+    this.checkEnd();
     this.ev({ t: 'slotAdded' });
     return true;
   }
@@ -285,6 +309,12 @@ export class Game {
     for (const k of this.critters) {
       if (k.phase === 'out') {
         k.p += SPEED;
+        // 提前出发的蚂蚁:前面那一格还没搬走(还不通)就停在它跟前排队
+        const q = k.p - GATE_WALK;
+        if (q > 0) {
+          const enter = Math.min(Math.ceil(q), k.path.length - 2);
+          if (!this.board.open[k.path[enter]]) k.p = GATE_WALK + enter - 1;
+        }
         if (k.p >= k.len) {
           k.p = k.len;
           k.phase = 'bite';
@@ -382,6 +412,8 @@ export class Game {
       slots: this.slots.map((cr) => ({ ...cr })),
       critters: this.critters.map((k) => ({ ...k })),
       slotCap: this.slotCap,
+      adSlots: this.adSlots,
+      boosterSlot: this.boosterSlot,
       tick: this.tick,
       picks: this.picks,
       nextId: this.nextId,
@@ -395,6 +427,8 @@ export class Game {
     this.slots = s.slots;
     this.critters = s.critters;
     this.slotCap = s.slotCap;
+    this.adSlots = s.adSlots;
+    this.boosterSlot = s.boosterSlot;
     this.tick = s.tick;
     this.picks = s.picks;
     this.nextId = s.nextId;

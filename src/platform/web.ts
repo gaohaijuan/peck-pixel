@@ -1,8 +1,10 @@
 // 网页版平台实现。手机浏览器全屏;电脑上居中显示成一个竖屏。
 
-import type { AdPlacement, Platform, PointerKind, SoundName } from './types.ts';
+import type { AdPlacement, Haptic, Platform, PointerKind, SoundName } from './types.ts';
 
 /** 每个音效:[起始频率, 结束频率, 时长(秒), 波形, 音量]。先用合成音顶着,正式音效到了换成音频文件。 */
+const VIBRATE_MS: Record<Haptic, number> = { light: 40, medium: 60, heavy: 120 };
+
 const SOUNDS: Record<SoundName, [number, number, number, OscillatorType, number][]> = {
   tap: [[520, 520, 0.05, 'triangle', 0.12]],
   pick: [[380, 620, 0.1, 'triangle', 0.18]],
@@ -12,6 +14,10 @@ const SOUNDS: Record<SoundName, [number, number, number, OscillatorType, number]
   reveal: [[500, 760, 0.12, 'sine', 0.14]],
   zap: [[240, 90, 0.09, 'sawtooth', 0.09]],
   deny: [[200, 150, 0.12, 'square', 0.07]],
+  boom: [
+    [240, 55, 0.22, 'triangle', 0.32],
+    [1200, 300, 0.1, 'square', 0.05],
+  ],
   win: [
     [523, 523, 0.12, 'triangle', 0.2],
     [659, 659, 0.12, 'triangle', 0.2],
@@ -68,6 +74,19 @@ export function createWebPlatform(canvas: HTMLCanvasElement): Platform {
       document.addEventListener('visibilitychange', () => cb(!document.hidden));
     },
     frame: (cb) => void requestAnimationFrame(cb),
+    createCanvas(w, h) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      return c;
+    },
+    loadImage: (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      }),
     storage: {
       get: (key) => {
         try {
@@ -116,7 +135,7 @@ export function createWebPlatform(canvas: HTMLCanvasElement): Platform {
       setMuted: (m) => void (muted = m),
     },
     // 网页版没有接广告:直接算看完,方便试玩。上渠道时在各自的平台实现里接真广告。
-    showRewarded: (_placement: AdPlacement) => Promise.resolve(true),
+    showRewarded: (_placement: AdPlacement) => Promise.resolve('earned' as const),
     share(levelId) {
       const url = `${location.origin}${location.pathname}?level=${levelId}`;
       void navigator.clipboard?.writeText(url);
@@ -126,6 +145,10 @@ export function createWebPlatform(canvas: HTMLCanvasElement): Platform {
       const w = window as unknown as { __track?: unknown[] };
       (w.__track ??= []).push({ event, ...props, at: Date.now() });
     },
-    vibrate: () => void navigator.vibrate?.(8),
+    // 马达不能调强度的手机(红米等)上 35ms 以下摸不出来,最短 40ms(技能 05 的实测)
+    vibrate: (kind = 'light') => void navigator.vibrate?.(VIBRATE_MS[kind]),
+    openUrl: (url) => void window.open(url, '_blank', 'noopener'),
+    privacy: { available: () => false, show: async () => {} },
+    setAudience: () => {},
   };
 }

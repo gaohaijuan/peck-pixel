@@ -1,0 +1,9 @@
+{
+  "appId": "com.tengdagames.antparade",
+  "appName": "Ant Parade",
+  "webDir": "dist/app",
+  "backgroundColor": "#3d2817",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover" }
+  }
+}

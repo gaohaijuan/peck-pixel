@@ -4,7 +4,7 @@
 // 广告单元 ID、音频文件都还没有,见下面的 TODO。
 // 图片染色用了 globalCompositeOperation 'multiply' / 'destination-in',也要在真机上确认支持。
 
-import type { AdPlacement, Platform, PointerKind, SoundName } from './types.ts';
+import type { AdPlacement, AdResult, Platform, PointerKind, SoundName } from './types.ts';
 
 // 只声明用到的那一小部分 wx 接口,不引入整套类型包
 type WxTouchEvent = { changedTouches: { clientX: number; clientY: number }[] };
@@ -16,6 +16,8 @@ type WxRewardedAd = {
 };
 declare const wx: {
   createCanvas(): HTMLCanvasElement;
+  createImage(): HTMLImageElement;
+  loadFont?(path: string): string | null;
   getSystemInfoSync(): { windowWidth: number; windowHeight: number; pixelRatio: number; safeArea?: { top: number; bottom: number } };
   getMenuButtonBoundingClientRect(): { left: number; bottom: number };
   onTouchStart(cb: (e: WxTouchEvent) => void): void;
@@ -27,7 +29,8 @@ declare const wx: {
   setStorageSync(key: string, value: string): void;
   createRewardedVideoAd(opt: { adUnitId: string }): WxRewardedAd;
   shareAppMessage(opt: { title: string; query: string }): void;
-  vibrateShort(opt: { type: 'light' }): void;
+  vibrateShort(opt: { type: 'light' | 'medium' | 'heavy' }): void;
+  vibrateLong(): void;
   reportEvent?(event: string, props: Record<string, string | number | boolean>): void;
 };
 declare const requestAnimationFrame: (cb: (ms: number) => void) => number;
@@ -40,7 +43,17 @@ const AD_UNITS: Record<AdPlacement, string> = {
   booster_barrage: '',
   booster_vacuum: '',
   hint: '',
+  ad_slot: '',
+  speed: '',
+  daily_gift: '',
 };
+
+/** 装上包里的两个字体(打包时拷到 fonts/ 下),返回字体名;装不上就用系统字体 */
+export function loadWechatFonts(): { ui: string; num: string } | null {
+  const ui = wx.loadFont?.('fonts/ui.ttf');
+  const num = wx.loadFont?.('fonts/num.ttf');
+  return ui && num ? { ui, num } : null;
+}
 
 export function createWechatPlatform(): Platform {
   const canvas = wx.createCanvas();
@@ -77,6 +90,20 @@ export function createWechatPlatform(): Platform {
       wx.onHide(() => cb(false));
     },
     frame: (cb) => void requestAnimationFrame(cb),
+    // 第一次调用 wx.createCanvas 拿到的是屏幕画布,之后再调用都是离屏画布
+    createCanvas(w, h) {
+      const c = wx.createCanvas();
+      c.width = w;
+      c.height = h;
+      return c;
+    },
+    loadImage: (src) =>
+      new Promise((resolve) => {
+        const img = wx.createImage();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      }),
     storage: {
       get: (key) => wx.getStorageSync(key) || null,
       set: (key, value) => wx.setStorageSync(key, value),
@@ -88,17 +115,17 @@ export function createWechatPlatform(): Platform {
     },
     showRewarded(placement) {
       const adUnitId = AD_UNITS[placement];
-      if (!adUnitId) return Promise.resolve(true); // 还没配广告单元:先放行,不卡流程
+      if (!adUnitId) return Promise.resolve('earned'); // 还没配广告单元:先放行,不卡流程
       let ad = ads.get(placement);
       if (!ad) {
         ad = wx.createRewardedVideoAd({ adUnitId });
         ads.set(placement, ad);
       }
       const video = ad;
-      return new Promise((resolve) => {
+      return new Promise<AdResult>((resolve) => {
         const done = (res: { isEnded: boolean }) => {
           video.offClose(done);
-          resolve(!!res?.isEnded);
+          resolve(res?.isEnded ? 'earned' : 'closed');
         };
         video.onClose(done);
         video.show().catch(() =>
@@ -107,13 +134,16 @@ export function createWechatPlatform(): Platform {
             .then(() => video.show())
             .catch(() => {
               video.offClose(done);
-              resolve(false);
+              resolve('none');
             }),
         );
       });
     },
     share: (levelId) => wx.shareAppMessage({ title: `这一关我过了,你来试试`, query: `level=${levelId}` }),
     track: (event, props) => wx.reportEvent?.(event, props ?? {}),
-    vibrate: () => wx.vibrateShort({ type: 'light' }),
+    vibrate: (kind = 'light') => (kind === 'heavy' ? wx.vibrateLong() : wx.vibrateShort({ type: kind })),
+    openUrl: () => {},
+    privacy: { available: () => false, show: async () => {} },
+    setAudience: () => {},
   };
 }

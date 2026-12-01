@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Lil;src:url(lilita.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+#bg{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(36px) saturate(1.15) brightness(1.02)}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,196,110,.55) 0%,rgba(255,170,90,.25) 22%,rgba(0,0,0,0) 40%)}
+#shot{position:absolute;left:50%;transform:translateX(-50%);top:372px;height:1520px;border-radius:44px;box-shadow:0 18px 50px rgba(90,40,0,.45),0 0 0 6px rgba(255,255,255,.55)}
+#title{position:absolute;left:0;right:0;top:46px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Lil;font-size:116px;line-height:1.02;color:#fff;
+ -webkit-text-stroke:0;paint-order:stroke fill;padding:0 70px;letter-spacing:1px}
+#title span{-webkit-text-stroke:20px #0D3E7A;paint-order:stroke fill;text-shadow:0 10px 0 #0D3E7A,0 16px 26px rgba(0,0,0,.35)}
+.sp{position:absolute;width:46px;height:46px;background:radial-gradient(circle,#fff 0 18%,transparent 19%);}
+.sp::before,.sp::after{content:"";position:absolute;left:50%;top:0;width:8px;height:100%;margin-left:-4px;background:linear-gradient(transparent,#fff,transparent);border-radius:4px}
+.sp::after{transform:rotate(90deg)}
+</style></head><body>
+<div id="bg"></div><div id="tint"></div>
+<img id="shot">
+<div id="title"><span></span></div>
+<div class="sp" style="left:62px;top:70px"></div><div class="sp" style="left:960px;top:120px;transform:scale(.7)"></div><div class="sp" style="left:120px;top:300px;transform:scale(.55)"></div><div class="sp" style="left:900px;top:300px;transform:scale(.9)"></div>
+<script>
+const q=new URLSearchParams(location.search);const s=q.get('s');
+document.getElementById('bg').style.backgroundImage=`url(${q.get('bg')||s})`;document.getElementById('shot').src=s;
+document.querySelector('#title span').innerHTML=q.get('t');if(q.get('fs'))document.getElementById('title').style.fontSize=q.get('fs')+'px';
+</script></body></html>

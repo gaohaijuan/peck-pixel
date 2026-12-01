@@ -1,4 +1,4 @@
-// npm run preview [-- --from 6 --to 10 --cols 5 --scale 8 --out 路径.png]
+// npm run preview [-- --from 6 --to 10 --cols 5 --scale 8 --out 路径.png --src 源文件目录]
 // 把 levels/src/*.json 里的画排成一张总览图(默认写到 levels/preview.png),用来检查“画认不认得出来”。
 // 每幅画左上角的小数字是关卡号;结冰的格子上有一个白点。不依赖任何图像库,PNG 是自己编码的。
 
@@ -18,11 +18,12 @@ const to = Number(arg('to', '9999'));
 const cols = Number(arg('cols', '5'));
 const scale = Number(arg('scale', '8'));
 const out = arg('out', join(root, 'levels/preview.png'));
+const srcDir = arg('src', join(root, 'levels/src'));
 
-const defs = readdirSync(join(root, 'levels/src'))
+const defs = readdirSync(srcDir)
   .filter((f) => f.endsWith('.json'))
   .sort()
-  .map((f) => JSON.parse(readFileSync(join(root, 'levels/src', f), 'utf8')) as LevelDef)
+  .map((f) => JSON.parse(readFileSync(join(srcDir, f), 'utf8')) as LevelDef)
   .filter((d) => d.id >= from && d.id <= to);
 if (!defs.length) throw new Error('没有符合条件的关卡');
 
