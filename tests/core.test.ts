@@ -199,7 +199,7 @@ test('机器人:第一关谨慎型一定能过', () => {
 test('出题:同一份源文件每次排出同一个托盘,而且数字对得上', () => {
   const src = JSON.parse(readFileSync(new URL('../levels/src/001-strawberry.json', import.meta.url), 'utf8')) as LevelDef;
   // 出题工具会把最后用上的种子记进 gen.seed;拿这个种子重排,应该得到同一个托盘
-  src.gen = { seed: levels[0].gen!.seed };
+  src.gen = { ...src.gen, seed: levels[0].gen!.seed }; // 源文件里的其他出题参数(如第 1 关的 crate)要保留
   const a = generateTray(src).tray;
   const b = generateTray(src).tray;
   assert.deepEqual(a, b);
