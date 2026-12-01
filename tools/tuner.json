@@ -1,0 +1,120 @@
+{
+ "game": "糖画小蚂蚁",
+ "root": "..",
+ "out": "build/tuner",
+ "run": [
+  "node",
+  "tools/tuner/audit.ts",
+  "part={part}/{parts}",
+  "trials={trials}",
+  "batch={batch}",
+  [
+   "only={only}"
+  ]
+ ],
+ "trials": 400,
+ "parallel": 4,
+ "pool": [
+  "casual",
+  "expert",
+  "casualMoves",
+  "casualSecs",
+  "moves",
+  "earlyLoss"
+ ],
+ "weights": {
+  "casualMoves": "casual",
+  "casualSecs": "casual",
+  "moves": "expert",
+  "earlyLoss": "casual"
+ },
+ "checks": [
+  {
+   "name": "想清楚能过",
+   "metric": "expert",
+   "min": "target.expert"
+  },
+  {
+   "name": "正常打法",
+   "metric": "casual",
+   "target": "target.casual",
+   "below": 0.1,
+   "above": 0.1,
+   "by_role": {
+    "learn": {
+     "above": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  {
+   "name": "开局输",
+   "metric": "earlyLoss",
+   "max": 0.7,
+   "harder": "higher",
+   "roles": [
+    "hard",
+    "boss"
+   ]
+  }
+ ],
+ "rhythm": [
+  {
+   "type": "after",
+   "metric": "casual",
+   "role": "hard",
+   "margin": 0.1
+  },
+  {
+   "type": "after",
+   "metric": "casual",
+   "role": "boss",
+   "margin": 0.1
+  }
+ ],
+ "chart": {
+  "metric": "casual",
+  "target": "target.casual"
+ },
+ "show": [
+  "casual",
+  "target.casual",
+  "expert",
+  "target.expert",
+  "casualSecs",
+  "difficulty",
+  "earlyLoss"
+ ],
+ "rates": [
+  "casual",
+  "expert",
+  "earlyLoss"
+ ],
+ "labels": {
+  "casual": "正常打法能过",
+  "target.casual": "目标",
+  "expert": "想清楚能过",
+  "target.expert": "想清楚·下限",
+  "casualSecs": "每局秒数",
+  "difficulty": "难度值",
+  "earlyLoss": "开局就输"
+ },
+ "ops": {
+  "win": "casual",
+  "retries": 8,
+  "time": {
+   "metric": "casualSecs",
+   "per": 1.0,
+   "base": 5
+  },
+  "group": "group",
+  "mechanics": "mechanics"
+ },
+ "live": {
+  "match": "n",
+  "level": "level",
+  "only": {
+   "mode": "main"
+  }
+ }
+}

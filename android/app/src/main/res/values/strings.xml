@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ant Parade</string>
+    <string name="title_activity_main">Ant Parade</string>
+    <string name="package_name">com.tengdagames.antparade</string>
+    <string name="custom_url_scheme">com.tengdagames.antparade</string>
+    <!-- AdMob 应用 ID(格式 ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy)。现在是谷歌官方测试 ID;上架前换成 AdMob 后台里自己的,正式包会检查 -->
+    <string name="admob_app_id">ca-app-pub-9619339310682073~1871415944</string>
+</resources>

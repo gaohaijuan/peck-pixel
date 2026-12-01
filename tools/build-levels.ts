@@ -7,13 +7,13 @@
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
+import { availableParallelism, setPriority } from 'node:os';
 import { join } from 'node:path';
-import { roteWins, solve, winRate } from '../src/core/bots.ts';
+import { roteWins, solve, winRate, winStats } from '../src/core/bots.ts';
 import { Game } from '../src/core/game.ts';
 import { compileLevel, validateLevel } from '../src/core/level.ts';
 import type { LevelDef, LevelStats } from '../src/core/types.ts';
-import { levelDifficulty, measuredDifficulty, mechanicsOf, tierOf } from '../src/gen/formula.ts';
+import { F, levelDifficulty, measuredDifficulty, mechanicsOf, tierOf } from '../src/gen/formula.ts';
 import { generateTray } from '../src/gen/generator.ts';
 import { checkDifficulty, checkStandard, GEN_VERSION, MEASURE_RUNS, pct, SEED_VERIFY } from '../src/gen/standard.ts';
 
@@ -55,12 +55,14 @@ function verify(def: LevelDef, last: boolean): { solution: number[]; stats: Leve
   if (g.status !== 'won') throw new Error('通关顺序回放后没有通关');
 
   // 验收用和出题不同的一批种子,见 standard.ts 的 SEED_VERIFY
+  const cs = winStats(make, 'cautious', MEASURE_RUNS.cautious, SEED_VERIFY, F.earlyAt);
   const quick = {
-    cautious: winRate(make, 'cautious', MEASURE_RUNS.cautious, SEED_VERIFY),
+    cautious: cs.rate,
+    early: cs.early,
     random: winRate(make, 'random', MEASURE_RUNS.random, SEED_VERIFY),
     rote: roteWins(make),
   };
-  if (!last && checkDifficulty(def.difficulty!, { ...quick, lookahead: 1 }).length) return null;
+  if (!last && checkDifficulty(def.difficulty!, { ...quick, lookahead: 1 }, def.id).length) return null;
   const stats: LevelStats = {
     crates: def.tray!.reduce((s, c) => s + c.length, 0),
     bites: lv.bites.reduce((s, n) => s + n, 0),
@@ -69,7 +71,7 @@ function verify(def: LevelDef, last: boolean): { solution: number[]; stats: Leve
     lookahead: winRate(make, 'lookahead', MEASURE_RUNS.lookahead, SEED_VERIFY),
     peakSlots,
   };
-  return !last && checkDifficulty(def.difficulty!, stats).length ? null : { solution, stats };
+  return !last && checkDifficulty(def.difficulty!, stats, def.id).length ? null : { solution, stats };
 }
 
 /** 一关从头做到尾:套公式 → 排托盘(验收不过就换种子重排)→ 结果写回 def */
@@ -153,7 +155,13 @@ function report(file: string): void {
 }
 
 // 没缓存的关分给子进程算,算完一关报一关
-const jobs = Math.max(1, Math.min(todo.length, availableParallelism() - 1));
+// 252 跑在主人电脑的 Docker 里,和别的会话共用 CPU:最多 4 个子进程,优先级调到最低(子进程继承)
+const jobs = Math.max(1, Math.min(todo.length, availableParallelism() - 1, 4));
+try {
+  setPriority(19);
+} catch {
+  // 没权限调优先级就算了
+}
 if (todo.length) console.log(`要重排 ${todo.length} 关,${jobs} 个进程同时算……`);
 let next = 0;
 await Promise.all(

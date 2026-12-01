@@ -1,0 +1,27 @@
+{
+  "id": 12,
+  "name": "小汽车",
+  "aha": "连体盒里两种颜色都要露在外面才有用:车身先搬,车窗和轮子后搬。",
+  "palette": {"k":"#3a2a2e","b":"#9a2139","c":"#d82848","d":"#5e5e6a","e":"#94a7c2","f":"#e25e76","g":"#b8d8f8"},
+  "art": [
+    ".............kkkkkkkkkk........",
+    "...........kkkbbbbbbbbkkk......",
+    "..........kkbbbbbffbbbbbkk.....",
+    ".........kkbbbeeebbeeeebbkkk...",
+    "........kkbbeeggebbegggebbbkk..",
+    ".......kkbbeggggebbeggggebcbkk.",
+    "...kkkkkbbeeeeeeebbeeeeeebccbkk",
+    "..kkbbbbffbbbbbbbffbbbbbbccccbk",
+    ".kkbffffccfffffffccccccccccccbk",
+    ".kbfcccccccccccccccccccccccccbk",
+    ".kbfcccffffccccccccccccccccccbk",
+    ".kbfccfbbbbfccccccccbbbbbccccbk",
+    "kkbfcfbddddbfccccccbdddddbcccbk",
+    "kbfcfbddeeddbccccccbddeeddbccbk",
+    "kbbffbdeggedbccccccbdegeddbcbkk",
+    "kkkbbbddeeddbbbbbbbddeeeddbbkk.",
+    "..kkkkddddddkkkkkkkkdddddkkkk..",
+    ".....kkddddkk......kkdddkk.....",
+    "......kkkkkk........kkkkk......"
+  ]
+}

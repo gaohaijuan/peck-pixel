@@ -3,11 +3,11 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { Board } from '../src/core/board.ts';
 import { playOut } from '../src/core/bots.ts';
-import { SLOT_COUNT } from '../src/core/config.ts';
+import { AD_SLOTS, SLOT_COUNT } from '../src/core/config.ts';
 import { Game } from '../src/core/game.ts';
 import { compileLevel, validateLevel } from '../src/core/level.ts';
 import type { CrateDef, LevelDef } from '../src/core/types.ts';
-import { artSpec, levelDifficulty, mechanicsOf, mindlessCaps, tierOf } from '../src/gen/formula.ts';
+import { artSpec, isHardLevel, levelDifficulty, mechanicsOf, mindlessCaps, tierOf } from '../src/gen/formula.ts';
 import { generateTray } from '../src/gen/generator.ts';
 
 const levels = JSON.parse(readFileSync(new URL('../src/levels/levels.json', import.meta.url), 'utf8')) as LevelDef[];
@@ -100,6 +100,35 @@ test('一局:槽位塞满了暂时搬不到的颜色就是堵住;时光倒流能
   assert.equal(g.slots.length, 0, '外圈搬走后,里面的盒子全都派完走了');
 });
 
+test('广告窝:堵住时看广告解锁一个窝就能接着拿;一关最多两个,不算道具,和“加个窝”分开算', () => {
+  const dead: CrateDef[] = Array.from({ length: SLOT_COUNT }, () => ({ c: 'b', n: 1 }));
+  const def = ringLevel([dead.concat([{ c: 'b', n: 1 }]), [{ c: 'a', n: 14 }], [], []], { art: ['aaaaa', 'abbba', 'abbba', 'aaaaa'] });
+  assert.deepEqual(validateLevel(def), []);
+  const g = game(def);
+  for (let i = 0; i < SLOT_COUNT; i++) {
+    g.pick(0);
+    g.runUntilQuiet();
+    g.step();
+  }
+  assert.equal(g.status, 'stuck');
+  assert.equal(g.unlockAdSlot(), true);
+  assert.equal(g.status, 'playing', '多了一个窝,就有盒子能拿了');
+  assert.equal(g.slotCap, SLOT_COUNT + 1);
+  assert.equal(g.pick(1), true);
+  runChecked(g);
+  assert.equal(g.pick(0), true, '外圈搬走后,托盘里剩下的盒子也能拿了');
+  runChecked(g);
+  assert.equal(g.status, 'won');
+  const h = game(def);
+  for (let i = 0; i < AD_SLOTS; i++) assert.equal(h.unlockAdSlot(), true);
+  assert.equal(h.unlockAdSlot(), false, `一关最多 ${AD_SLOTS} 个`);
+  assert.equal(h.addSlot(), true, '“加个窝”道具另外算');
+  assert.equal(h.slotCap, SLOT_COUNT + AD_SLOTS + 1);
+  assert.equal(h.boostersUsed, 1, '广告窝不算道具');
+  assert.equal(h.clone().slotCap, h.slotCap);
+  assert.equal(h.clone().adSlots, AD_SLOTS, '克隆(机器人推演)要带上解锁的窝');
+});
+
 test('连体盒:两半都在最前排、有两个空槽位才能拿,一起进一起走', () => {
   const g = game(
     ringLevel([
@@ -168,7 +197,7 @@ test('机器人:第一关谨慎型一定能过', () => {
 });
 
 test('出题:同一份源文件每次排出同一个托盘,而且数字对得上', () => {
-  const src = JSON.parse(readFileSync(new URL('../levels/src/001-heart.json', import.meta.url), 'utf8')) as LevelDef;
+  const src = JSON.parse(readFileSync(new URL('../levels/src/001-strawberry.json', import.meta.url), 'utf8')) as LevelDef;
   // 出题工具会把最后用上的种子记进 gen.seed;拿这个种子重排,应该得到同一个托盘
   src.gen = { seed: levels[0].gen!.seed };
   const a = generateTray(src).tray;
@@ -178,9 +207,12 @@ test('出题:同一份源文件每次排出同一个托盘,而且数字对得上
   assert.deepEqual(a, levels[0].tray, 'levels.json 里的第一关应该就是这份源文件排出来的(改了源文件要重跑 npm run levels)');
 });
 
-test('公式:难度是波浪,逢 5 是难关,教学关不超过 35', () => {
+test('公式:难度是波浪,第 15 关起逢 5 是难关,教学关不超过 35', () => {
   assert.equal(levelDifficulty(1), 0);
-  for (let n = 5; n <= 40; n += 5) {
+  // 2026-12-01 放缓:前 14 关没有难关(第 5、10 关不再是尖峰)
+  for (let n = 5; n < 15; n += 5) assert.ok(!isHardLevel(n), `第 ${n} 关不该是难关`);
+  for (let n = 15; n <= 40; n += 5) {
+    assert.ok(isHardLevel(n), `第 ${n} 关是难关`);
     assert.ok(levelDifficulty(n) > levelDifficulty(n - 1), `第 ${n} 关应该比前一关难`);
     assert.ok(levelDifficulty(n + 1) < levelDifficulty(n), `第 ${n + 1} 关应该比第 ${n} 关轻松`);
   }
@@ -203,4 +235,38 @@ test('公式:越难画越大、颜色越多、无脑点法上限越低', () => {
   }
   assert.equal(tierOf(0), '入门');
   assert.equal(tierOf(95), '超难');
+});
+
+test('提前出发:前面那格有蚂蚁去搬了,后面的蚂蚁马上跟上排队,不用等它搬完', () => {
+  // 一条 b 只有左头露在外面,其余夹在两排 a 中间
+  const def: LevelDef = { id: 901, name: '测试', tier: '入门', aha: '测试用的关卡', palette: { a: '#111111', b: '#22aa22' }, art: ['aaaaa', 'bbbba', 'aaaaa'], tray: [[{ c: 'b', n: 4 }], [{ c: 'a', n: 11 }], [], []] };
+  const g = game(def);
+  g.pick(0);
+  let allOutAt = -1;
+  let firstBiteAt = -1;
+  for (let i = 0; i < 5000 && !g.isQuiet(); i++) {
+    g.step();
+    assert.equal(g.checkInvariant(), null);
+    for (const k of g.critters) {
+      // 下嘴的时候,脚下站的那一格必须已经真的通了
+      if (k.phase === 'bite') assert.equal(g.board.open[k.path[k.path.length - 2]], 1, '蚂蚁不能隔着还没搬走的格子下嘴');
+    }
+    if (allOutAt < 0 && g.slots.length === 0) allOutAt = g.tick;
+    if (firstBiteAt < 0 && g.board.remaining < 15) firstBiteAt = g.tick;
+  }
+  assert.ok(allOutAt > 0 && firstBiteAt > 0);
+  assert.ok(allOutAt < firstBiteAt + 40, `4 只蚂蚁应该接连出发(全部出发在第 ${allOutAt} 拍,第一口在第 ${firstBiteAt} 拍)`);
+  assert.equal(g.board.bites[2], 0, '整条 b 搬完');
+  assert.equal(g.status, 'playing');
+});
+
+test('提前出发:结冰的格子一口搬不走,它后面的不提前派', () => {
+  // 3×3 外圈 a、中心 b;最下面中间那格结冰
+  const b = Board.build(3, 3, 2, [1, 1, 1, 1, 2, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 1, 0]);
+  const icy = b.index(1, 2);
+  b.claim(icy);
+  assert.equal(b.avail[2], 0, '冰还没敲碎,中心不算够得着');
+  assert.equal(b.bite(icy), false);
+  b.claim(icy);
+  assert.equal(b.avail[2], 1, '冰敲碎了、又有蚂蚁去搬:中心可以提前派');
 });

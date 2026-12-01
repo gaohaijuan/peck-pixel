@@ -1,0 +1,31 @@
+{
+  "id": 18,
+  "name": "巴士",
+  "aha": "车窗和轮子在车身里面:连体盒里有它们的颜色,先别拿。",
+  "palette": {"k":"#3a2a2e","b":"#888888","c":"#ffffff","d":"#585858","e":"#4c83b6","f":"#58a8e8","g":"#080808","h":"#a9a9af"},
+  "art": [
+    ".....kkkkkkkkkkkkkkkkkkkkkkkkk..",
+    "..kkkkccccccccccccccccccccccckk.",
+    "kkkccchhhhhhhhhhhhhhhhhhhhhhhckk",
+    "kcchccccccccccccccccccccccccccck",
+    "kchcdddddddddddddddddddddddddddk",
+    "keccddeeeeeeeeeeeeeeeeeeeedddddk",
+    "keecddefffffffffffffffffffeddddk",
+    "keecddefffffffffffffffffffeddddk",
+    "keecddefffffffffffffffffffeddddk",
+    "keecddeeeeeeeeeeeeeeeeeeeeedddbk",
+    "keecdddddddddddddddddddddddddddk",
+    "keccdddddddddddddddddddddddddddk",
+    "kchcbbbbbbbbbbbbbbbbbbbbbbbbbbbk",
+    "kccbbbbbbbbbbbbbbbbbbbbbbbbbbbbk",
+    "kbbbccccccbbbbbbbbbbbbccccccbbbk",
+    "kbbcccggchcbbbbbbbbbbchcggcccbbk",
+    "kbccgggggccbbbbbbbbbbccgggggccbk",
+    "kbccggbbggccbbbbbbbbccggbbggccbk",
+    "kkkggbbbggccbbbbbbbbccggbbbggkkk",
+    "..kkggbbggkkkkkkkkkkkkggbbbgkk..",
+    "...kggggggk..........kggggggk...",
+    "...kkgggkkk..........kkkgggkk...",
+    "....kkkkk..............kkkkk...."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_说明": "糖画小蚂蚁部件库(风格 C 彩绘木头,docs/art/style.md)。尺寸单位 px,按 3 倍逻辑像素画(逻辑宽 450)。nine = [左, 上, 右, 下] 九宫不拉伸边;face = [x1, y1, x2, y2] 正面可写区。没有 file 的部件还没出图。",
+  "scale": 3,
+  "parts": {
+    "panel_blue":        { "set": 1, "size": [360, 360], "nine": [72, 72, 72, 84], "face": [30, 30, 330, 318], "states": ["normal"], "content": "custom", "note": "画板框、托盘框共用:蓝漆外框约 22px 宽,里面浅木面,底部蓝色厚边 12px;不带落影" },
+    "well_orange":       { "set": 1, "size": [180, 180], "nine": [54, 54, 54, 60], "face": [24, 24, 156, 150], "states": ["normal"], "content": "custom", "note": "等待窝:橙漆框,里面是凹下去的浅木" },
+    "well_locked":       { "set": 1, "size": [180, 180], "nine": [54, 54, 54, 54], "face": [24, 24, 156, 156], "states": ["normal"], "content": "icon_only", "note": "看广告解锁的窝:橙色虚线框,里面空(品红底)" },
+    "plaque_top":        { "set": 1, "size": [540, 150], "nine": [90, 60, 90, 66], "face": [40, 30, 500, 108], "states": ["normal"], "content": "text_only", "note": "顶部关卡牌:蓝漆框浅木面,左右各一颗橙色木钉(只在两端 90px 内)" },
+    "progress_track":    { "set": 1, "size": [480, 42], "nine": [24, 21, 24, 21], "face": [6, 6, 474, 36], "states": ["normal"], "content": "custom", "note": "进度条底槽:橙漆细框,里面浅橙凹槽" },
+    "progress_fill":     { "set": 1, "size": [480, 42], "nine": [24, 21, 24, 21], "face": [0, 0, 480, 42], "states": ["normal"], "content": "custom", "note": "进度条填充:亮橙漆,上面一条高光" },
+    "tag_badge":         { "set": 1, "size": [96, 66], "nine": [30, 30, 30, 36], "face": [12, 10, 84, 52], "states": ["normal"], "content": "text_only", "note": "道具数量角标:橙漆框浅木面小圆角牌" },
+    "label_pill":        { "set": 1, "size": [240, 66], "nine": [42, 30, 42, 36], "face": [36, 10, 204, 52], "states": ["normal"], "content": "text_only", "note": "托盘每列底下的小牌:橙漆框浅木面,两端各一颗橙色木钉" },
+    "btn_round":         { "set": 2, "size": [180, 192], "face_circle": [90, 84, 60], "states": ["normal", "pressed"], "pressed_offset": [0, 8], "content": "icon_only", "note": "圆形按钮底座(暂停、跳过、道具共用):蓝漆圈、浅木面、底部蓝色厚边" },
+    "btn_primary":       { "set": 2, "size": [420, 156], "nine": [78, 60, 78, 78], "face": [24, 18, 396, 120], "states": ["normal", "pressed", "disabled"], "pressed_offset": [0, 10], "content": "text_only", "note": "主按钮:蓝漆胶囊,亮边 + 深蓝厚边;disabled 为灰漆" },
+    "btn_secondary":     { "set": 2, "size": [420, 156], "nine": [78, 60, 78, 78], "face": [24, 18, 396, 120], "states": ["normal", "pressed", "disabled"], "pressed_offset": [0, 10], "content": "text_only", "note": "次按钮:浅木面胶囊,橙漆框和橙色厚边" },
+    "icons":             { "set": 3, "size": [150, 150], "margin": 6, "content": "icon", "items": ["pause", "skip", "video", "bulb", "slot_plus", "hand", "sling", "chomper", "lock", "gear", "album", "gift", "star"], "note": "一整套小木头玩具图标,亮漆,同粗细同视角;不带底座" },
+    "deco_flower":       { "set": 4, "size": [120, 100], "content": "custom", "note": "白色五瓣小花 + 黄芯 + 两片绿叶;再出一个左右镜像的变体" },
+    "deco_sugar":        { "set": 4, "size": [90, 90], "content": "custom", "note": "一颗方糖(白色,细砂糖质感)" },
+    "nest_mound":        { "set": 4, "size": [300, 180], "content": "custom", "note": "木头做的小土丘,正面中间一个黑色拱形洞口,洞口底边在画布底边上方 18px" },
+    "box_neutral":       { "set": 4, "size": [210, 150], "nine": [60, 48, 60, 60], "face": [18, 12, 192, 120], "states": ["normal"], "content": "text_only", "note": "颜色盒:浅灰色上漆木头圆角方块(给程序按颜色着色用),有木纹、亮边、底部厚边" },
+    "bg_game":           { "set": 5, "size": [1080, 2340], "content": "custom", "note": "游戏页场景背景:阳光照着的厨房木桌面,左边糖罐和蓝格子布,右边蜂蜜罐,远处窗户;中间大片区域安静(会被画板和托盘盖住),整体比前景暗、略虚;没有任何界面元素" }
+  }
+}

@@ -8,6 +8,10 @@
 // “露在外面”= 这一格还在,并且上下左右至少有一格是“通的”(open)。
 // “通的”= 跑道,或者被搬空、且能一路连到跑道的格子。
 // 所以道具在画中间打出来的洞是封闭的,要等外面搬到那里才算通。
+//
+// 提前出发:一格已经有蚂蚁去搬、并且搬一次就没了(“马上就通”),它后面的格子也算够得着——
+// 后面的蚂蚁不用等前一只搬完再出发,而是马上跟上去,走到跟前排队,等前面那格真的搬走了再下嘴。
+// 所以 exposed 的意思是“露在外面,或者挡着它的那一格马上就通”。
 
 const INF = 0xffff;
 
@@ -24,6 +28,8 @@ export class Board {
   open: Uint8Array;
   exposed: Uint8Array;
   claimed: Uint8Array; // 已经有蚂蚁在路上
+  /** 被认领的格子搬空以后,离门口最多几步(认领时算好;给后面排队的蚂蚁算路用) */
+  soonDist: Uint16Array;
   dist: Uint16Array; // 从门口沿“通的”格子走过来要几步
   wall: Uint8Array;
 
@@ -48,6 +54,7 @@ export class Board {
     this.open = new Uint8Array(n);
     this.exposed = new Uint8Array(n);
     this.claimed = new Uint8Array(n);
+    this.soonDist = new Uint16Array(n).fill(INF);
     this.dist = new Uint16Array(n).fill(INF);
     this.wall = new Uint8Array(n);
     this.avail = new Int32Array(nColors + 1);
@@ -109,6 +116,7 @@ export class Board {
     b.open.set(this.open);
     b.exposed.set(this.exposed);
     b.claimed.set(this.claimed);
+    b.soonDist.set(this.soonDist);
     b.dist.set(this.dist);
     b.avail.set(this.avail);
     b.bites.set(this.bites);
@@ -185,17 +193,23 @@ export class Board {
     for (let h = 0; h < q.length; h++) this.relaxFrom(q[h], q);
   }
 
-  /** 这一格旁边、离门口最近的那个通的格子有多远(蚂蚁站在那儿搬) */
+  /** 从这一格走过去要几步:通的格子用实际距离;马上就通的(有蚂蚁去搬、搬一次就没)用认领时算好的距离;其它走不了 */
+  private via(n: number): number {
+    if (this.open[n]) return this.dist[n];
+    return this.claimed[n] && this.hp[n] === 1 ? this.soonDist[n] : INF;
+  }
+
+  /** 这一格旁边、离门口最近的那个能站的格子有多远(蚂蚁站在那儿搬) */
   private approachDist(i: number): number {
     let d = INF;
     for (let k = 0; k < 4; k++) {
-      const n = i + this.nb[k];
-      if (this.open[n] && this.dist[n] < d) d = this.dist[n];
+      const v = this.via(i + this.nb[k]);
+      if (v < d) d = v;
     }
     return d;
   }
 
-  /** 给颜色 c 的下一只蚂蚁挑目标:露在外面、没人认领、离门口最近。没有就返回 -1。 */
+  /** 给颜色 c 的下一只蚂蚁挑目标:够得着(露在外面,或者挡着它的那格马上就通)、没人认领、离门口最近。没有就返回 -1。 */
   pickTarget(c: number): number {
     if (this.avail[c] <= 0) return -1;
     let best = -1;
@@ -216,8 +230,17 @@ export class Board {
   }
 
   claim(i: number): void {
+    this.soonDist[i] = Math.min(INF, this.approachDist(i) + 1);
     this.claimed[i] = 1;
     this.avail[this.color[i]]--;
+    if (this.hp[i] !== 1) return; // 结冰的格子这一口搬不走,后面的还得等
+    // 这一格马上就通:它后面的格子现在就可以派蚂蚁过去排队
+    for (let k = 0; k < 4; k++) {
+      const n = i + this.nb[k];
+      if (!this.color[n] || this.exposed[n]) continue;
+      this.exposed[n] = 1;
+      if (!this.claimed[n]) this.avail[this.color[n]]++;
+    }
   }
 
   /** 认领了这一格的蚂蚁搬下一口。返回这一格是否被搬走。 */
@@ -251,29 +274,27 @@ export class Board {
     return saved;
   }
 
-  /** 从门口走到目标格的路径:[门口, …, 搬的时候站的格子, 目标格] */
+  /**
+   * 从门口走到目标格的路径:[门口, …, 搬的时候站的格子, 目标格]。
+   * 路上可能有“马上就通”的格子(前面的蚂蚁正要搬走),走到那儿没通就停下排队(Game.step 管)。
+   */
   pathTo(target: number): number[] {
-    let a = -1;
-    let d = INF;
-    for (let k = 0; k < 4; k++) {
-      const n = target + this.nb[k];
-      if (this.open[n] && this.dist[n] < d) {
-        d = this.dist[n];
-        a = n;
-      }
-    }
     const path = [target];
-    while (a !== -1) {
-      path.push(a);
-      if (a === this.gate) break;
+    let a = target;
+    let d = INF;
+    for (;;) {
       let next = -1;
       for (let k = 0; k < 4; k++) {
         const n = a + this.nb[k];
-        if (this.open[n] && this.dist[n] === this.dist[a] - 1) {
+        const v = this.via(n);
+        if (v < d) {
+          d = v;
           next = n;
-          break;
         }
       }
+      if (next === -1) break;
+      path.push(next);
+      if (next === this.gate) break;
       a = next;
     }
     return path.reverse();

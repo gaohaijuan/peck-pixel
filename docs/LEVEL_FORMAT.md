@@ -2,13 +2,13 @@
 
 ## 1. 加一关只需要做什么
 
-1. 在 `tools/draw-levels.ts` 里用画笔(`tools/pixel.ts`)画一幅画,写名字和顿悟点。画多大、至少几种颜色看 `DIFFICULTY.md` 第 5 节的表(`npm run draw` 不合要求会提示)。
-2. `npm run draw` 写出 `levels/src/NNN-名字.json`;`npm run preview` 生成总览图 `levels/preview.png`,看画认不认得出来。
+1. 在 `tools/emoji-levels.ts` 的列表里加一行:关卡号、名字、Twemoji 图案(`tools/twemoji/` 里的文件名,没有就从 Twemoji 仓库下载放进去)、顿悟点。画多大、至少几种颜色按公式自动算(`DIFFICULTY.md`),不合要求 `npm run draw` 会提示,换一个颜色多的图案。
+2. `npm run draw` 写出 `levels/src/NNN-名字.json`(冰块关自动挑一种颜色结冰);`npm run preview` 生成总览图 `levels/preview.png`,看画认不认得出来。
 3. `npm run levels`。它按公式定难度和机关,排出托盘、验证能通关、测难度,写进 `src/levels/levels.json`。
 4. 输出里这一关是 ✓ 才算成;是 ✗ 就按提示改(多半是改画)。
 5. `npm run dev`,打开 `http://localhost:5173/?level=NNN` 亲自玩一遍。
 
-关卡号必须从 1 开始连续,不能跳号。也可以不用画笔、直接手写 json(`npm run draw` 只覆盖它自己画的那些关)。
+关卡号必须从 1 开始连续,不能跳号。也可以直接手写 json(`npm run draw` 只覆盖列表里有的那些关)。
 
 ## 2. 源文件
 

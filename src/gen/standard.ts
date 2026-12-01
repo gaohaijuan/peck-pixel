@@ -2,7 +2,7 @@
 
 import { BED_COLOR } from '../core/config.ts';
 import type { LevelDef, LevelStats } from '../core/types.ts';
-import { artSpec, F, measuredDifficulty, mindlessCaps, targetWinRate } from './formula.ts';
+import { artSpec, F, isHardLevel, measuredDifficulty, mindlessCaps, targetWinRate } from './formula.ts';
 
 /** 测难度时每种机器人打几局(tune = 出题调难度时用,省一点) */
 export const MEASURE_RUNS = { cautious: 200, lookahead: 30, random: 200, cautiousTune: 100, randomTune: 50 };
@@ -15,7 +15,7 @@ export const SEED_TUNE = 1000;
 export const SEED_VERIFY = 500000;
 
 /** 出题算法、机器人或公式改了、会让同一份关卡源文件排出不同托盘时,把这个数加一(build-levels 的缓存靠它失效) */
-export const GEN_VERSION = 7;
+export const GEN_VERSION = 10;
 
 /** 两种颜色至少要差这么多(RGB 距离),玩家才能一眼分清 */
 export const MIN_COLOR_GAP = 60;
@@ -30,8 +30,11 @@ export function colorGap(a: string, b: string): number {
 }
 
 /** 只看难度那几条(出题工具换种子重排时用):返回不达标的条目 */
-export function checkDifficulty(d: number, stats: Pick<LevelStats, 'cautious' | 'lookahead' | 'random' | 'rote'>): string[] {
+export function checkDifficulty(d: number, stats: Pick<LevelStats, 'cautious' | 'lookahead' | 'random' | 'rote' | 'early'>, id = 0): string[] {
   const out: string[] = [];
+  if (isHardLevel(id) && stats.early > F.earlyMax) {
+    out.push(`难关输得太早:谨慎型有 ${pct(stats.early)} 的局在搬完 ${pct(F.earlyAt)} 之前就堵死,应不超过 ${pct(F.earlyMax)}(要让玩家输在后半程)`);
+  }
   const got = measuredDifficulty(stats.cautious);
   if (d < 10) {
     if (stats.cautious < 0.9) out.push(`入门关要人人能过:谨慎型通关率 ${pct(stats.cautious)},应不低于 90%`);
@@ -49,12 +52,14 @@ export function checkDifficulty(d: number, stats: Pick<LevelStats, 'cautious' | 
 /** 返回不达标的条目;空数组表示通过 */
 export function checkStandard(def: LevelDef, stats: LevelStats): string[] {
   const d = def.difficulty ?? 0;
-  const out = checkDifficulty(d, stats);
+  const out = checkDifficulty(d, stats, def.id);
   if (!def.aha || def.aha.trim().length < 6) out.push('顿悟点没写,或者太短');
   const spec = artSpec(d);
   const cells = def.art.reduce((s, row) => s + [...row].filter((ch) => ch !== '.').length, 0);
+  const side = Math.max(def.art.length, def.art[0]?.length ?? 0);
+  if (Math.abs(side - spec.side) > F.sideTol) out.push(`画的边长不合公式:这个难度较长的一边该是 ${spec.side} 格左右,现在 ${side} 格`);
   if (cells < spec.cellsMin || cells > spec.cellsMax) {
-    out.push(`画的大小不合公式:这个难度该是 ${spec.side}×${spec.side} 左右(${spec.cellsMin}–${spec.cellsMax} 格),现在 ${cells} 格`);
+    out.push(`画的格子数不合公式:这个难度该在 ${spec.cellsMin}–${spec.cellsMax} 格,现在 ${cells} 格`);
   }
   const keys = Object.keys(def.palette);
   if (keys.length < spec.colorsMin) out.push(`颜色太少:这个难度至少要 ${spec.colorsMin} 种颜色,现在 ${keys.length} 种`);
@@ -68,7 +73,8 @@ export function checkStandard(def: LevelDef, stats: LevelStats): string[] {
       if (colorGap(a, b) < MIN_COLOR_GAP) out.push(`颜色 "${keys[i]}"(${a})和 "${keys[j]}"(${b})太接近,玩家分不清`);
     }
   }
-  if (def.id === 1 && stats.crates > 8) out.push('第一关太长:盒子不要超过 8 个');
+  // 原来是 8 个;12-01 用户定第 1 关加天蓝底 + 木框(颜色更丰富),8 种颜色按层拆完是 11 盒,放宽到 12
+  if (def.id === 1 && stats.crates > 12) out.push('第一关太长:盒子不要超过 12 个');
   return out;
 }
 

@@ -141,6 +141,22 @@ function playWith(g: Game, choose: (g: Game) => number): { won: boolean; picks: 
   return { won: g.status === 'won', picks, peakSlots };
 }
 
+/**
+ * 通关率 + 输法:打 runs 局,rate = 赢的比例,early = 搬完不到 earlyAt(按块数)就输掉的局占全部局的比例。
+ * early 高说明“一开局就堵死”,玩家还没进入状态就输了;难关要尽量让玩家输在后半程。
+ */
+export function winStats(make: () => Game, kind: BotKind, runs: number, seedBase: number, earlyAt: number): { rate: number; early: number } {
+  let wins = 0;
+  let early = 0;
+  for (let i = 0; i < runs; i++) {
+    const g = make();
+    const total = Math.max(1, g.board.remaining);
+    if (playOut(g, kind, seedBase + i).won) wins++;
+    else if (1 - g.board.remaining / total < earlyAt) early++;
+  }
+  return { rate: wins / runs, early: early / runs };
+}
+
 /** 通关率:同一关用不同的随机种子打 runs 局(种子从 seedBase 起) */
 export function winRate(make: () => Game, kind: BotKind, runs: number, seedBase = 1000): number {
   let wins = 0;

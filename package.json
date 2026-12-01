@@ -1,6 +1,6 @@
 {
   "name": "peck-pixel",
-  "version": "0.1.2",
+  "version": "0.2.6",
   "private": true,
   "type": "module",
   "description": "糖画小蚂蚁(暂定名)— 像素画颜色排序解谜小游戏",
@@ -8,16 +8,36 @@
     "dev": "node tools/build.ts --serve",
     "build": "node tools/build.ts",
     "build:wx": "node tools/build.ts --wechat",
+    "build:app": "node tools/build.ts --app",
+    "apk": "node tools/build.ts --app --apk",
+    "aab": "node tools/build.ts --app --release --aab",
     "levels": "node tools/build-levels.ts",
     "test": "node --test tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test",
-    "draw": "node tools/draw-levels.ts",
+    "draw": "node tools/emoji-levels.ts",
+    "font": "node tools/build-font.ts",
+    "kit": "node tools/kit-cut.ts",
     "preview": "node tools/preview-levels.ts"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@resvg/resvg-js": "2.6.2",
     "@types/node": "^26.6.6",
+    "@types/pngjs": "^6.0.5",
     "esbuild": "^0.28.2",
+    "fontkit": "^2.0.4",
+    "jpeg-js": "^0.4.4",
+    "pngjs": "^7.0.0",
+    "subset-font": "^2.9.0",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "8.5.1",
+    "@capacitor-firebase/analytics": "8.6.0",
+    "@capacitor-firebase/crashlytics": "8.6.0",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3"
   }
 }

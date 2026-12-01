@@ -8,7 +8,8 @@
 | 只用一张 Canvas 2D 画布,界面全部自己画 | 微信小游戏没有 DOM。从第一天起就不用 DOM,搬进微信时不用重写界面 |
 | 规则层(`src/core`)是纯逻辑、固定步长 | 机器人、出题工具、真实游戏跑的是同一份规则,“机器人测出来的就是玩家玩到的”;同样的操作永远得到同样的结果,可以回放 |
 | 平台差异收在 `src/platform` 一个接口里 | 网页、微信各一个实现;以后上抖音小游戏或套壳上应用商店,再加一个实现 |
-| 开发依赖只有 esbuild(打包)和 typescript(检查类型) | 测试用 Node 自带的测试运行器直接跑 `.ts`,不装测试框架 |
+| 开发依赖只有 esbuild(打包)、typescript(检查类型)、resvg(出关卡时把 Twemoji 图案渲染成像素) | 测试用 Node 自带的测试运行器直接跑 `.ts`,不装测试框架 |
+| App 版用 Capacitor 套壳 + AdMob + Firebase Analytics 插件(2026-11-28 用户批准的例外) | 安卓/苹果应用商店渠道:统计用 Firebase、广告用 AdMob,只能走原生插件。这些依赖只进 App 包(`src/main.app.ts`),网页版和微信版不打进去 |
 
 要求 Node 24 以上(直接运行 TypeScript)。因此代码里不能用 `enum`、构造函数参数属性这类需要编译的写法(`tsconfig.json` 里的 `erasableSyntaxOnly` 会拦住),导入路径要写 `.ts` 后缀。
 
@@ -32,7 +33,7 @@ src/gen/              出题:只在工具里用,不会打进游戏包
 src/app/              界面层
   app.ts                主循环
   gameScreen.ts         游戏页:排版、输入、动画、弹窗
-  draw.ts               外观:所有“长什么样”(现在是代码画的占位图)
+  draw.ts               外观:所有“长什么样”(全部代码画)
   ui.ts                 点击区域登记
   strings.ts            所有文字
   progress.ts           存档
@@ -40,10 +41,18 @@ src/platform/         平台层
   types.ts              Platform 接口
   web.ts                网页实现
   wechat.ts             微信小游戏实现(骨架,未在真机验证)
+  capacitor.ts          App 壳实现(安卓/苹果,AdMob + Firebase;未在真机验证)
+  appServices.ts        App 版广告、打点的纯逻辑(有测试)
+  appIds.ts             App 版广告 ID(留空 = 谷歌测试 ID)
+android/ ios/           Capacitor 生成的原生工程(要提交;网页包是 cap sync 拷进去的,不提交)
 src/levels/levels.json  打进游戏包的关卡(自动生成,要提交)
-src/main.web.ts / main.wx.ts   两个入口
+src/main.web.ts / main.wx.ts / main.app.ts   三个入口(网页 / 微信 / App 壳)
 tools/build.ts        打包、开发服务
 tools/build-levels.ts 出题 + 验证 + 测难度
+tools/emoji-levels.ts 关卡用哪个图案(npm run draw 写出 levels/src)
+tools/emoji-art.ts    Twemoji 图案 → 像素画(描轮廓、补明暗、颜色分得清)
+tools/twemoji/        图案 SVG 和授权说明(CC-BY 4.0,游戏里要署名)
+tools/preview-levels.ts 关卡总览图(npm run preview)
 tests/core.test.ts    规则层测试
 web/index.html        网页版外壳
 ```
@@ -57,6 +66,11 @@ web/index.html        网页版外壳
 | `npm run dev` | 打包并在 5173 端口起服务(改代码自动重新打包)。同一网络的手机用 `http://<本机IP>:5173` 试玩;加 `?level=5` 直接进第 5 关 |
 | `npm run build` | 生成 `dist/web`(可直接部署的静态文件) |
 | `npm run build:wx` | 生成 `dist-wx`(微信小游戏工程目录) |
+| `npm run build:app` | 生成 `dist/app` 并拷进 `android/`、`ios/`(加 `-- --release` 打正式包,会先检查广告 ID 和 Firebase 配置) |
+| `npm run apk` | `build:app` 后编安卓调试包到 `dist/apk/`(不能放 `dist/app/`:那是 App 的网页目录,会被打进下一个包) |
+| `npm run kit` | 把 `art/kit-src/` 的部件图拆成游戏用的图集 `src/art/`(见第 6 节“美术”) |
+| `npm run draw` | 按 `tools/emoji-levels.ts` 把图案转成关卡源文件 `levels/src/*.json` |
+| `npm run preview` | 关卡总览图 `levels/preview.png` |
 | `npm run levels` | 出题 + 验证 + 测难度,写 `src/levels/levels.json`。有一关不合格就以失败退出 |
 | `npm test` | 规则层测试 |
 | `npm run check` | 类型检查 + 测试。**每次改完都要过** |
@@ -108,11 +122,16 @@ web/index.html        网页版外壳
 - 排版在 `GameScreen.layout()`:按屏幕宽高算出各区域的位置;画框占用标题和窝之间剩下的全部空间,所以不同长宽比的手机都能用。顶部按 `Platform.safeArea()` 让开刘海和微信右上角的胶囊按钮。
 - 调试:网页版把游戏页挂在 `window.__screen` 上,控制台里可以直接看 `__screen.game`,也可以 `__screen.load(5)` 跳关。自动化测试(Playwright)就是这么驱动的。
 
-### 美术:全部代码画
-- 游戏里没有任何图片文件,所有东西都在 `draw.ts` 里用 Canvas 画(野餐布、木托盘、糖块、纸盒、探头的蚂蚁、饼干窝、按钮、图标)。
-- 2026-11-17 用户决定:Codex 切的图不如代码画的好看,**不再用切图,界面全部由总指挥直接写代码**。之前接入过的切图(`assets/ui/`、`art.ts`)已经删掉。
-- 好处:包很小(game.js 约 65 KB)、任何调色板都能用、微信里不用担心图片加载和染色。
-- 改风格先改 `THEME`;每个“东西”一个函数,函数名就是它画的东西。
+### 美术:部件图 + 代码拼(2026-11-30 起,工作室基线 51)
+- **风格 C 彩绘木头**(`docs/art/style.md`,锚图 `art/style/anchor*.png`):厨房木桌背景、蓝漆框的浅木画板和托盘、橙漆框的等待窝、上漆木头的颜色盒和圆按钮、木头玩具图标。
+- **部件库**:清单 `art/kit.json`(每个部件的尺寸、九宫边、可写区)→ Codex 按清单出部件图(品红底,原图存 `art/kit-src/set1..5.png`,任务单和自检报告见 `art/kit-src/codex-report.md`)→ `npm run kit`(`tools/kit-cut.ts`)抠底、拆件、缩放、打包成 `src/art/kit.jpg`(颜色)+ `kit-a.png`(白色 + 透明通道)+ `kit.json`(位置、九宫边、可写区)+ `bg_game.jpg`。**不手改 `src/art/`,改了部件图重跑 `npm run kit`**;`tests/kit.test.ts` 检查代码里用到的部件都在。
+- **运行时**:`app.ts` 把图片和 `kit.json` 交给 `kit.ts` 的 `loadKit()`(经 `Platform.loadImage`:网页 / App 是打进 game.js 的 data URL,微信是 `art/` 下的文件),启动时合成一张离屏图集;读好前和读不到时 `hasKit()` 为 false,`draw.ts` 里每个函数退回原来的代码画法。`drawPart()` 九宫拉伸贴图,`drawTinted()` 给颜色盒着色(灰木头 × 颜色,再乘回 `tintGain` 让颜色和色板一样鲜),`drawSceneBg()` 铺背景。
+- **画板上的糖块**仍是代码画:一颗颗凸起的豆子(`paintFace`:同色压暗的缝 + 圆角豆面上亮下暗 + 左上小高光)。蚂蚁、文字、粒子也是代码画。
+- **字体**:游戏自带两款字体(都是 SIL OFL 1.1,可免费商用,授权文件在 `tools/fonts/`):站酷快乐体管中文,Lilita One 管数字和字母。完整字体不进包,`npm run font`(`tools/build-font.ts`)按 `strings.ts` + 关卡名字 + 档位名字挑出用到的字,生成 `src/fonts/ui.ttf`、`num.ttf`(共约 75 KB)和 `chars.txt`(字的清单)。**改了文字就要重跑 `npm run font`**,不然新字会掉回系统字体——`npm run check`(`tests/fonts.test.ts`)和打包都会检查。网页版 / App 版把字体当字节打进 game.js(`platform/webFonts.ts`,入口等字体装好再开始画);微信版打包时拷到 `fonts/` 下用 `wx.loadFont`(没在真机上验证过)。这两款字体只有一种粗细,`setFont()` 不再用加粗。
+- **文字上下居中**:`text()` 按这行字实际占的墨迹居中,不按行框;放进按钮、盒子里的字不用再手调偏移。要量字宽先 `setFont()`。
+- 画的颜色显示时整套重新配色(`displayPalette()`):深而发灰的变纯黑、近白的变纯白、彩色提鲜;再在 OKLab 颜色空间里把同一关挤得太近的颜色一点一点挪开,直到任意两种差 ≥ `PALETTE_GAP` 附近(测试卡 0.135)。关卡数据和出题的颜色检查仍用原色。**颜色看着发乌或分不清先查这里,不要去改关卡数据。**(以后手画的关卡按原配色显示,见 `docs/art/level-art-standard.md`,还没接。)
+- 性能:代码画的大件用 `cached()` 画一次存成小图;糖块、蚂蚁先画进离屏小画布,每帧直接贴;整幅画也缓存成一张,格子变了才重画(`BoardPainter`,`gameScreen` 的 `boardVer`)。着色后的颜色盒按颜色和尺寸缓存。棋盘格子下标一律用 `board.index(x, y)`(四周有跑道和墙,不是 `y*w+x`)。
+- 包大小:网页版 game.js 约 1 MB(图片约 0.6 MB 以 data URL 打进去);微信包约 0.84 MB。
 
 ## 7. 平台层
 
@@ -128,6 +147,23 @@ web/index.html        网页版外壳
 
 验证过一项,就把 `wechat.ts` 文件头的警告里对应的话删掉。
 
+### App 版(安卓 / 苹果,2026-11-29 起)
+- 技术:Capacitor 8 把 `dist/app`(网页包)装进原生壳;`src/platform/capacitor.ts` 在网页实现的基础上换掉安全区、激励视频(`@capacitor-community/admob`)、打点(`@capacitor-firebase/analytics`)。广告和打点的纯逻辑在 `appServices.ts`(有测试)。
+- 命令:`npm run build:app` 打包并 `cap sync` 进 `android/`、`ios/`;`npm run apk` 再编一个安卓调试包到 `dist/apk/`(本机 JDK 21 在 `~/.local/opt/jdk-21`,安卓 SDK 在 `~/Android/Sdk`)。苹果包要在 Mac 上用 Xcode 编。
+- **开发包一律用测试广告**(自己点自己的真广告会被 AdMob 封号);`npm run build:app -- --release` 才用真 ID,并且会检查下面这些都填好了,缺一项就不打:
+  1. `src/platform/appIds.ts`:安卓、苹果的激励视频广告单元 ID(现在留空 = 谷歌测试单元)。
+  2. `android/app/src/main/res/values/strings.xml` 的 `admob_app_id`、`ios/App/App/Info.plist` 的 `GADApplicationIdentifier`:AdMob 应用 ID(现在是谷歌测试 ID)。
+  3. Firebase 配置文件:`android/app/google-services.json`;苹果的 `GoogleService-Info.plist` 放进 `ios/App/App/` 并在 Xcode 里加进工程。没放时游戏照常运行,只是不上报。
+  4. `capacitor.config.json` 的 `appId`(包名,现在是占位的 `com.peckpixel.game`;上架后不能改,定了正式名字再改)。
+- 还要做:应用图标和启动图(现在是 Capacitor 默认的);上架签名;欧洲用户的同意弹窗(代码里已经接了 UMP,要在 AdMob 后台建好“隐私和消息”);真机逐项验证(画面、触摸、安全区、存档、广告看完才给奖励、Firebase DebugView 里能看到事件)。
+- 用户群提醒:国内安卓手机大多没有谷歌服务,Firebase 和 AdMob 在国内用不了;App 版面向的是海外商店。
+
+### 正式包:打包、签名、冒烟(2026-12-01)
+1. 252 上 `npm run aab`:正式包检查(广告 ID、Firebase 配置、法律页网址、R8)→ `--release` 打网页(`__APP_RELEASE__` 为 true:真广告单元、关卡不全解锁)→ gradle `bundleRelease`(R8 + 资源收缩)→ `dist/aab/AntParade-<版本>-<code>-unsigned.aab`。
+2. 拷到 Windows 主机,跑 `tools/release/sign_aab.ps1 -Unsigned … -Version … -Code …`:用保险库里的上传密钥签名(密码 DPAPI,只在进程内存里),核证书 SHA-256、合并清单(包名、版本、非调试、targetSdk 36、appCategory game、正式 AdMob ID、Firebase 默认关、无 MobileAdsInitProvider/ADSERVICES/敏感权限)、包里没有密钥文件;输出 `antparade-v<版本>-<code>-play-upload-signed.aab` 和一个调试密钥签的通用 APK(只给模拟器冒烟)。
+3. 模拟器装通用 APK:冷启动不初始化广告 → 过第 1 关 → 选 12 岁及以下(不发统计)→ 看 logcat 有广告请求、没崩溃。模拟器自动算测试设备,正式广告单元也只回测试广告。
+4. 上传密钥只生成一次(`tools/release/new_upload_key.ps1`,已有就拒绝);证书指纹记在基准 00 第 4 节。
+
 ## 8. 数据
 
 `Platform.track(事件, 属性)` 已经在这些地方打点:
@@ -138,7 +174,8 @@ web/index.html        网页版外壳
 | `level_win` | level, picks, boosters, stars, tick, attempt | 通关率、平均试几次 |
 | `level_stuck` | level, picks, remaining, tick | 卡在哪一关、卡在这一关的什么阶段 |
 | `pick` | level, col, n, tick | 每一步点了什么(加上关卡号就能回放整局) |
-| `booster` / `hint` / `ad` | level, kind 或 placement | 道具和广告在哪里被用 |
+| `booster` / `hint` / `ad` | level, kind 或 placement | 道具和广告在哪里被用(广告位置名见 `GAMEPLAY.md` 第 6 节) |
+| `daily_gift` | level | 每日礼包领了多少 |
 
 网页版现在只是把这些存在 `window.__track` 里;统计后台还没有。后台要回答四个问题:每关多少人开始 / 通关;平均试几次才过;在哪一关流失最多;每一步点了什么。上线后用真人数据校准 `standard.ts` 里的难度档。
 

@@ -30,6 +30,8 @@ export type LevelStats = {
   layers: number;
   /** 谨慎型机器人通关率(0–1) */
   cautious: number;
+  /** 谨慎型搬完不到 35% 就堵死的局占的比例(0–1;难关要 ≤ 70%) */
+  early: number;
   /** 推演型机器人通关率(0–1) */
   lookahead: number;
   /** 乱点(随便拿)的通关率(0–1) */
@@ -51,6 +53,8 @@ export type LevelDef = {
   mechanics?: ('mystery' | 'chain' | 'ice')[];
   /** 顿悟点:玩家想通以后会说的那句话。写不出来的关要重做。 */
   aha: string;
+  /** 手画的关卡(docs/art/level-art-standard.md):按调色板原色显示,不走界面的自动配色(displayPalette) */
+  handmade?: boolean;
   /** 调色板:键是单个字符,值是 #rrggbb。'.' 保留给空格子。 */
   palette: Record<string, string>;
   /** 像素画,每行一个字符串,字符是调色板的键,'.' 表示空 */
