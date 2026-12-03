@@ -82,3 +82,11 @@
 | 16 | sweet_stall | ✗ 退回 | 遮阳棚、柱子、罐子之间的品红空隙转成格子后变成一个个洞，又被描上黑圈，满是碎黑点；罐子太小。重画：罐子后面加一整块实心后墙（不留空隙），罐子减到两个、更大 |
 
 **下一批（第 02 批）要求**：大物件优先（难关不够用）；造型里不要留品红空隙（内部的洞会被描黑圈，除非像甜甜圈那样是造型本身的洞）；每个造型 6–8 种颜色、里面有外面看不到的颜色（docs/level-art.md 第 3 节「按部位藏色」）。
+
+## 第 02 批（2026-12-03 派给项目美术师 Codex；提示词 art/prompts/levels/figures_02.prompt.txt，风格锚图 = 第 01 批总图）
+
+前 4 个是第 01 批退回的重画，后 12 个是难关用的大物件（每个 5–8 色、里面有外面看不到的颜色、造型内部不留品红空隙）：
+1 `honey_pot_v2` 蜂蜜罐（横宽带、一大颗蜂蜜滴）· 2 `picnic_basket_v2` 野餐篮（三道宽条纹布、一个苹果）· 3 `teapot_v2` 茶壶（粗壶嘴、大洞把手）· 4 `sweet_stall_v2` 糖果摊（实心后墙、两个大罐）·
+5 `bakery_shop` 面包店 · 6 `candy_factory` 糖果工厂 · 7 `cupcake_house` 纸杯蛋糕屋 · 8 `lemonade_stand` 柠檬水摊 ·
+9 `candy_train` 糖果火车 · 10 `chocolate_fountain` 巧克力喷泉 · 11 `cake_palace` 婚礼蛋糕宫殿 · 12 `cupcake_balloon` 纸杯蛋糕热气球 ·
+13 `ice_cream_parlour` 冰淇淋店 · 14 `donut_shop` 甜甜圈店 · 15 `sweets_cupboard` 糖果柜 · 16 `candy_cart` 糖果推车
