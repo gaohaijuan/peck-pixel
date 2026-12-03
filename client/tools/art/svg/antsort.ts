@@ -14,7 +14,8 @@ import type { Piece } from './pieces';
 const WOOD = '#B9733A';
 const WOOD_DARK = '#7A4520';
 const WOOD_LIGHT = '#E3A764';
-const BED = '#F6E7C8';
+/** 画框里的底色（蚂蚁走的地方）：和每种方糖色 RGB 距离 ≥ 60，搬空以后奶白、黄的糖也分得清（tests/antsort.test.ts 查） */
+export const BED = '#C9A57A';
 const ANT = '#4A2614';
 
 function lin(id: string, stops: [number, string][], x2 = 0, y2 = 1): string {

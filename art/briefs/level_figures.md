@@ -166,3 +166,8 @@
 | 16 | cupcake_van | 24 / 28 | 29–30% | 3 | 0 | **难关** | |
 
 **难关能用的现在一共 10 个**：ice_cream_truck、sweet_stall_v2、ice_cream_parlour、lemonade_stand_v2、donut_shop_v2、sweets_cupboard_v2、candy_tram、sundae_boat、cake_slice、cupcake_van。
+
+第 03 批复审（喷喷小龙负责人）：通过，三个数和档位与他独立量的一致。补充：
+- 奶白在外沿（柠檬水摊、甜甜圈店、公交车、圣代船）：画框底色原来是米色 #F6E7C8，和奶白方糖只差 19，外圈黑糖搬走后分不清 → 底色改成暖木色 #C9A57A（和 12 种方糖色最小距离 97），测试 `tests/antsort.test.ts` 守住 ≥ 60。进游戏截手机尺寸的图再确认。
+- 出图单再加一条：`Windmill blades and similar crossing parts: draw as an upright plus (+), never diagonal.`（风车扇叶斜着压在塔身上，转出来乱）。
+- 难关 10 个够撑到第 40 关以后，**出图先停**，下一批等排关缺什么再出（顺带重画糖果店）。
