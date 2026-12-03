@@ -1,0 +1,27 @@
+{
+  "_comment": "关卡数据示例（docs/levels-format.md 第 2 节）：一关一个对象，layout 从上到下一行一个字符串：0–5 或 r b y g p o 颜色，# 木箱，* 炸弹，. 空洞，? 随机。导入：GAME=tapclear ./run.sh level-import levels/tapclear/sample-levels.json --from 31",
+  "levels": [
+    {
+      "id": 1,
+      "kind": "normal",
+      "w": 7,
+      "h": 8,
+      "colors": 4,
+      "moves": 22,
+      "goals": [{ "color": 0, "count": 20 }, { "crate": 6 }],
+      "layout": [
+        "..???..",
+        ".?????.",
+        "???????",
+        "???????",
+        "#?#?#?#",
+        "???????",
+        ".?#?#?.",
+        "..???.."
+      ],
+      "special": 6,
+      "coins": 30,
+      "pass": 0.45
+    }
+  ]
+}

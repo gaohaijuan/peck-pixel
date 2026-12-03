@@ -1,0 +1,9 @@
+# 排序玩法（game/sort）的数值表：一行一关，列名就是出题参数（docs/levels-format.md 第 3 节，含义见 client/assets/scripts/core/sort/config.ts 的 LevelParams）。
+# ropes 开局几根绳（含 1 根空绳）；cap 每根容量；colors 几种颜色；target 过关收几篮；free 开局空几格；hidden 问号块几个；locks 锁几根；emptyPark 空绳开局是空的（true/false）
+# 可选列：waveHidden、countLocks（JSON 数组不能写在 CSV，用 JSON 表）、emptyPots、fullRopes、capVary、ice、frozenPots、ties、legal、breaks；kind 关卡类型；pass 目标过关率；coins 首次过关金币；note 备注（不进游戏）
+id,kind,ropes,cap,colors,target,free,hidden,locks,emptyPark,pass,coins,note
+1,normal,3,3,2,2,3,0,0,true,0.95,20,教学：两种颜色
+2,normal,4,4,3,3,4,0,0,true,0.92,20,
+3,normal,5,4,4,5,6,1,0,true,0.9,20,第一次出问号块
+4,normal,5,4,4,6,6,0,1,true,0.88,25,第一次出锁
+5,hard,6,5,6,8,6,1,0,false,0.7,40,难关

@@ -1,0 +1,14 @@
+{
+  "_comment": "输出路径（相对 resources，不带扩展名；boot/ 开头 = assets/boot）: [来源（raw: 开头 = art/raw 下的相对路径，否则相对仓库根）, 显示宽（设计单位，按 3 倍缩放、不放大）, png | jpg]。键名去掉 _example_ 前缀才会处理。登记了的图 ./run.sh theme 不删不写；_keep 是切图工具（cut_sheet.py）切出来的前缀（例 ui/game/vx_），同样不删不写",
+  "_example_ui/bg/home": [
+    "raw:<批次>/home.png",
+    750,
+    "jpg"
+  ],
+  "_example_card/c01": [
+    "raw:<批次>/c01.png",
+    120,
+    "png"
+  ],
+  "_keep": []
+}

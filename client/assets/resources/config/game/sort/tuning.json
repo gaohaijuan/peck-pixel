@@ -1,0 +1,99 @@
+{
+ "_comment": "排序玩法（game/sort，果园 Flower Sort 的局内）的手感数值，照果园 game_ui.json 原样搬来：board 场地布局和手感、pieces 每种颜色的元素（出图前程序画）、clock 限时关、tray 救场道具提示、finish 收尾自动走、captions 第几关场地下面写一行说明",
+ "board": {
+  "_comment": "场地布局和手感（game/board.ts；比例见 docs/ux/game.md）：列宽、花的直径上限，花占列宽的比例，格高是花的几倍，竹竿粗、lineW（不用了，绳由 draw.ts 画）、竹竿到第一朵花的距离，绳尾比最后一格长出几格（tailOfCell），场地和收成花廊之间最多留多少（topGap），拿起放大、拖动时往上提、点选悬起多高，落花、收盆每朵、开局每根绳的间隔（秒）；sunGlow 阳光盆后面那圈光的直径是盆宽的几倍",
+  "maxColW": 106,
+  "maxFlower": 90,
+  "flowerOfCol": 0.84,
+  "cellOfFlower": 1.24,
+  "beamH": 34,
+  "sunGlow": 1.95,
+  "lineW": 6,
+  "ropeTop": 26,
+  "liftScale": 1.08,
+  "dragLift": 40,
+  "pickLift": 24,
+  "flySec": 0.17,
+  "collectStep": 0.045,
+  "introStagger": 0.06,
+  "tailOfCell": 0.4,
+  "topGap": 84
+ },
+ "flowers": {
+  "_comment": "花和场地的样子（规格 docs/ux/game.md）。画面是果园集市（art/briefs/orchard-reskin.md）：规则层的「花」画成水果、「盆」画成藤篮，都是 Codex 出的位图：ui/flower/f_<颜色号>、f_hidden，ui/pot/pot_<颜色号>、pot_park。kinds[颜色号]：petal 是这种颜色（绳子、粒子用，取自藤篮里垫布的颜色），name 是哪种水果。颜色号的顺序就是关卡用色的顺序：颜色少的关只用前几种，所以前面几种色相拉得最开（草莓红、香蕉黄、蓝莓蓝、梨黄绿、葡萄紫、桃粉，第 7 种起才有小西瓜深绿，第 8 种起橘子，第 9 种栗子棕，第 10 种山竹奶白（只有 10 色关用）：7 色以内的关不会同时有香蕉和橘子；2026-11-30 按用户选的「A 亮面卡通」整套重画）。park 白绳、parkLine 白绳的边；beam 摊位木杆；basket 藤篮、麻绳、纸签的边；vine 锁的果树叶（解锁时的光点）、收成栏的绿；glowOk 能放的绳、glowFrom 出发的绳；hint 提示框和提示的落点圈",
+  "kinds": [
+   {
+    "petal": "#FA3449",
+    "name": "红色草莓"
+   },
+   {
+    "petal": "#FFD423",
+    "name": "黄色香蕉"
+   },
+   {
+    "petal": "#3786FF",
+    "name": "蓝色蓝莓"
+   },
+   {
+    "petal": "#A1DE35",
+    "name": "黄绿色梨"
+   },
+   {
+    "petal": "#A957EA",
+    "name": "紫色葡萄"
+   },
+   {
+    "petal": "#FF85B1",
+    "name": "桃粉色桃子"
+   },
+   {
+    "petal": "#169B69",
+    "name": "深绿色小西瓜"
+   },
+   {
+    "petal": "#FF9025",
+    "name": "橙色橘子"
+   },
+   {
+    "petal": "#BC743C",
+    "name": "棕色栗子"
+   },
+   {
+    "petal": "#FFF0CA",
+    "name": "奶白色山竹"
+   }
+  ],
+  "park": "#F7F4EE",
+  "parkLine": "#CFC6B4",
+  "beam": "#DFAF62",
+  "vine": "#869A15",
+  "glowOk": "#8BE879",
+  "glowFrom": "#8FA3B8",
+  "basket": "#DDA55C",
+  "hint": "#FFE45C"
+ },
+ "clock": {
+  "warn": 15
+ },
+ "tray": {
+  "warnFree": 2,
+  "skillNudgeFree": 2,
+  "rescueSkills": [
+   "undo",
+   "rope"
+  ],
+  "nudgeHand": [
+   "undo",
+   "rope"
+  ]
+ },
+ "finish": {
+  "_comment": "收尾自动走（docs/01 1.9）：还差 maxLeft 盆以内、走一步就能过关时，动画停下 after 秒后替玩家拿起那一段，悬 lift 秒再放下",
+  "maxLeft": 2,
+  "after": 0.2,
+  "lift": 0.28
+ },
+ "captions": {
+  "1": "TIP_DRAG"
+ }
+}

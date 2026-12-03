@@ -1,0 +1,63 @@
+{
+  "_comment": "主题表（docs/theme.md）：改完跑 ./run.sh theme 重画全部界面部件和占位图；运行时文字、背景、棋盘、粒子、按钮手感、弹窗动效也从这里取。默认值照糖果屋（Sweet Triple）量出来的：奶油面板 + 粉框、棕字、圆头果冻按钮、暖棕压暗（量法见 docs/theme.md 第 5 节）。光从上方来，影子落正下方（shadow.dx、dy 不能是负的）。另一套示例主题在 docs/themes/sky.json",
+  "name": "candy",
+  "palette": {
+    "bgTop": "#FFC6DA",
+    "bgBottom": "#F57FAE",
+    "bgDeco": "#FFFFFF",
+    "board": "#B8477A",
+    "boardEdge": "#86305A",
+    "cell": "#CF6597",
+    "panel": "#FFF6D5",
+    "panelEdge": "#F06292",
+    "panelInk": "#6B2404",
+    "panelSub": "#A0674A",
+    "inset": "#F7E2C2",
+    "hud": "#FFF3E0",
+    "hudInk": "#6B2404",
+    "outline": "#742507",
+    "shadow": "#5A1E08",
+    "dim": "#2F0B00",
+    "accent": "#FFE45C",
+    "gold": "#FFC21A",
+    "good": "#7CC84A",
+    "bad": "#E8344E"
+  },
+  "buttons": {
+    "green": "#7CC84A",
+    "blue": "#4DA8F2",
+    "yellow": "#FFB52E",
+    "red": "#F0508A",
+    "gray": "#C8B6AB",
+    "purple": "#B07BEF"
+  },
+  "rarity": {
+    "common": "#B9A79C",
+    "uncommon": "#7CC84A",
+    "rare": "#4DA8F2",
+    "epic": "#B07BEF",
+    "legend": "#FFB52E"
+  },
+  "pieces": ["#FA3449", "#3786FF", "#FFD423", "#3FC458", "#A957EA", "#FF9025"],
+  "confetti": ["#FF4F8B", "#FFD23F", "#7CC84A", "#4DA8F2", "#B07BEF", "#FF9A3C"],
+  "shape": {
+    "radius": 0.42,
+    "thick": 0.08,
+    "bevel": 0.05,
+    "shadow": { "blur": 0.1, "dx": 0, "dy": 0.06, "alpha": 0.3 },
+    "gradient": { "top": 0.2, "bottom": 0.12 },
+    "highlight": { "soft": 0.3, "dot": 0.9, "gloss": 0.5 }
+  },
+  "motion": {
+    "_comment": "按钮手感和弹窗动效（秒）：按下 pressIn 秒缩到 press 倍，松开 pressOut 秒带回弹（overshoot 越大弹得越多）回到 1；弹窗 popupIn 秒从 popupFrom 倍弹到 1、popupFade 秒淡入，压暗 dimAlpha（0–255）。糖果屋：0.93 / 0.06 / 0.1、0.7 / 0.22 / 0.15、压暗 0.6",
+    "press": 0.93,
+    "pressIn": 0.06,
+    "pressOut": 0.1,
+    "overshoot": 1.7,
+    "popupFrom": 0.7,
+    "popupIn": 0.22,
+    "popupFade": 0.15,
+    "dimAlpha": 153
+  },
+  "images": { "homeBg": "bg/home", "logo": "bg/title" }
+}

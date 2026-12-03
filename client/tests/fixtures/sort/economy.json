@@ -1,0 +1,707 @@
+{
+ "_comment": "economy.json 的每个字段说明见 docs/01-玩法设计.md 第 4 节（外围系统）；动数值前后跑 ./run.sh eco-sim",
+ "coinsPerPot": 10,
+ "levelCoins": 100,
+ "challengeCoins": 100,
+ "bossCoins": 100,
+ "adCoinMultiplier": 2,
+ "finishAd": {
+  "kinds": [
+   "hard",
+   "boss",
+   "endless"
+  ],
+  "entries": [
+   {
+    "kind": "coins",
+    "amount": 400,
+    "weight": 10
+   },
+   {
+    "kind": "coins",
+    "amount": 500,
+    "weight": 10
+   },
+   {
+    "kind": "coins",
+    "amount": 600,
+    "weight": 10
+   },
+   {
+    "kind": "skill",
+    "id": "undo",
+    "amount": 2,
+    "weight": 10
+   },
+   {
+    "kind": "skill",
+    "id": "undo",
+    "amount": 3,
+    "weight": 10
+   },
+   {
+    "kind": "skill",
+    "id": "hint",
+    "amount": 2,
+    "weight": 10
+   },
+   {
+    "kind": "skill",
+    "id": "hint",
+    "amount": 3,
+    "weight": 10
+   },
+   {
+    "kind": "skill",
+    "id": "rope",
+    "amount": 1,
+    "weight": 20
+   }
+  ]
+ },
+ "toolAdGrant": {
+  "undo": 1,
+  "hint": 1,
+  "rope": 1,
+  "fill": 1
+ },
+ "toolStart": {
+  "undo": 0,
+  "hint": 0,
+  "rope": 0,
+  "fill": 0
+ },
+ "toolPrice": {
+  "undo": 400,
+  "hint": 400,
+  "rope": 1200,
+  "fill": 1200
+ },
+ "toolMaxFree": 2,
+ "toolMaxFreeById": {
+  "undo": 3
+ },
+ "stars": {
+  "twoStarLine": {
+   "normal": 1,
+   "hard": 2,
+   "boss": 3
+  },
+  "first3": {
+   "normal": {
+    "coins": 50
+   },
+   "hard": {
+    "coins": 100,
+    "card": "uncommon"
+   },
+   "boss": {
+    "coins": 100,
+    "skill": 1
+   }
+  },
+  "earlyUntil": 20,
+  "earlyCoins": 50
+ },
+ "dupeCoins": {
+  "common": 10,
+  "uncommon": 25,
+  "rare": 60,
+  "epic": 150,
+  "legend": 500
+ },
+ "freeCoin": {
+  "amount": 200,
+  "daily": 3
+ },
+ "easeAfterFails": [
+  2,
+  4
+ ],
+ "doubleCoins": {
+  "_comment": "双倍金币（docs/01 4.14）：第 from 关起的难关首次通关，过关金币 ×2，每天最多 daily 次",
+  "from": 13,
+  "kinds": ["hard", "boss"],
+  "daily": 3
+ },
+ "piggy": {
+  "_comment": "存钱罐奖励关（docs/01 4.14）：第 from 关起每 every 关首次打时，一种只有一盆的颜色换成金币和存钱罐，收满通关多得 coins",
+  "from": 13,
+  "every": 10,
+  "coins": 100
+ },
+ "themes": {
+  "_comment": "主题轮换（docs/01 4.18）：第 from 关起每 every 关（12、22……），花换成 list 里的主题造型轮着来（ui/theme/<主题>_<颜色号>）；special = 特殊挑战也换",
+  "from": 12,
+  "every": 10,
+  "list": ["cat", "bird"],
+  "special": true
+ },
+ "endless": {
+  "_comment": "计时无尽（docs/01 4.17）：开局 seconds 秒，每收一盆加 perPot 秒；ropes 根绳（含 1 根白绳，另给一根空白绳）、容量 cap、开局 colors 种颜色（每收 colorEvery 盆多一种，到 colorsMax），换绳每批 batch 根、试 candidates 种摆法挑混色程度最接近目标的（mixFrom 到 mixAt 盆时涨到 mixTo，每 reliefEvery 批乘 relief）；每盆结算 coinsPerPot 金币；结算看广告抽奖（finishAd）要这一局收满 adMinPots 盆，每天最多 adDaily 次",
+  "seconds": 120,
+  "perPot": 3,
+  "ropes": 7,
+  "cap": 4,
+  "colors": 6,
+  "batch": 4,
+  "colorEvery": 24,
+  "colorsMax": 10,
+  "mixFrom": 0.35,
+  "mixTo": 0.9,
+  "mixAt": 80,
+  "reliefEvery": 3,
+  "relief": 0.7,
+  "candidates": 8,
+  "coinsPerPot": 5,
+  "adMinPots": 10,
+  "adDaily": 3
+ },
+ "special": {
+  "_comment": "特殊挑战（docs/01 4.16）：过了第 from 关开放，之后每过 every 关多一次机会；题库 bank 题（config/special/）；赢了按 weight 抽奖包，看广告再发一份",
+  "from": 17,
+  "every": 5,
+  "bank": 40,
+  "rewards": [
+   { "weight": 40, "coins": 300, "tools": { "undo": 1, "hint": 1 } },
+   { "weight": 20, "tools": { "rope": 1 } },
+   { "weight": 40, "tools": { "undo": 2, "hint": 1 } }
+  ]
+ },
+ "iq": {
+  "_comment": "结算 IQ 分（docs/01 4.15）：第 from 关起的主线关。base + 最高连击 × perCombo（最多 comboMax）+ 参考解步数 ÷ 实际步数 × effPoints（比值最多 effCap）+ 没用道具 clean + 比预估快最多 fast，夹在 [min, max]",
+  "from": 4,
+  "base": 90,
+  "perCombo": 2,
+  "comboMax": 20,
+  "effPoints": 30,
+  "effCap": 1.2,
+  "clean": 10,
+  "fast": 10,
+  "min": 80,
+  "max": 160
+ },
+ "tiers": {
+  "_comment": "玩家分档（docs/01 2.4）：过了第 startAfter 关从 start 档起步；第 n 档干净过关（没用道具）连胜 promote[n-1] 局升一档；在当前关连着失败 demoteAfterFails 次降一档；同一关失败 lowerAfterRetries 次这一关临时低一档；实验 dailyEasyStarts：每天前几次开当前进度关低一档（0 = 不开）",
+  "startAfter": 5,
+  "start": 2,
+  "promote": [2, 2, 3, 5, 5],
+  "demoteAfterFails": 2,
+  "lowerAfterRetries": 4,
+  "dailyEasyStarts": 0
+ },
+ "combo": {
+  "windowSeconds": 15.0,
+  "showSeconds": 2.5,
+  "trigger": "either",
+  "stepWindow": {
+   "base": 5,
+   "normal": 2,
+   "hard": 4,
+   "boss": 5
+  },
+  "startAt": 3,
+  "maxCoinsPerLevel": 24,
+  "tiers": [
+   {
+    "at": 3,
+    "coins": 2,
+    "key": "UI_COMBO_T1"
+   },
+   {
+    "at": 5,
+    "coins": 2,
+    "key": "UI_COMBO_T2"
+   },
+   {
+    "at": 8,
+    "coins": 2,
+    "key": "UI_COMBO_T3"
+   },
+   {
+    "at": 12,
+    "coins": 4,
+    "key": "UI_COMBO_T4"
+   }
+  ],
+  "cardChance": {
+   "8": 30,
+   "12": 60,
+   "16": 100
+  },
+  "bestBonus": {
+   "minCombo": 5,
+   "coinsPerCombo": 2,
+   "max": 16
+  }
+ },
+ "rarities": [
+  "common",
+  "uncommon",
+  "rare",
+  "epic",
+  "legend"
+ ],
+ "lives": {
+  "enabled": true,
+  "max": 5,
+  "regenSeconds": 1200,
+  "freeUntilLevel": 5,
+  "buyOneCoins": 80,
+  "refillCoins": 300,
+  "firstWinUnlimitedSeconds": 0,
+  "adDaily": 5
+ },
+ "skills": {
+  "order": [
+   "undo",
+   "hint",
+   "rope",
+   "fill"
+  ],
+  "grantOnUnlock": 1,
+  "freePerDay": 1,
+  "freeDaily": 1,
+  "freeLevelUntil": 14,
+  "freeAllUntil": 10,
+  "gift": {
+   "after": 14,
+   "count": 1
+  }
+ },
+ "album": {
+  "books": [
+   {
+    "id": 1,
+    "chapter": "1",
+    "unlock": 8,
+    "cards": [
+     "c22",
+     "c23",
+     "c05",
+     "c08",
+     "c31",
+     "c19"
+    ],
+    "reward": {
+     "coins": 400,
+     "tools": 1
+    }
+   },
+   {
+    "id": 2,
+    "chapter": "2",
+    "unlock": 21,
+    "cards": [
+     "c21",
+     "c24",
+     "c26",
+     "c27",
+     "c32",
+     "c20"
+    ],
+    "reward": {
+     "coins": 500,
+     "tools": 1
+    }
+   },
+   {
+    "id": 3,
+    "chapter": "3",
+    "unlock": 41,
+    "cards": [
+     "c01",
+     "c12",
+     "c06",
+     "c07",
+     "c33",
+     "c29"
+    ],
+    "reward": {
+     "coins": 600,
+     "tools": 1
+    }
+   },
+   {
+    "id": 4,
+    "chapter": "4",
+    "unlock": 61,
+    "cards": [
+     "c11",
+     "c13",
+     "c04",
+     "c17",
+     "c34",
+     "c09"
+    ],
+    "reward": {
+     "coins": 700,
+     "tools": 1
+    }
+   },
+   {
+    "id": 5,
+    "chapter": "5",
+    "unlock": 81,
+    "cards": [
+     "c02",
+     "c15",
+     "c16",
+     "c28",
+     "c35",
+     "c10"
+    ],
+    "reward": {
+     "coins": 800,
+     "tools": 1
+    }
+   },
+   {
+    "id": 6,
+    "chapter": "6",
+    "unlock": 101,
+    "cards": [
+     "c03",
+     "c14",
+     "c25",
+     "c18",
+     "c36",
+     "c30"
+    ],
+    "reward": {
+     "coins": 1000,
+     "tools": 1
+    }
+   },
+   {
+    "id": 7,
+    "chapter": "7",
+    "unlock": 121,
+    "cards": [
+     "c37",
+     "c38",
+     "c39",
+     "c40",
+     "c41",
+     "c42"
+    ],
+    "reward": {
+     "coins": 1200,
+     "tools": 1
+    }
+   },
+   {
+    "id": 8,
+    "chapter": "8",
+    "unlock": 141,
+    "cards": [
+     "c43",
+     "c44",
+     "c45",
+     "c46",
+     "c47",
+     "c48"
+    ],
+    "reward": {
+     "coins": 1400,
+     "tools": 1
+    }
+   }
+  ],
+  "final": {
+   "coins": 8000,
+   "tools": 3
+  }
+ },
+ "dailyChallenge": {
+  "levelStep": 5,
+  "retryCoins": 120,
+  "reward": {
+   "coins": 200
+  },
+  "streakDays": 7,
+  "streakReward": {
+   "coins": 1000,
+   "skills": 1
+  }
+ },
+ "tasks": {
+  "fixed": [
+   "win",
+   "clear",
+   "ad"
+  ],
+  "random": 3,
+  "count": 6,
+  "dayMax": 100,
+  "pool": [
+   {
+    "id": "win",
+    "goal": 3,
+    "points": 30
+   },
+   {
+    "id": "clear",
+    "goal": 30,
+    "points": 20
+   },
+   {
+    "id": "ad",
+    "goal": 1,
+    "points": 20,
+    "cap": "ads"
+   },
+   {
+    "id": "combo",
+    "goal": 6,
+    "points": 20,
+    "mode": "max"
+   },
+   {
+    "id": "play",
+    "goal": 5,
+    "points": 20
+   },
+   {
+    "id": "skill",
+    "goal": 1,
+    "points": 20,
+    "feature": "skill_rope"
+   },
+   {
+    "id": "daily",
+    "goal": 1,
+    "points": 20,
+    "feature": "daily"
+   },
+   {
+    "id": "wheel",
+    "goal": 1,
+    "points": 20,
+    "feature": "wheel"
+   }
+  ],
+  "dayTiers": [
+   {
+    "points": 20,
+    "reward": {
+     "coins": 40
+    }
+   },
+   {
+    "points": 50,
+    "reward": {
+     "coins": 60
+    }
+   },
+   {
+    "points": 80,
+    "reward": {
+     "coins": 80
+    }
+   },
+   {
+    "points": 100,
+    "card": {
+     "rates": {
+      "common": 65,
+      "uncommon": 35
+     }
+    }
+   }
+  ],
+  "weekTiers": [
+   {
+    "points": 150,
+    "reward": {
+     "coins": 200,
+     "skills": 1
+    }
+   },
+   {
+    "points": 350,
+    "card": {
+     "minRarity": "uncommon"
+    }
+   },
+   {
+    "points": 550,
+    "reward": {
+     "coins": 300,
+     "skills": 1
+    },
+    "card": {
+     "minRarity": "rare",
+     "preferUnowned": true
+    }
+   }
+  ]
+ },
+ "features": {
+  "signin": 3,
+  "skill_undo": 2,
+  "skill_hint": 3,
+  "levelSelect": 5,
+  "album": 8,
+  "wheel": 10,
+  "tasks": 11,
+  "daily": 20,
+  "skill_rope": 5,
+  "skill_fill": 7,
+  "challenge": 18,
+  "endless": 31
+ },
+ "chest": {
+  "normal": {
+   "coins": 44,
+   "skill": 3,
+   "card": 53,
+   "coinMin": 20,
+   "coinMax": 50
+  },
+  "challengeRareBoost": 2,
+  "cardRates": {
+   "common": 55,
+   "uncommon": 30,
+   "rare": 10.5,
+   "epic": 4,
+   "legend": 0.5
+  },
+  "pityAfter": 4
+ },
+ "wheel": {
+  "freePerDay": 1,
+  "firstWinSpins": 1,
+  "adPerDay": 3,
+  "coinCost": 200,
+  "tenCost": 1800,
+  "tenCount": 10,
+  "tenMinRarity": "rare",
+  "pityAfter": 30,
+  "pityMinRarity": "epic",
+  "prizes": [
+   {
+    "id": "coin200",
+    "kind": "coins",
+    "amount": 60,
+    "weight": 24
+   },
+   {
+    "id": "coin500",
+    "kind": "coins",
+    "amount": 120,
+    "weight": 14
+   },
+   {
+    "id": "coin2000",
+    "kind": "coins",
+    "amount": 400,
+    "weight": 3
+   },
+   {
+    "id": "skill",
+    "kind": "skill",
+    "amount": 1,
+    "weight": 5
+   },
+   {
+    "id": "card_common",
+    "kind": "card",
+    "rarity": "common",
+    "weight": 26.2
+   },
+   {
+    "id": "card_uncommon",
+    "kind": "card",
+    "rarity": "uncommon",
+    "weight": 15
+   },
+   {
+    "id": "card_rare",
+    "kind": "card",
+    "rarity": "rare",
+    "weight": 7
+   },
+   {
+    "id": "card_epic",
+    "kind": "card",
+    "rarity": "epic",
+    "weight": 2.5
+   },
+   {
+    "id": "card_legend",
+    "kind": "card",
+    "rarity": "legend",
+    "weight": 0.3
+   }
+  ],
+  "unlimitedSeconds": 900
+ },
+ "signInDays": [
+  {
+   "coins": 100
+  },
+  {
+   "coins": 300
+  },
+  {
+   "chest": {
+    "skill": 30,
+    "card": 70
+   }
+  },
+  {
+   "coins": 500
+  },
+  {
+   "wheel": 1
+  },
+  {
+   "skill": 1
+  },
+  {
+   "bigChest": {
+    "minRarity": "rare",
+    "coins": 1000,
+    "unlimitedSeconds": 0
+   }
+  }
+ ],
+ "replay": {
+  "rewardedPerDay": 5
+ },
+ "chapters": [
+  {
+   "id": "1",
+   "levelFrom": 1
+  },
+  {
+   "id": "2",
+   "levelFrom": 21
+  },
+  {
+   "id": "3",
+   "levelFrom": 41
+  },
+  {
+   "id": "4",
+   "levelFrom": 61
+  },
+  {
+   "id": "5",
+   "levelFrom": 81
+  },
+  {
+   "id": "6",
+   "levelFrom": 101
+  },
+  {
+   "id": "7",
+   "levelFrom": 121
+  },
+  {
+   "id": "8",
+   "levelFrom": 141
+  }
+ ]
+}

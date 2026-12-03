@@ -1,0 +1,71 @@
+{
+  "name": {
+    "en": "Tengda Base",
+    "zh_CN": "腾达底座",
+    "zh_TW": "騰達底座",
+    "ja": "Tengda Base",
+    "ko": "Tengda Base",
+    "de": "Tengda Base",
+    "fr": "Tengda Base",
+    "es": "Tengda Base",
+    "pt": "Tengda Base",
+    "it": "Tengda Base",
+    "ru": "Tengda Base",
+    "tr": "Tengda Base"
+  },
+  "version": "3.0.0",
+  "languages": {
+    "app": [
+      "en",
+      "zh_CN",
+      "zh_TW",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "ru",
+      "tr"
+    ],
+    "wechat": [
+      "zh_CN",
+      "en"
+    ]
+  },
+  "adsEnabled": true,
+  "privacyPolicy": "https://www.tengdagames.com/games/PLACEHOLDER/privacy/en/",
+  "terms": "https://www.tengdagames.com/games/PLACEHOLDER/terms/en/",
+  "contactEmail": "tengdagames@gmail.com",
+  "store": {
+    "android": "https://play.google.com/store/apps/details?id=com.tengdagames.placeholder",
+    "ios": ""
+  },
+  "storeRelease": false,
+  "levelLab": false,
+  "decor": true,
+  "ads": {
+    "ios": {
+      "rewarded": "ca-app-pub-3940256099942544/1712485313",
+      "interstitial": "",
+      "banner": ""
+    },
+    "android": {
+      "rewarded": "ca-app-pub-3940256099942544/5224354917",
+      "interstitial": "",
+      "banner": ""
+    },
+    "wechat": {
+      "rewarded": "",
+      "interstitial": "",
+      "banner": ""
+    }
+  },
+  "cloud": {
+    "ios": false,
+    "android": false,
+    "wechat": ""
+  },
+  "iap": true
+}

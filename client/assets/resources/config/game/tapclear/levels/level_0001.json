@@ -1,0 +1,27 @@
+{
+  "id": 1,
+  "kind": "normal",
+  "seed": 7932,
+  "w": 6,
+  "h": 7,
+  "colors": 3,
+  "moves": 15,
+  "goals": [
+    {
+      "color": 0,
+      "count": 10
+    }
+  ],
+  "special": 6,
+  "revive": 5,
+  "star3": 0.3,
+  "star2": 0.15,
+  "reward": {
+    "coins": 20
+  },
+  "pass": 0.98,
+  "mechanics": [
+    "bomb"
+  ],
+  "solution": [10,15]
+}
