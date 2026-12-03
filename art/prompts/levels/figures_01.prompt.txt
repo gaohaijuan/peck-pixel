@@ -1,0 +1,29 @@
+Create one 1536 by 1536 square production sheet with 16 different sweets, desserts and picnic objects for a cute puzzle game about ants carrying sugar home. Use the supplied reference sheet only as a visual reference for its rounded, solid silhouettes, hard flat colour boundaries, generous cell spacing and cheerful proportions; do not copy any of its objects. Lay out an invisible, equally spaced four-by-four grid of 384-pixel square cells. Centre each complete object within its own cell, with its longest dimension occupying 78–82% of the cell. Keep clear, uninterrupted magenta gutters between cells; no object may touch another object or the cell edge. All sixteen objects have equal visual weight.
+
+These shapes will be converted into pixel pictures only 14–28 squares wide, where every square is one sugar cube in a single game colour. Make them broad, compact and built from large connected masses. Every part must be at least one eighth of the object's width; no thin lines, thin sticks, wires, strings, small spikes or tiny dots. Exaggerate the features that identify each silhouette (the swirl of a lollipop, the round scoops of an ice cream, the striped awning of a shop). Show each object as a straight-on orthographic front view (vehicles as a flat broadside profile), like an ID photo: no perspective, no visible side planes, no tilt. Draw symmetrical objects exactly left–right symmetrical. Interior parts such as windows, doors, fillings, layers, gumballs and sprinkles should be big flat patches in a different colour from the surrounding part.
+
+The background and all open gaps must be entirely solid magenta #FF00FF. No magenta, fuchsia or hot pink anywhere inside the objects. Each object uses only 3–6 flat swatches from this exact palette, nothing else: red #F2283C, orange #FF8A1A, yellow #FFD21F, lime #9BDB2E, green #20B84A, cyan #22CCE0, blue #2F7BFF, purple #8E44EC, pink #FF7EC0, cream #FFF1D6, brown #8A4B24, black #000000. Use bright saturated colours for the main masses; brown and black only as small accents. Keep adjacent patches clearly different colours. No outlines, no gradients, no shading, no highlights, no texture, no shadows, no ground, no scenery, no text, no numbers, no faces, no ants, no insects, no people. Arrange the objects in strict reading order.
+
+Top row, left to right (small hand-held sweets):
+1. A wrapped round bonbon candy, the game's signature sweet: a big round red candy in the centre with a wide yellow stripe band across it, and two broad orange wrapper twists fanned out to the left and right like bow ties.
+2. A plump strawberry: big red heart-shaped berry, a few large yellow seed patches, a broad green leafy crown on top with three wide leaves.
+3. A round swirl lollipop: big disc with a fat spiral of pink and cream bands, a thick short cream stick below (the stick at least one sixth of the disc width).
+4. A ring doughnut seen from the front: brown dough ring, thick pink frosting covering the top half with a wavy drip edge, five chunky rectangular sprinkles in yellow, cyan and green, a round hole in the middle showing magenta.
+
+Second row, left to right (small and medium):
+5. An ice cream cone: orange waffle cone with a large brown grid pattern of thick diagonal bands, two big round scoops stacked (green scoop below, pink scoop on top) and a big red cherry on top.
+6. A cupcake: a blue ridged paper cup with thick vertical cream stripes, a tall swirled purple frosting top in three stacked rounded tiers, a yellow star on the very top.
+7. A thick watermelon slice: a wide half-moon wedge with a broad green rind, a cream band, a red flesh area and five big black seed ovals.
+8. A honey pot: round yellow pot belly with an orange lid and a thick blue ribbon tied around its neck, a big orange honey drip running over the rim.
+
+Third row, left to right (medium):
+9. A gumball machine: a big round glass globe filled with many large gumballs in red, yellow, green, blue, orange and pink, packed tightly with no glass background showing between them; a red metal base with a big yellow coin slot plate.
+10. A three-tier birthday cake: three stacked round layers getting smaller upwards (pink bottom, cream middle, cyan top), each with a thick wavy frosting edge in a different colour, three chunky candles with orange flames on top.
+11. A picnic basket: a wide brown woven basket with a thick arched handle, a red-and-cream checked cloth folded over the top with big squares, a yellow baguette and a green apple sticking out.
+12. A teapot: round blue teapot body with a big cream heart-shaped patch on its belly, a thick curved spout on the right, a thick round handle on the left, an orange lid with a round knob.
+
+Bottom row, left to right (large):
+13. A gingerbread candy house: brown walls, a big white-cream icing roof with a wavy edge, a red-and-cream striped candy door, two big yellow square windows, round gumdrops in red, green and purple along the roof ridge.
+14. An ice cream truck in flat broadside profile: a boxy cyan van with a big serving window, a pink-and-cream striped awning over the window, a giant ice cream cone sign on the roof, two big black wheels with cream hubs.
+15. A candy castle: three stout round towers (taller middle tower), pink walls, three tall cone roofs shaped like ice cream cones in purple, a big chocolate-brown arched gate and yellow round windows.
+16. A sweet shop market stall: a wide red-and-cream striped scalloped awning on top, a brown wooden counter below, and on the counter three big jars filled with large round candies in green, blue and orange.
