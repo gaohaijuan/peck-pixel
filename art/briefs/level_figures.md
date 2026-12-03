@@ -91,25 +91,49 @@
 9 `candy_train` 糖果火车 · 10 `chocolate_fountain` 巧克力喷泉 · 11 `cake_palace` 婚礼蛋糕宫殿 · 12 `cupcake_balloon` 纸杯蛋糕热气球 ·
 13 `ice_cream_parlour` 冰淇淋店 · 14 `donut_shop` 甜甜圈店 · 15 `sweets_cupboard` 糖果柜 · 16 `candy_cart` 糖果推车
 
-### 第 02 批验收（2026-12-03，Claude；方糖图 + 纯黑轮廓，24 / 28 格）
+### 第 02 批验收（2026-12-03，Claude；喷喷小龙负责人复审后改：难度要靠数字判）
 
-15 个能用、1 个退回。前 4 个重画的毛病都改掉了。
+复审结论：认不认得出判对了，**难度放水了**——提示词写了「内部部件用外沿没有的颜色」，Codex 大多没照做，我只看了图没量数。以后照 docs/level-art.md 第 2 节用工具打印的三个数判：藏色（外沿一格都没有的颜色）、最大色占比、不到 4 格的小碎块；不够难关的不退图，降档用。数字按关卡实际用的格数量（工具只打印 28 格那行，其余格数用同一个 `audit()` 量）。
 
-| # | 造型 | 结论 | 说明 |
+| # | 造型 | 用哪个格数 | 最大色 | 藏色 | 碎块 | 用在哪档 | 说明 |
+|---|---|---|---|---|---|---|---|
+| 1 | honey_pot_v2 | 24 | 57% | 0 | 0 | 教学 / 放松 | 认得出；3 色 + 黑 |
+| 2 | picnic_basket_v2 | 24 | 44% | 1 | 0 | 普通 | |
+| 3 | teapot_v2 | 24 / 28 | 48% | 1 | 0 | 放松 | 新工具按原图判对称（0.67，不对称），28 格不再长两个壶嘴 |
+| 4 | sweet_stall_v2 | 24 | 21% | 3 | 1 | **难关** | 20 格碎块 6，别用 |
+| 5 | bakery_shop | 24 | 41% | 1 | 3 | 普通 | 28 格碎块 8 |
+| 6 | candy_factory | 24 / 28 | 42% | 0 | 1–2 | 放松 | |
+| 7 | cupcake_house | 28 | 48% | 2 | 0 | 放松 | 粉色太多 |
+| 8 | lemonade_stand | — | 37% | 1 | 5 | ✗ 退回 | 壶和杯子是细线；奶白后墙占一半 |
+| 9 | candy_train | 24 | 32% | 0 | 1 | 放松 | 黑轮子和黑轮廓连成一片像个洞：出关时 gen.json 写 `"recolor": {"b": "a"}` 换成棕 |
+| 10 | chocolate_fountain | 24 | 40% | 0 | 3 | 放松 | |
+| 11 | cake_palace | — | 46% | 1 | 11 | ✗ 退回 | 一排排 2×2 的小黄窗是碎块，奶白占 46%：窗户改 3–4 个大的，墙面换鲜色 |
+| 12 | cupcake_balloon | 24 | 47% | 0 | 0 | 放松 | |
+| 13 | ice_cream_parlour | 20–28 | 29–32% | 4 | 1 | **难关 / 超难** | |
+| 14 | donut_shop | — | 44% | 3 | 7 | ✗ 退回 | 橱窗小甜甜圈、遮阳棚条纹是碎块，奶白 44%：橱窗只画 2 个大的，墙面换鲜色 |
+| 15 | sweets_cupboard | 24 / 28 | 40–44% | 8 | 0–2 | 普通 | 藏 8 色，但两扇奶白门占 40%；门改成鲜色就够难关（下批可重画） |
+| 16 | candy_cart | 24 | 28% | 1 | 2 | 普通 | |
+
+### 第 01 批按同一标准补量（关卡用的格数）
+
+| 造型 | 格数 | 最大色 / 藏色 / 碎块 | 档 |
 |---|---|---|---|
-| 1 | honey_pot_v2 | ✓ 24 格 | 横带、蜂蜜滴都看得出；只有 3 色 + 黑，放松关 |
-| 2 | picnic_basket_v2 | ✓ 24 / 28 | 条纹布、苹果、提手洞都清楚 |
-| 3 | teapot_v2 | ✓ **只用 24 格** | 24 格把手洞、壶嘴都在；28 格被转格子工具强行左右对称，两边都是壶嘴（见 docs/level-art.md 第 2 节的坑） |
-| 4 | sweet_stall_v2 | ✓ 24 格 | 实心后墙起作用了，没有碎黑点；罐子缩成方块但认得出是摊子 |
-| 5 | bakery_shop | ✓ 28 格 | 遮阳棚条纹缩成色块，橱窗蛋糕小；7 色 |
-| 6 | candy_factory | ✓ 24 / 28 | 烟和棒棒糖之间留了一条品红缝，转出来是一道黑线，能接受 |
-| 7 | cupcake_house | ✓ 24 / 28 | 好 |
-| 8 | lemonade_stand | ✗ 退回 | 果汁壶、杯子是细线画的，转出来全是碎点；奶白后墙占了一大半，颜色单调。重画：壶和杯子画成实心大块，后墙换成浅蓝或黄 |
-| 9 | candy_train | ✓ 24 格 | 轮子、货物清楚，8 色 |
-| 10 | chocolate_fountain | ✓ 24 / 28 | 好 |
-| 11 | cake_palace | ✓ 24 / 28 | 8 色、层次多，适合难关 |
-| 12 | cupcake_balloon | ✓ 24 格 | 连杆够粗 |
-| 13 | ice_cream_parlour | ✓ 24 / 28 | 10 色，适合超难关 |
-| 14 | donut_shop | ✓ 24 / 28 | 奶白楼身偏大，8 色 |
-| 15 | sweets_cupboard | ✓ 24 / 28 | 10 色、藏色多，适合难关 |
-| 16 | candy_cart | ✓ 24 / 28 | 糖粒缩成色块，能认 |
+| bonbon（第 1 关） | 16 | 47% / 1 / 0 | 教学 |
+| gingerbread_house（第 2 关） | 20 | 36% / 2 / 0 | 普通（24 格碎块 6，别用） |
+| ice_cream_truck | 20–28 | 26–28% / 2 / 0–2 | **难关** |
+| gumball_machine | 20 | 38% / 2 / 2 | 普通（24 格起碎块 5） |
+| watermelon | 20–28 | 41–44% / 1 / 0 | 普通 |
+| picnic_basket | 28 | 38% / 1 / 0 | 普通（已有 v2） |
+| donut | 20–28 | 57% / 3 / 0 | 放松 |
+| strawberry、cupcake、birthday_cake、teapot、candy_castle、honey_pot、lollipop（20） | — | 藏色 0–1、最大色 ≥ 38% | 教学 / 放松 |
+| ice_cream_cone | 28 | 32% / 0 / 4 | 放松（20、24 格碎） |
+
+**难关能用的现在只有 3 个**：ice_cream_truck、sweet_stall_v2、ice_cream_parlour。难关不够，下一批出图单按下面的条款补。
+
+## 出图单必备条款（第 03 批起，喷喷小龙负责人复审补的）
+写进英文提示词：
+1. `Cream/white and brown together ≤ 30% of each figure; walls, bases and roofs in saturated colours; cream only for trims and window frames.`
+2. `Small repeated details (candies, windows, sprinkles): at most 3–4 big ones, never a row of tiny ones.`
+3. `No black for large parts (wheels, windows) — black is reserved for the outline.`
+4. 难关物件**逐个写清**哪几个部件用什么藏色，例：`shop window interior: purple + cyan; these two colours must not appear anywhere on the outer edge`。只写一句总规则，Codex 不会照做。
+验收：转完看工具打印的三个数，按关卡用的格数量，填进验收表的「最大色 / 藏色 / 碎块 / 用在哪档」。

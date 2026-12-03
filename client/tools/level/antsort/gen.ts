@@ -28,6 +28,8 @@ interface Entry extends Partial<Defaults> {
   pass: number;
   seed?: number;
   mechanics?: string[];
+  /** 换色（加轮廓之前）：{"b": "a"} = 画里的黑换成棕。大部件不能用墨色（黑轮子和黑轮廓连成一片像个洞，docs/level-art.md 第 2 节） */
+  recolor?: Record<string, string>;
 }
 interface GenFile {
   pace?: { normal: number; hard: number; boss: number };
@@ -123,6 +125,7 @@ function main(): void {
     const kind: LevelKind = e.kind ?? 'normal';
     const hard = kind !== 'normal';
     let art = readArt(e.figure);
+    if (e.recolor) art = art.map((row) => row.replace(/./g, (ch) => e.recolor?.[ch] ?? ch));
     if (d.outline) art = addOutline(art);
     const name = e.figure.split('/').pop()!.replace(/_\d+$/, '');
     const base: AntLevel = { id: e.id, kind, seed: e.seed ?? e.id * 101, name, art, tray: [], pass: e.pass };

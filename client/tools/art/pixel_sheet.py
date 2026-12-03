@@ -10,12 +10,14 @@
 - 每格先找造型的外框；按长边 N 格定格子大小，格子起点试 0、1/4、1/2、3/4 四种偏移，取「每格最纯」的那一种。
 - 每个格子里按像素投票：品红算空；其余取最近的方块色（加权 RGB 距离）。造型像素不到一半算空。
   「墨色」（五官、轮廓用的深色）占到格子里造型像素的四成就算墨色，免得小眼睛被投没了。
-- 左右大体对称（八成以上的格子左右一样）就把左右两格的票合起来再投，结果完全对称。
+- 左右大体对称就把左右两格的票合起来再投，结果完全对称。对称要两样都满足：原图像素左右一样的 ≥ 88%（茶壶 0.67、蜜罐带滴 0.81 不算；
+  城堡、宫殿、钟楼 0.9 以上），转出的格子左右一样的 ≥ 80%。只看格子会把茶壶在某些格数掰成两边都是壶嘴（Ant Parade 2026-12-03 踩到）。
+  个别造型想强制不对称：--asym 名字,名字。
 - 不到 3 格的颜色并进它四周最多的颜色；和主体不连着、不到 3 格的碎块去掉。
 
 用法：
   python3 client/tools/art/pixel_sheet.py art/raw/levels/figures_01.png [--sizes 16,20,26] [--out levels/pixel/figures_01]
-         [--palette "#E62739,#2E86F5,…"] [--chars "0123456789ab"] [--ink 9] [--grid 4x4]
+         [--palette "#E62739,#2E86F5,…"] [--chars "0123456789ab"] [--ink 9] [--grid 4x4] [--asym teapot,train]
   --palette 不给 = config/theme.json 的 pieces；--chars 不给 = 0-9 a-z 依次；--ink 不给 = 最暗的那个颜色
   （Python 依赖：uv run -q --with pillow --with numpy python3 …）
 """
@@ -89,7 +91,18 @@ def purity(v: np.ndarray) -> float:
     return float((v.max(-1) / np.maximum(1, tot)).mean())
 
 
-def grid_of(idx: np.ndarray, n: int) -> list[str]:
+def mirror_share(idx: np.ndarray) -> float:
+    """原图里造型像素左右一样的比例（按外框裁）。"""
+    ys, xs = np.nonzero(idx >= 0)
+    if len(xs) == 0:
+        return 0.0
+    crop = idx[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    m = crop[:, ::-1]
+    both = (crop >= 0) | (m >= 0)
+    return float(((crop == m) & both).sum() / max(1, both.sum()))
+
+
+def grid_of(idx: np.ndarray, n: int, sym: bool = True) -> list[str]:
     ys, xs = np.nonzero(idx >= 0)
     if len(xs) == 0:
         return []
@@ -109,7 +122,7 @@ def grid_of(idx: np.ndarray, n: int) -> list[str]:
     raw = np.array([[pick(v[y, x]) for x in range(gw)] for y in range(gh)])
     # 左右大体对称：合并左右两格的票
     mirror = (raw == raw[:, ::-1]).mean()
-    if mirror >= 0.8:
+    if sym and mirror >= 0.8:
         vs = v + v[:, ::-1]
         raw = np.array([[pick(vs[y, x]) for x in range(gw)] for y in range(gh)])
     raw = merge_small(raw)
@@ -169,6 +182,41 @@ def drop_islands(g: np.ndarray) -> np.ndarray:
     return g
 
 
+def audit(rows: list[str]) -> tuple[int, int, int]:
+    """验收用的三个数（docs/level-art.md 第 2 节）：最大一种颜色占几成（%）、藏色几种（外沿一格都没有的颜色）、不到 4 格的同色小块几个。"""
+    g = [r.ljust(max(len(x) for x in rows), '.') for r in rows]
+    h, w = len(g), len(g[0])
+    cells = [(y, x) for y in range(h) for x in range(w) if g[y][x] != '.']
+    if not cells:
+        return 0, 0, 0
+    count: dict[str, int] = {}
+    for y, x in cells:
+        count[g[y][x]] = count.get(g[y][x], 0) + 1
+    rim = set()
+    for y, x in cells:
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if not (0 <= ny < h and 0 <= nx < w) or g[ny][nx] == '.':
+                rim.add(g[y][x])
+    seen: set = set()
+    bits = 0
+    for y, x in cells:
+        if (y, x) in seen:
+            continue
+        stack, size = [(y, x)], 0
+        seen.add((y, x))
+        while stack:
+            a, b = stack.pop()
+            size += 1
+            for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                q = (a + dy, b + dx)
+                if 0 <= q[0] < h and 0 <= q[1] < w and q not in seen and g[q[0]][q[1]] == g[y][x]:
+                    seen.add(q)
+                    stack.append(q)
+        bits += size < 4
+    return max(count.values()) * 100 // len(cells), len(set(count) - rim), bits
+
+
 def trim(rows: list[str]) -> list[str]:
     rows = [r for r in rows]
     while rows and set(rows[0]) == {'.'}:
@@ -219,6 +267,7 @@ def main() -> None:
     INK = CHARS.index(ink) if ink else int(pal.sum(-1).argmin())
     cols, rows_n = (int(v) for v in (arg(args, '--grid', '4x4') or '4x4').split('x'))
     out = Path(arg(args, '--out') or (REPO / 'levels/pixel' / sheet.stem))
+    asym = set((arg(args, '--asym') or '').split(',')) - {''}
     names = json.loads(sheet.with_suffix('.json').read_text(encoding='utf-8'))['figures']
     im = np.asarray(Image.open(sheet).convert('RGB'), dtype=np.float32)
     H, W, _ = im.shape
@@ -228,9 +277,11 @@ def main() -> None:
         r, c = divmod(i, cols)
         cell = im[r * H // rows_n:(r + 1) * H // rows_n, c * W // cols:(c + 1) * W // cols]
         idx = classify(cell, pal)
+        ms = mirror_share(idx)
+        sym = ms >= 0.88 and name not in asym
         grids[name] = {}
         for n in sizes:
-            rows = grid_of(idx, n)
+            rows = grid_of(idx, n, sym)
             grids[name][n] = rows
             (out / f'{name}_{n}.txt').write_text('\n'.join(rows) + '\n', encoding='utf-8')
         big = grids[name][sizes[-1]]
@@ -239,7 +290,9 @@ def main() -> None:
             continue
         used = sorted({ch for ch in ''.join(big) if ch != '.'})
         cells = sum(1 for ch in ''.join(big) if ch != '.')
-        print(f'  {name:20s} {len(big[0])}×{len(big)}（{sizes[-1]} 格）{cells} 块 · 颜色 {"".join(used)}')
+        top, hid, bits = audit(big)
+        print(f'  {name:20s} {len(big[0])}×{len(big)}（{sizes[-1]} 格）{cells} 块 · 颜色 {"".join(used)} · 最大色 {top}% · 藏色 {hid} · 小碎块 {bits}'
+              f' · 原图左右一样 {ms:.2f}{"（按对称转）" if sym else ""}')
     pv = sheet.resolve().with_name(sheet.stem + '_pixels.png')
     preview(grids, pal, pv)
     print(f'✓ {len(grids)} 个造型 × {len(sizes)} 种格数 → {out}；预览 {pv}')
