@@ -18,6 +18,7 @@
   },
   "include": [
     "assets/scripts/core/**/*.ts",
-    "assets/scripts/game/rules/**/*.ts"
+    "assets/scripts/game/rules/**/*.ts",
+    "assets/scripts/game/antsort/rules/**/*.ts"
   ]
 }

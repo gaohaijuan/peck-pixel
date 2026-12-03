@@ -1,0 +1,15 @@
+{
+  "_comment": "蚂蚁搬糖场地的手感和版式（game/antsort/view.ts 读；设计尺寸 750 宽）。cellMax 方糖最大边长；frameK 画框木边是几格宽；picShare 画框占场地高的几成；nestS 窝的大小；boxW/boxH 颜色盒；antK 蚂蚁是方糖的几倍大；pickFly 盒子飞进窝的秒数；popOut 方糖被搬走缩没的秒数；maxTicksPerFrame 一帧最多算几拍（掉帧时追，不卡死）",
+  "cellMax": 34,
+  "frameK": 1.1,
+  "picShare": 0.58,
+  "nestS": 92,
+  "boxW": 132,
+  "boxH": 104,
+  "boxGap": 22,
+  "rowGap": 14,
+  "antK": 1.15,
+  "pickFly": 0.22,
+  "popOut": 0.14,
+  "maxTicksPerFrame": 8
+}

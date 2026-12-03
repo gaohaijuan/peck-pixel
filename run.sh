@@ -63,7 +63,7 @@ usage() {
 试玩、serve、editor 运行前会先拉当前分支的最新代码（git pull --ff-only；Mac 上先还原 client/ 下
 编辑器写的改动）。拉不下来只提示、用当前代码继续。
 
-环境变量：GAME（关卡工具用哪个玩法块：sort 排序（默认）、tapclear 点消模板，见 docs/gameplay-block.md）、WEB_PORT（本地服务端口，默认 8080，被占时自动往后换；手动指定的被占就报错）、CDP_PORT（试玩 Chrome 的调试端口，默认 9333）、COCOS_CREATOR（Cocos Creator 可执行文件的路径）、NO_PULL=1（不自动拉代码）
+环境变量：GAME（关卡工具用哪个玩法块：antsort 蚂蚁搬糖（默认，本作）、sort 排序、tapclear 点消模板，见 docs/gameplay-block.md）、WEB_PORT（本地服务端口，默认 8080，被占时自动往后换；手动指定的被占就报错）、CDP_PORT（试玩 Chrome 的调试端口，默认 9333）、COCOS_CREATOR（Cocos Creator 可执行文件的路径）、NO_PULL=1（不自动拉代码）
 EOF
 }
 
@@ -360,7 +360,7 @@ case "$cmd" in
     ;;
   level-gen)
     need_node_modules
-    game="${GAME:-sort}"
+    game="${GAME:-antsort}"
     if [ "$game" = "sort" ] && [ "${1:-}" = "special" ]; then
       (cd client && npx tsx tools/level/sort/special.ts gen)
     elif [ "$game" = "sort" ] && [ "${1:-}" = "sun" ]; then
@@ -387,7 +387,7 @@ case "$cmd" in
     need_node_modules
     # 通用校验（各玩法块都跑）+ 排序玩法自己的校验（降档变体、特殊挑战题库、阳光盆改编题）
     (cd client && npx tsx tools/level/verify.ts "$@")
-    if [ "${GAME:-sort}" = "sort" ]; then
+    if [ "${GAME:-antsort}" = "sort" ]; then
       (cd client && npx tsx tools/level/sort/verify.ts "$@" && npx tsx tools/level/sort/special.ts verify && npx tsx tools/level/sort/sun.ts verify)
     fi
     ;;

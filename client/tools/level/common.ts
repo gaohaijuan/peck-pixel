@@ -2,6 +2,7 @@
 // 和玩法无关：玩法的规则从玩法块的规则入口取（docs/gameplay-block.md）。仓库里有两个玩法块：
 //   sort      排序玩法（默认，果园 Flower Sort 的规则和关卡，config/game/sort/）
 //   tapclear  点消示例（接新玩法的最小模板，config/game/tapclear/）
+//   antsort   蚂蚁搬糖（本作，config/game/antsort/）
 // 用哪个：环境变量 GAME（./run.sh 的 --game 参数会设它），不给 = sort。
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,12 +12,14 @@ import { validateIndex, type LevelIndex } from '../../assets/scripts/core/levels
 import type { LevelsConfig } from '../../assets/scripts/core/sort/config';
 import { rules as sortRules, setGen } from '../../assets/scripts/game/sort/rules';
 import { rules as tapRules } from '../../assets/scripts/game/tapclear/rules/index';
+import { rules as antRules } from '../../assets/scripts/game/antsort/rules/index';
+import { setRuleConfig, type RuleConfig } from '../../assets/scripts/game/antsort/rules/config';
 
 export const CLIENT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 export const REPO = join(CLIENT, '..');
 
 /** 玩法块登记表：新玩法在这里加一行（规则入口 + 题面文件写成一行还是缩进） */
-const GAMES: Record<string, { rules: () => GameRules<LevelBase, unknown, unknown>; compact: boolean }> = {
+const GAMES: Record<string, { rules: () => GameRules<LevelBase, unknown, unknown>; compact: boolean; format?: (o: Record<string, unknown>) => string }> = {
   sort: {
     rules: () => {
       setGen(JSON.parse(readFileSync(join(CLIENT, 'assets/resources/config/game/sort/gen.json'), 'utf8')) as LevelsConfig);
@@ -25,7 +28,25 @@ const GAMES: Record<string, { rules: () => GameRules<LevelBase, unknown, unknown
     compact: true,
   },
   tapclear: { rules: () => tapRules as unknown as GameRules<LevelBase, unknown, unknown>, compact: false },
+  // 蚂蚁搬糖（本作）：规则数值 rules.json 交给规则层；题面一行一排画、托盘一列一行（writeLevel 的 antsort 分支）
+  antsort: {
+    rules: () => {
+      setRuleConfig(JSON.parse(readFileSync(join(CLIENT, 'assets/resources/config/game/antsort/rules.json'), 'utf8')) as RuleConfig);
+      return antRules as unknown as GameRules<LevelBase, unknown, unknown>;
+    },
+    compact: false,
+    format: antFormat,
+  },
 };
+
+/** 蚂蚁搬糖的题面：画一行一排、托盘一列一行、参考解一行，其余字段一行一个（人看得出画的样子，diff 也好看） */
+function antFormat(o: Record<string, unknown>): string {
+  const lines = Object.entries(o).map(([k, v]) => {
+    if ((k === 'art' || k === 'ice' || k === 'tray') && Array.isArray(v)) return `  "${k}": [\n${v.map((x) => '    ' + JSON.stringify(x)).join(',\n')}\n  ]`;
+    return `  "${k}": ${JSON.stringify(v)}`;
+  });
+  return `{\n${lines.join(',\n')}\n}\n`;
+}
 
 export let GAME = '';
 export let GAME_CONFIG = '';
@@ -42,7 +63,7 @@ export function selectGame(id: string): void {
   LEVEL_DIR = join(GAME_CONFIG, 'levels');
   rules = GAMES[id].rules();
 }
-selectGame(process.env.GAME || 'sort');
+selectGame(process.env.GAME || 'antsort');
 
 export function readIndex(): LevelIndex {
   if (!existsSync(INDEX)) return { game: rules.id, total: 0, hardEvery: 4, bossEvery: 20, pace: { normal: 120, hard: 150, boss: 180 }, levels: [] };
@@ -78,6 +99,11 @@ export function readLevel(id: number): LevelBase {
 export function writeLevel(lv: LevelBase): void {
   mkdirSync(LEVEL_DIR, { recursive: true });
   const o = rules.serialize(lv);
+  const fmt = GAMES[GAME].format;
+  if (fmt) {
+    writeFileSync(levelPath(lv.id), fmt(o));
+    return;
+  }
   // 排序玩法的题面照果园的写法一行写完（参考解就是 ref）
   if (GAMES[GAME].compact) {
     writeFileSync(levelPath(lv.id), JSON.stringify(o) + '\n');

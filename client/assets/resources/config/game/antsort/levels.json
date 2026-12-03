@@ -1,0 +1,15 @@
+{
+  "game": "antsort",
+  "total": 2,
+  "hardEvery": 4,
+  "bossEvery": 20,
+  "pace": {
+    "normal": 180,
+    "hard": 210,
+    "boss": 240
+  },
+  "levels": [
+    {"id":1,"kind":"normal","pass":0.99},
+    {"id":2,"kind":"normal","pass":0.7}
+  ]
+}

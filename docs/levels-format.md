@@ -122,3 +122,8 @@ GAME=tapclear ./run.sh level-import levels/tapclear/params.csv --pick   # 换玩
 | `game/sort/gen.json` | 排序玩法的出题参数（段落、定制关、分档、求解预算） |
 
 改经济数值后跑 `./run.sh eco-sim`（有广告、`--no-ads` 各一次）看“一天挣多少、花多少、看几次广告”。
+
+
+## 本作：蚂蚁搬糖的关卡（2026-12-03）
+
+蚂蚁搬糖不走数值表 / 像素图导入，走出题器：格子画放 `levels/pixel/figures_XX/<造型>_<格数>.txt`（`client/tools/art/pixel_sheet.py` 从 Codex 总图转），`config/game/antsort/gen.json` 写每关用哪幅、目标过关率和出题参数，`./run.sh level-gen`（默认玩法块已是 antsort）生成题面、索引和实测表 `levels/antsort/report.md`。题面字段见 `docs/01` 2.1。
