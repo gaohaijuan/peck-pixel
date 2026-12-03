@@ -90,3 +90,26 @@
 5 `bakery_shop` 面包店 · 6 `candy_factory` 糖果工厂 · 7 `cupcake_house` 纸杯蛋糕屋 · 8 `lemonade_stand` 柠檬水摊 ·
 9 `candy_train` 糖果火车 · 10 `chocolate_fountain` 巧克力喷泉 · 11 `cake_palace` 婚礼蛋糕宫殿 · 12 `cupcake_balloon` 纸杯蛋糕热气球 ·
 13 `ice_cream_parlour` 冰淇淋店 · 14 `donut_shop` 甜甜圈店 · 15 `sweets_cupboard` 糖果柜 · 16 `candy_cart` 糖果推车
+
+### 第 02 批验收（2026-12-03，Claude；方糖图 + 纯黑轮廓，24 / 28 格）
+
+15 个能用、1 个退回。前 4 个重画的毛病都改掉了。
+
+| # | 造型 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | honey_pot_v2 | ✓ 24 格 | 横带、蜂蜜滴都看得出；只有 3 色 + 黑，放松关 |
+| 2 | picnic_basket_v2 | ✓ 24 / 28 | 条纹布、苹果、提手洞都清楚 |
+| 3 | teapot_v2 | ✓ **只用 24 格** | 24 格把手洞、壶嘴都在；28 格被转格子工具强行左右对称，两边都是壶嘴（见 docs/level-art.md 第 2 节的坑） |
+| 4 | sweet_stall_v2 | ✓ 24 格 | 实心后墙起作用了，没有碎黑点；罐子缩成方块但认得出是摊子 |
+| 5 | bakery_shop | ✓ 28 格 | 遮阳棚条纹缩成色块，橱窗蛋糕小；7 色 |
+| 6 | candy_factory | ✓ 24 / 28 | 烟和棒棒糖之间留了一条品红缝，转出来是一道黑线，能接受 |
+| 7 | cupcake_house | ✓ 24 / 28 | 好 |
+| 8 | lemonade_stand | ✗ 退回 | 果汁壶、杯子是细线画的，转出来全是碎点；奶白后墙占了一大半，颜色单调。重画：壶和杯子画成实心大块，后墙换成浅蓝或黄 |
+| 9 | candy_train | ✓ 24 格 | 轮子、货物清楚，8 色 |
+| 10 | chocolate_fountain | ✓ 24 / 28 | 好 |
+| 11 | cake_palace | ✓ 24 / 28 | 8 色、层次多，适合难关 |
+| 12 | cupcake_balloon | ✓ 24 格 | 连杆够粗 |
+| 13 | ice_cream_parlour | ✓ 24 / 28 | 10 色，适合超难关 |
+| 14 | donut_shop | ✓ 24 / 28 | 奶白楼身偏大，8 色 |
+| 15 | sweets_cupboard | ✓ 24 / 28 | 10 色、藏色多，适合难关 |
+| 16 | candy_cart | ✓ 24 / 28 | 糖粒缩成色块，能认 |
