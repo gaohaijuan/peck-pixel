@@ -11,7 +11,7 @@ ALBUM_TAKE,领取,Claim,領取,受け取る,받기,Holen,Prendre,Recoger,Pegar,P
 BOOT_FAIL,网络不太好，加载失败,Couldn't load. Check your connection,網路不太好，載入失敗,読み込めませんでした。通信を確認してね,불러오지 못했어요. 연결을 확인해 주세요,Laden fehlgeschlagen. Prüfe deine Verbindung,Échec du chargement. Vérifie ta connexion,No se pudo cargar. Revisa tu conexión,Falha ao carregar. Verifique sua conexão,Caricamento non riuscito. Controlla la connessione,Не удалось загрузить. Проверь интернет,Yüklenemedi. Bağlantını kontrol et
 BOOT_HEALTH,"抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。
 适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",,,,,,,,,,,
-BOOT_NAME,腾达底座,Tengda Base,騰達底座,Tengda Base,Tengda Base,Tengda Base,Tengda Base,Tengda Base,Tengda Base,Tengda Base,Tengda Base,Tengda Base
+BOOT_NAME,糖画小蚂蚁,Ant Parade,糖畫小螞蟻,アリのパレード,개미 퍼레이드,Ameisenparade,Parade des fourmis,Desfile de hormigas,Desfile das Formigas,Parata di formiche,Парад муравьёв,Karınca Geçidi
 BOOT_RETRY,重试,Retry,重試,もう一度,다시 시도,Nochmal,Réessayer,Reintentar,Tentar de novo,Riprova,Повторить,Tekrar dene
 BOOT_TIP_1,把糖果拖到同色糖果下面,Drag a candy under a matching one,把糖果拖到同色糖果下面,同じ色のキャンディの下へドラッグ,같은 색 사탕 아래로 끌어 놓으세요,Zieh Bonbons unter die gleiche Farbe,Glisse un bonbon sous un bonbon de même couleur,Arrastra un caramelo bajo otro del mismo color,Arraste a bala para baixo de uma da mesma cor,Trascina una caramella sotto una dello stesso colore,Тащи конфету под такую же,Şekeri aynı renk şekerin altına sürükle
 BOOT_TIP_2,一串挂满罐子的颜色就装满一罐,Fill a string in its jar’s color to pack a jar,一串掛滿罐子的顏色就裝滿一罐,瓶と同じ色でひもを埋めると1瓶完成,병과 같은 색으로 줄을 채우면 한 병 완성,Füll eine Schnur in Glasfarbe – Glas voll!,Remplis un fil de la couleur du bocal !,Llena un hilo del color del frasco,Encha um fio da cor do pote,Riempi un filo del colore del barattolo,Заполни нить цветом банки,Kavanoz rengindeki ipi doldur

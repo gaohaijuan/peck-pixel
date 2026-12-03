@@ -1,19 +1,19 @@
 {
   "name": {
-    "en": "Tengda Base",
-    "zh_CN": "腾达底座",
-    "zh_TW": "騰達底座",
-    "ja": "Tengda Base",
-    "ko": "Tengda Base",
-    "de": "Tengda Base",
-    "fr": "Tengda Base",
-    "es": "Tengda Base",
-    "pt": "Tengda Base",
-    "it": "Tengda Base",
-    "ru": "Tengda Base",
-    "tr": "Tengda Base"
+    "en": "Ant Parade",
+    "zh_CN": "糖画小蚂蚁",
+    "zh_TW": "糖畫小螞蟻",
+    "ja": "アリのパレード",
+    "ko": "개미 퍼레이드",
+    "de": "Ameisenparade",
+    "fr": "Parade des fourmis",
+    "es": "Desfile de hormigas",
+    "pt": "Desfile das Formigas",
+    "it": "Parata di formiche",
+    "ru": "Парад муравьёв",
+    "tr": "Karınca Geçidi"
   },
-  "version": "3.0.0",
+  "version": "0.3.0",
   "languages": {
     "app": [
       "en",
@@ -35,11 +35,11 @@
     ]
   },
   "adsEnabled": true,
-  "privacyPolicy": "https://www.tengdagames.com/games/PLACEHOLDER/privacy/en/",
-  "terms": "https://www.tengdagames.com/games/PLACEHOLDER/terms/en/",
+  "privacyPolicy": "https://www.tengdagames.com/games/antparade/privacy/en/",
+  "terms": "https://www.tengdagames.com/games/antparade/terms/en/",
   "contactEmail": "tengdagames@gmail.com",
   "store": {
-    "android": "https://play.google.com/store/apps/details?id=com.tengdagames.placeholder",
+    "android": "https://play.google.com/store/apps/details?id=com.tengdagames.antparade",
     "ios": ""
   },
   "storeRelease": false,

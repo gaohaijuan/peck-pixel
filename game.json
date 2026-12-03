@@ -1,19 +1,19 @@
 {
   "_comment": "游戏的身份信息（docs/10-开发底座.md 第 3 节、docs/new-game.md 第 1 步）。底座里全是占位：开新游戏第一步改这里（名字、代号、包名、广告位、法律网址），然后 ./run.sh native-apply。打包前 tools/native/apply.mjs 按它改写各平台的构建配置和原生工程",
-  "codeName": "tengdabase",
+  "codeName": "antparade",
   "name": {
-    "en": "Tengda Base",
-    "zh_CN": "腾达底座",
-    "zh_TW": "騰達底座",
-    "ja": "Tengda Base",
-    "ko": "Tengda Base",
-    "de": "Tengda Base",
-    "fr": "Tengda Base",
-    "es": "Tengda Base",
-    "pt": "Tengda Base",
-    "it": "Tengda Base",
-    "ru": "Tengda Base",
-    "tr": "Tengda Base"
+    "en": "Ant Parade",
+    "zh_CN": "糖画小蚂蚁",
+    "zh_TW": "糖畫小螞蟻",
+    "ja": "アリのパレード",
+    "ko": "개미 퍼레이드",
+    "de": "Ameisenparade",
+    "fr": "Parade des fourmis",
+    "es": "Desfile de hormigas",
+    "pt": "Desfile das Formigas",
+    "it": "Parata di formiche",
+    "ru": "Парад муравьёв",
+    "tr": "Karınca Geçidi"
   },
   "languages": {
     "_comment": "各端带哪些语言；第一个是认不出系统语言时的默认语言。加语言见 docs/10 第 8 节",
@@ -36,10 +36,10 @@
       "en"
     ]
   },
-  "version": "3.0.0",
-  "build": 1,
+  "version": "0.3.0",
+  "build": 300,
   "ios": {
-    "bundleId": "com.tengdagames.placeholder",
+    "bundleId": "com.tengdagames.antparade",
     "build": 1,
     "team": "",
     "minVersion": "15.0",
@@ -65,7 +65,7 @@
     "_identityComment": "占位：开新游戏时按 com.tengdagames.<英文名小写> 定 bundleId（基准 00），admobAppId 在公司 AdMob 账号里建。现在是 Google 测试值"
   },
   "android": {
-    "packageName": "com.tengdagames.placeholder",
+    "packageName": "com.tengdagames.antparade",
     "minSdk": 24,
     "targetSdk": 36,
     "admobAppId": "ca-app-pub-3940256099942544~3347511713",
@@ -81,8 +81,8 @@
     "cloudEnv": "",
     "remoteUrl": ""
   },
-  "privacyPolicy": "https://www.tengdagames.com/games/PLACEHOLDER/privacy/en/",
-  "terms": "https://www.tengdagames.com/games/PLACEHOLDER/terms/en/",
+  "privacyPolicy": "https://www.tengdagames.com/games/antparade/privacy/en/",
+  "terms": "https://www.tengdagames.com/games/antparade/terms/en/",
   "_termsComment": "用户协议网页（设置 → 隐私与条款里打开；中文界面自动换成 /zh/）。工作室基线第 25 条：隐私政策、用户协议、联系方式都放设置里",
   "contactEmail": "tengdagames@gmail.com",
   "_contactEmailComment": "设置 → 隐私与条款里显示的联系邮箱（玩家要删除统计数据时连同统计 ID 发到这里，用户层技能 game-studio-pipeline 11 第 4.7 节）",
