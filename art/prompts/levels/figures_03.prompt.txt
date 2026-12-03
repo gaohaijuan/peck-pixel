@@ -1,0 +1,35 @@
+Create one 1536 by 1536 square production sheet with 16 different large sweets-themed buildings, vehicles and treats for a cute puzzle game about ants carrying sugar home. Use the supplied reference sheet (batch 02 of this game) as the style anchor: match its rounded solid silhouettes, hard flat colour boundaries, cheerful proportions and generous spacing exactly. Lay out an invisible, equally spaced four-by-four grid of 384-pixel square cells. Centre each complete object within its own cell, with its longest dimension occupying 78–82% of the cell. Keep clear, uninterrupted magenta gutters; no object may touch another object or the cell edge. All sixteen objects have equal visual weight.
+
+These shapes will be converted into pixel pictures 20–28 squares wide, one game colour per square. Make them broad, compact, built from large connected masses. Every part at least one eighth of the object's width; no thin lines, sticks, poles, wires, strings, small spikes or tiny dots. No magenta gaps inside an object: fill spaces between awnings, posts, roofs, wheels and bodies with a solid wall or body colour, so each object is one solid connected silhouette. Straight-on orthographic front view (vehicles as a flat broadside profile), no perspective, no side planes, no tilt; symmetrical objects exactly left–right symmetrical.
+
+COLOUR RULES (strict):
+- Cream and brown together cover at most 30% of each figure. Walls, bases and roofs are saturated colours; cream only for trims and window frames.
+- Small repeated details (candies, windows, sprinkles): at most 3–4 big ones per object, never a row of tiny ones.
+- No black for large parts (wheels, windows, doors): black is reserved for the outline that is added later. Wheels are brown or red with cream hubs.
+- HIDDEN COLOURS: each object below names its OUTER colours and its HIDDEN colours. The hidden colours must appear only on inner parts that are completely surrounded by the body colour (at least one body-coloured band on every side) and must not appear anywhere on the outer edge of the silhouette, not even one pixel. Doors and windows that carry hidden colours must not touch the bottom edge or the sides.
+- Use only flat swatches from this exact palette: red #F2283C, orange #FF8A1A, yellow #FFD21F, lime #9BDB2E, green #20B84A, cyan #22CCE0, blue #2F7BFF, purple #8E44EC, pink #FF7EC0, cream #FFF1D6, brown #8A4B24, black #000000. The background and all open gaps are solid magenta #FF00FF; no magenta or fuchsia inside the objects.
+- No outlines, gradients, shading, highlights, texture, shadows, ground, scenery, text, letters, numbers, faces, ants, insects or people. Strict reading order.
+
+Top row, left to right (redraws):
+1. Lemonade stand: outer = yellow stand body and green roof. Under the roof a solid cyan back wall. On the counter one big solid orange jug and two big solid red cups. Hidden colours: cyan, orange, red.
+2. Wedding-cake palace: five round tiers; outer = pink walls and purple frosting caps on each tier edge. Three big arched yellow windows on the middle tiers and one big lime door raised above the base on a pink step. Hidden colours: yellow, lime.
+3. Doughnut shop: outer = blue walls and a big pink doughnut sign on the roof (its hole is allowed). In the wall one big window showing exactly two large doughnuts, one yellow and one purple, on a cyan background. Hidden colours: yellow, purple, cyan.
+4. Sweets cupboard: outer = brown frame and two red doors opened wide at the sides. Inside on a green back panel: three shelves with big jars, at most 3 per shelf, in yellow, blue, purple and orange. Hidden colours: green, yellow, blue, purple, orange.
+
+Second row, left to right (shops and houses):
+5. Sweet shop house: outer = orange walls and a red pointed roof. A big display window in the wall with a purple background showing two giant lollipops in green and yellow; a blue door raised on an orange step. Hidden colours: purple, green, yellow, blue.
+6. Candy cottage: outer = lime walls and a purple roof. Two big square windows with cyan glass, a red door raised on a lime step, a yellow round attic window. Hidden colours: cyan, red, yellow.
+7. Candy clock tower: outer = blue tower and a red roof. A big yellow clock face with two thick purple hands in the middle of the tower, a green door raised on a blue base. Hidden colours: yellow, purple, green.
+8. Candy windmill: outer = blue round tower with four very thick orange blades. In the tower a big purple window and a green door raised above the base. Hidden colours: purple, green.
+
+Third row, left to right (vehicles, broadside):
+9. Double-decker sweet bus: outer = red body and a pink roof edge. Two rows of three big yellow windows with cyan glass inside each frame, a purple door; brown wheels with cream hubs touching the body. Hidden colours: yellow, cyan, purple.
+10. Candy tram: outer = orange body and a green roof. Three big windows with cyan glass, a pink door raised above the floor line, a yellow headlight inside the front panel; brown wheels with cream hubs. Hidden colours: cyan, pink, yellow.
+11. Sundae boat: outer = blue boat hull with three scoops on top in pink, lime and orange. On the hull two big round yellow portholes and a wide purple stripe that stops short of both ends of the hull. Hidden colours: yellow, purple.
+12. Candy floss stand: outer = red cart and a big pink candy-floss cloud on top. In the cart front a big window with a purple background showing two large yellow candy-floss cones; red wheels with cream hubs touching the cart. Hidden colours: purple, yellow.
+
+Bottom row, left to right (big treats):
+13. Giant cake slice seen from the cut side: outer = pink frosting top and sides and three big red strawberries on top. The cut face inside shows horizontal layers: yellow sponge, purple jam, cyan cream, yellow sponge, each layer stopping one band short of the outer edge. Hidden colours: yellow, purple, cyan.
+14. Heart chocolate box, open, front view: outer = red heart-shaped box rim. Inside on an orange tray four big round chocolates in purple, green, blue and yellow. Hidden colours: orange, purple, green, blue, yellow.
+15. Gumball vending tower: outer = green tall cabinet and a yellow top. A big round glass window in the middle with a cyan background showing three large gumballs in red, purple and orange; a pink coin plate below the window. Hidden colours: cyan, red, purple, orange, pink.
+16. Cupcake bakery van in broadside: outer = purple van body and a giant pink cupcake sign on the roof. A big serving window with a yellow background showing two large cupcakes in blue and lime; brown wheels with cream hubs. Hidden colours: yellow, blue, lime.
