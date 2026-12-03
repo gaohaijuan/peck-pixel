@@ -1,0 +1,893 @@
+{
+ "total": 40,
+ "hardEvery": 5,
+ "bossEvery": 0,
+ "hard": {
+  "free": -2,
+  "colors": 0,
+  "target": 0
+ },
+ "boss": {
+  "free": -3,
+  "colors": 0,
+  "target": 1
+ },
+ "release": {
+  "free": 2
+ },
+ "easeRopesMax": 2,
+ "maxTries": 200,
+ "pick": 30,
+ "solveBudget": 30000,
+ "beam": {
+  "width": 24,
+  "depth": 22,
+  "wideWidth": 96,
+  "wideDepth": 32,
+  "retries": 8,
+  "budget": 400000
+ },
+ "spread": 1,
+ "waveMix": {
+  "window": 2.5,
+  "maxSame": 2,
+  "maxOwn": 2
+ },
+ "hintBudget": 3000,
+ "deadBudget": 1000,
+ "deadUndoMax": 12,
+ "undoKeepsReveal": false,
+ "hintBeam": {
+  "width": 16,
+  "depth": 16,
+  "budget": 3000
+ },
+ "pace": {
+  "tapSec": 2.0,
+  "doneSec": 1.0,
+  "normal": 180,
+  "hard": 180,
+  "boss": 180
+ },
+ "_pass": "目标过关率（随手玩机器人，0–1，game-tuner、level-pick 按它判偏难偏易）：learn 教学关（前 5 关和新机制首发）、normal、hard、boss。照果园 2026-12-01 定的口径：教学 90%、普通 80–95%、难关 60–75%、墙关 40–60%",
+ "pass": {
+  "learn": 0.9,
+  "normal": 0.85,
+  "hard": 0.67,
+  "boss": 0.5
+ },
+ "_comment": "排序玩法的出题参数（core/sort/config.ts 的 LevelsConfig；tools/level/gen.ts 按它出题，./run.sh level-gen）。底座示例只出 40 关：逐关参数照果园前 40 关（验证过的难度曲线），每关 reroll 加 1 换一串种子，题面和果园不同。玩家分档（tiers）、阳光盆改编（sunAdapt）默认不开；新游戏按本作重写这一份",
+ "fixed": [
+  {
+   "id": 1,
+   "ropes": 4,
+   "cap": 3,
+   "colors": 3,
+   "target": 3,
+   "free": 3,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 4,
+   "legal": 2,
+   "reroll": 1
+  },
+  {
+   "reroll": 2,
+   "id": 2,
+   "ropes": 6,
+   "cap": 4,
+   "colors": 5,
+   "target": 5,
+   "free": 4,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 5,
+   "breaks": 15,
+   "legal": 20
+  },
+  {
+   "id": 3,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 11,
+   "free": 6,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 3,
+   "breaks": 13,
+   "legal": 6,
+   "reroll": 1
+  },
+  {
+   "id": 4,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 10,
+   "free": 10,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 14,
+   "legal": 12,
+   "reroll": 1
+  },
+  {
+   "reroll": 2,
+   "id": 5,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 12,
+   "free": 7,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 0,
+   "breaks": 16,
+   "legal": 7
+  },
+  {
+   "id": 6,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 10,
+   "free": 8,
+   "hidden": 2,
+   "waveHidden": 6,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 16,
+   "legal": 24,
+   "reroll": 1
+  },
+  {
+   "id": 7,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 10,
+   "hidden": 2,
+   "waveHidden": 10,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": true,
+   "fullRopes": 3,
+   "breaks": 19,
+   "legal": 30,
+   "reroll": 1
+  },
+  {
+   "id": 8,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 11,
+   "free": 8,
+   "hidden": 9,
+   "waveHidden": 4,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 4,
+   "breaks": 14,
+   "legal": 25,
+   "reroll": 1
+  },
+  {
+   "id": 9,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 12,
+   "free": 10,
+   "hidden": 3,
+   "waveHidden": 6,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": true,
+   "fullRopes": 2,
+   "breaks": 14,
+   "legal": 26,
+   "reroll": 1
+  },
+  {
+   "reroll": 5,
+   "id": 10,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 9,
+   "target": 10,
+   "free": 11,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 19,
+   "legal": 32
+  },
+  {
+   "reroll": 3,
+   "id": 11,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 10,
+   "free": 10,
+   "hidden": 0,
+   "waveHidden": 11,
+   "locks": 1,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    0
+   ],
+   "fullRopes": 3,
+   "breaks": 15,
+   "legal": 7
+  },
+  {
+   "id": 12,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 8,
+   "hidden": 2,
+   "waveHidden": 3,
+   "locks": 2,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    4,
+    4
+   ],
+   "fullRopes": 3,
+   "breaks": 13,
+   "legal": 9,
+   "reroll": 1
+  },
+  {
+   "id": 13,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 8,
+   "target": 12,
+   "free": 10,
+   "hidden": 1,
+   "waveHidden": 5,
+   "locks": 2,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    3,
+    3
+   ],
+   "fullRopes": 1,
+   "breaks": 13,
+   "legal": 10,
+   "reroll": 3
+  },
+  {
+   "id": 14,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 8,
+   "target": 11,
+   "free": 10,
+   "hidden": 8,
+   "waveHidden": 3,
+   "locks": 1,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    5
+   ],
+   "fullRopes": 3,
+   "breaks": 19,
+   "legal": 26,
+   "reroll": 1
+  },
+  {
+   "reroll": 2,
+   "id": 15,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 9,
+   "target": 10,
+   "free": 10,
+   "hidden": 1,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 19,
+   "legal": 34
+  },
+  {
+   "id": 16,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 13,
+   "free": 10,
+   "hidden": 2,
+   "waveHidden": 9,
+   "locks": 1,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    5
+   ],
+   "fullRopes": 3,
+   "breaks": 18,
+   "legal": 11,
+   "reroll": 1
+  },
+  {
+   "id": 17,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 13,
+   "free": 9,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 3,
+   "breaks": 15,
+   "legal": 32,
+   "reroll": 1
+  },
+  {
+   "id": 18,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 12,
+   "free": 10,
+   "hidden": 5,
+   "waveHidden": 10,
+   "locks": 1,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    3
+   ],
+   "fullRopes": 2,
+   "breaks": 15,
+   "legal": 19,
+   "reroll": 1
+  },
+  {
+   "id": 19,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 8,
+   "hidden": 2,
+   "waveHidden": 5,
+   "locks": 2,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    4,
+    4
+   ],
+   "fullRopes": 4,
+   "breaks": 14,
+   "legal": 15,
+   "reroll": 1
+  },
+  {
+   "reroll": 5,
+   "id": 20,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 9,
+   "target": 10,
+   "free": 9,
+   "hidden": 6,
+   "waveHidden": 7,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 4,
+   "breaks": 20,
+   "legal": 28
+  },
+  {
+   "id": 21,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 8,
+   "hidden": 3,
+   "waveHidden": 7,
+   "locks": 0,
+   "countLocks": [
+    2
+   ],
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    4
+   ],
+   "fullRopes": 3,
+   "breaks": 13,
+   "legal": 11,
+   "reroll": 1
+  },
+  {
+   "id": 22,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 13,
+   "free": 10,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "countLocks": [
+    2
+   ],
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    2
+   ],
+   "fullRopes": 2,
+   "breaks": 14,
+   "legal": 8,
+   "reroll": 1
+  },
+  {
+   "id": 23,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 10,
+   "hidden": 0,
+   "waveHidden": 11,
+   "locks": 0,
+   "countLocks": [
+    1
+   ],
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    5
+   ],
+   "fullRopes": 3,
+   "breaks": 18,
+   "legal": 27,
+   "reroll": 1
+  },
+  {
+   "id": 24,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 8,
+   "target": 12,
+   "free": 10,
+   "hidden": 2,
+   "waveHidden": 6,
+   "locks": 1,
+   "countLocks": [
+    2
+   ],
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    4,
+    2
+   ],
+   "fullRopes": 2,
+   "breaks": 15,
+   "legal": 14,
+   "reroll": 1
+  },
+  {
+   "reroll": 3,
+   "id": 25,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 9,
+   "target": 10,
+   "free": 11,
+   "hidden": 8,
+   "waveHidden": 6,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 1,
+   "breaks": 19,
+   "legal": 10
+  },
+  {
+   "id": 26,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 7,
+   "hidden": 2,
+   "waveHidden": 5,
+   "locks": 1,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "lockSizes": [
+    4
+   ],
+   "fullRopes": 5,
+   "breaks": 15,
+   "legal": 20,
+   "reroll": 1
+  },
+  {
+   "id": 27,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 9,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 1,
+   "breaks": 15,
+   "legal": 11,
+   "reroll": 1
+  },
+  {
+   "id": 28,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 9,
+   "hidden": 1,
+   "waveHidden": 10,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 16,
+   "legal": 27,
+   "reroll": 1
+  },
+  {
+   "id": 29,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 13,
+   "free": 9,
+   "hidden": 1,
+   "waveHidden": 4,
+   "locks": 0,
+   "countLocks": [
+    2
+   ],
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    3
+   ],
+   "fullRopes": 2,
+   "breaks": 18,
+   "legal": 8,
+   "reroll": 1
+  },
+  {
+   "reroll": 3,
+   "id": 30,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 9,
+   "target": 11,
+   "free": 8,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": true,
+   "fullRopes": 2,
+   "breaks": 19,
+   "legal": 34
+  },
+  {
+   "id": 31,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 8,
+   "hidden": 1,
+   "waveHidden": 5,
+   "locks": 1,
+   "emptyPots": 0,
+   "emptyPark": true,
+   "lockSizes": [
+    4
+   ],
+   "fullRopes": 4,
+   "breaks": 14,
+   "legal": 19,
+   "reroll": 1
+  },
+  {
+   "id": 32,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 9,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 15,
+   "legal": 26,
+   "reroll": 1
+  },
+  {
+   "id": 33,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 10,
+   "hidden": 1,
+   "waveHidden": 12,
+   "locks": 0,
+   "countLocks": [
+    1
+   ],
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    2
+   ],
+   "fullRopes": 3,
+   "breaks": 15,
+   "legal": 9,
+   "reroll": 1
+  },
+  {
+   "reroll": 6,
+   "id": 34,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 9,
+   "hidden": 4,
+   "waveHidden": 10,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 3,
+   "breaks": 15,
+   "legal": 9
+  },
+  {
+   "reroll": 12,
+   "id": 35,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 8,
+   "target": 10,
+   "free": 7,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 3,
+   "breaks": 21,
+   "legal": 9
+  },
+  {
+   "id": 36,
+   "ropes": 7,
+   "cap": 4,
+   "colors": 9,
+   "target": 12,
+   "free": 8,
+   "hidden": 2,
+   "waveHidden": 3,
+   "locks": 1,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "lockSizes": [
+    4
+   ],
+   "fullRopes": 3,
+   "breaks": 13,
+   "legal": 10,
+   "reroll": 1
+  },
+  {
+   "id": 37,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 12,
+   "free": 9,
+   "hidden": 0,
+   "waveHidden": 0,
+   "locks": 0,
+   "emptyPots": 1,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 14,
+   "legal": 26,
+   "reroll": 1
+  },
+  {
+   "id": 38,
+   "ropes": 7,
+   "cap": 5,
+   "colors": 8,
+   "target": 10,
+   "free": 10,
+   "hidden": 4,
+   "waveHidden": 6,
+   "locks": 0,
+   "countLocks": [
+    2
+   ],
+   "emptyPots": 0,
+   "emptyPark": true,
+   "lockSizes": [
+    5
+   ],
+   "fullRopes": 2,
+   "breaks": 19,
+   "legal": 29,
+   "reroll": 1
+  },
+  {
+   "id": 39,
+   "ropes": 6,
+   "cap": 5,
+   "colors": 9,
+   "target": 11,
+   "free": 9,
+   "hidden": 2,
+   "waveHidden": 7,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 1,
+   "breaks": 15,
+   "legal": 14,
+   "reroll": 1
+  },
+  {
+   "reroll": 12,
+   "id": 40,
+   "ropes": 6,
+   "cap": 6,
+   "colors": 8,
+   "target": 10,
+   "free": 10,
+   "hidden": 5,
+   "waveHidden": 3,
+   "locks": 0,
+   "emptyPots": 0,
+   "emptyPark": false,
+   "fullRopes": 2,
+   "breaks": 19,
+   "legal": 9
+  }
+ ],
+ "segments": [
+  {
+   "from": 21,
+   "ropes": [
+    6,
+    7
+   ],
+   "cap": [
+    5,
+    5
+   ],
+   "colors": [
+    8,
+    9
+   ],
+   "target": [
+    10,
+    12
+   ],
+   "free": [
+    10,
+    7
+   ],
+   "hidden": [
+    6,
+    12
+   ],
+   "locks": [
+    0,
+    2
+   ],
+   "emptyPark": true
+  },
+  {
+   "from": 41,
+   "ropes": [
+    7,
+    7
+   ],
+   "cap": [
+    5,
+    5
+   ],
+   "colors": [
+    9,
+    9
+   ],
+   "target": [
+    12,
+    12
+   ],
+   "free": [
+    7,
+    7
+   ],
+   "hidden": [
+    10,
+    10
+   ],
+   "locks": [
+    1,
+    1
+   ],
+   "emptyPark": true
+  }
+ ],
+ "sunAdapt": {
+  "_comment": "主线阳光盆改编（docs/01 2.5）：from 起每 every 关（到第 to 关）一份改编题（默认题加阳光盆、ice 朵冰冻花、frozenPots 个冰冻盆，level_XXXX_sun）；enabled 打开后这些关位改打改编题，关着主线照旧",
+  "enabled": false,
+  "from": 99999,
+  "every": 3,
+  "to": 125,
+  "ice": 3,
+  "frozenPots": 1
+ }
+}

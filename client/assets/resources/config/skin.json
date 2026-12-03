@@ -1,0 +1,445 @@
+{
+  "_comment": "由 ./run.sh theme 生成，不要手改：每个三宫格/九宫格部件的图尺寸和影子边（左 上 右 下，像素），ui/kit.ts 按它摆皮",
+  "pieces": {
+    "skin/j_btn_green": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_green_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_blue": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_blue_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_amber": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_amber_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_red": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_red_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_gray": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_gray_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_purple": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/j_btn_purple_face": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/f_plate_blue": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/f_ribbon": {
+      "kind": "plate",
+      "w": 266,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/f_tag_hard": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/f_tag_boss": {
+      "kind": "plate",
+      "w": 354,
+      "h": 297,
+      "m": [
+        28,
+        14,
+        28,
+        43
+      ]
+    },
+    "skin/f_dock": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_hud": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_track": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_track_light": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_green": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_yellow": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_blue": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_bar_purple": {
+      "kind": "plate",
+      "w": 306,
+      "h": 240,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_popup": {
+      "kind": "nine",
+      "w": 406,
+      "h": 406,
+      "m": [
+        47,
+        31,
+        59,
+        75
+      ]
+    },
+    "skin/f_card": {
+      "kind": "nine",
+      "w": 266,
+      "h": 267,
+      "m": [
+        13,
+        7,
+        13,
+        20
+      ]
+    },
+    "skin/f_card_s": {
+      "kind": "nine",
+      "w": 206,
+      "h": 207,
+      "m": [
+        13,
+        7,
+        13,
+        20
+      ]
+    },
+    "skin/f_inset": {
+      "kind": "nine",
+      "w": 180,
+      "h": 180,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_block": {
+      "kind": "nine",
+      "w": 268,
+      "h": 269,
+      "m": [
+        14,
+        7,
+        14,
+        22
+      ]
+    },
+    "skin/f_block_s": {
+      "kind": "nine",
+      "w": 208,
+      "h": 209,
+      "m": [
+        14,
+        7,
+        14,
+        22
+      ]
+    },
+    "skin/f_block_gold": {
+      "kind": "nine",
+      "w": 268,
+      "h": 269,
+      "m": [
+        14,
+        7,
+        14,
+        22
+      ]
+    },
+    "skin/f_block_gold_s": {
+      "kind": "nine",
+      "w": 208,
+      "h": 209,
+      "m": [
+        14,
+        7,
+        14,
+        22
+      ]
+    },
+    "skin/f_slot": {
+      "kind": "nine",
+      "w": 216,
+      "h": 216,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_slot_warn": {
+      "kind": "nine",
+      "w": 216,
+      "h": 216,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_skill": {
+      "kind": "nine",
+      "w": 256,
+      "h": 256,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "skin/f_card_glass": {
+      "kind": "nine",
+      "w": 256,
+      "h": 256,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "game/cell": {
+      "kind": "nine",
+      "w": 96,
+      "h": 96,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "game/board": {
+      "kind": "nine",
+      "w": 336,
+      "h": 336,
+      "m": [
+        44,
+        30,
+        52,
+        66
+      ]
+    },
+    "game/s_rail": {
+      "kind": "nine",
+      "w": 240,
+      "h": 64,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "game/s_shelf": {
+      "kind": "nine",
+      "w": 240,
+      "h": 160,
+      "m": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

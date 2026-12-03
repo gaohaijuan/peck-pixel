@@ -1,0 +1,22 @@
+{
+  "_comment": "示例玩法的手感数值（玩法块自己读，game/view/board.ts；时长和曲线照 docs/polish.md 第 2 节的表）",
+  "cellMax": 92,
+  "boardPad": 16,
+  "pressScale": 0.9,
+  "popGrow": 1.12,
+  "popIn": 0.07,
+  "popOut": 0.16,
+  "waveStep": 0.03,
+  "fallPerCell": 0.065,
+  "fallMin": 0.16,
+  "spawnGap": 0.035,
+  "landSquash": 0.22,
+  "flySeconds": 0.55,
+  "flyStagger": 0.035,
+  "flyMax": 8,
+  "comboAt": 5,
+  "introStagger": 0.018,
+  "hintSeconds": 6,
+  "lastMovesWarn": 5,
+  "skillMoves": 5
+}

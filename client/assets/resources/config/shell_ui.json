@@ -1,0 +1,74 @@
+{
+ "_comment": "外壳的界面数值（core/config.ts 的 ShellUiConfig）：横幅、提示、教学、结算演出、失败、评价、云存档。玩法自己的手感数值在 config/game/<玩法>/tuning.json",
+ "kindBanner": {
+  "slideIn": 0.35,
+  "hold": 1.2,
+  "fly": 0.4
+ },
+ "hint": {
+  "tutorialLevels": 2,
+  "tutorialSeconds": 2.5,
+  "seconds": 8.0,
+  "firstSeconds": 0.6
+ },
+ "auto": {
+  "_comment": "机器人代打（./run.sh auto、./run.sh record）每步停几秒：平时 pause 区间随机，think 的概率停 thinkPause 区间；录屏 ?fast=1 用 fastPause",
+  "pause": [0.45, 1.05],
+  "think": 0.12,
+  "thinkPause": [1.6, 2.8],
+  "fastPause": [0.22, 0.38]
+ },
+ "tips": {
+  "_comment": "第几关开局弹玩法说明（文案键，逗号隔开；配图由玩法块 tipArt 画）。默认是排序玩法的",
+  "6": "TIP_HIDDEN",
+  "11": "TIP_LOCK",
+  "21": "TIP_LOCK_COUNT"
+ },
+ "tutorial": {
+  "delay": 0.4
+ },
+ "unlockGuide": {
+  "delay": 0.5,
+  "lockSeconds": 0.8,
+  "sparks": 18
+ },
+ "win": {
+  "_comment": "结算页的时间点（秒，pages/result.ts，照果园的结算演出，参数不动）：奖牌环转进来 → 吉祥物 → 这一关收的东西一个个沿弧线飞上奖牌环 → 收齐一鼓 → 牌子落下 → 星星 → 金币 → 按钮。间隔 flowerGap、整串最多拉开 flowerSpan；按钮最晚 buttonsMaxAt 秒出来；常驻彩屑每 petalEvery 秒落一片、落 petalFall 秒",
+  "celebrate": 1.0,
+  "wreathAt": 0.05,
+  "wreathIn": 0.45,
+  "mascotAt": 0.3,
+  "flowerAt": 0.55,
+  "flowerGap": 0.09,
+  "flowerSpan": 0.6,
+  "flowerFly": 0.42,
+  "plaqueAfter": 0.2,
+  "plaqueDrop": 0.38,
+  "starGap": 0.16,
+  "coinsAfter": 0.25,
+  "coinsRoll": 0.5,
+  "buttonsAfter": 0.45,
+  "buttonsMaxAt": 2.8,
+  "petalEvery": 0.28,
+  "petalFall": 5.0
+ },
+ "lose": {
+  "_comment": "失败：最后一步播完停 pause 秒（看清怎么输的）→ 震屏 trauma → 复活页；每局最多复活 reviveMax 次，第一次看广告（拉得到时），其余用金币：reviveCoins 金币；要逐次涨价时加 reviveCoinsBy（第 1、2…次金币复活的价格，用完按最后一个）",
+  "pause": 0.45,
+  "trauma": 0.6,
+  "reviveMax": 2,
+  "reviveCoins": 300
+ },
+ "review": {
+  "_comment": "应用内评价（docs/01 4.20）：主线第 minLevel 关起、没复活的过关，结算页翻完卡后请求一次；距上次请求不满 cooldownDays 天不再请求",
+  "minLevel": 9,
+  "cooldownDays": 30
+ },
+ "badgeCap": 99,
+ "cloud": {
+  "_comment": "云存档（docs/01 4.13）：启动时最多等云端 bootWait 秒（等不到先进游戏，回来再比）；存档变了以后攒 uploadDelay 秒再传一次（切到后台时马上传）；切回前台离上次和云端比过不到 resumeGap 秒就不再比",
+  "bootWait": 3,
+  "uploadDelay": 30,
+  "resumeGap": 60
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "game": "tapclear",
+  "total": 30,
+  "hardEvery": 4,
+  "bossEvery": 20,
+  "pace": {
+    "normal": 120,
+    "hard": 150,
+    "boss": 180
+  },
+  "levels": [
+    {"id":1,"kind":"normal","pass":0.98,"mechanics":["bomb"]},
+    {"id":2,"kind":"normal","pass":0.97,"mechanics":["bomb"]},
+    {"id":3,"kind":"normal","pass":0.95,"mechanics":["bomb"]},
+    {"id":4,"kind":"normal","pass":0.95,"mechanics":["bomb"]},
+    {"id":5,"kind":"normal","pass":0.93,"mechanics":["bomb"]},
+    {"id":6,"kind":"normal","pass":0.85,"mechanics":["crate","bomb"]},
+    {"id":7,"kind":"normal","pass":0.75,"mechanics":["crate","bomb"]},
+    {"id":8,"kind":"hard","pass":0.5,"mechanics":["crate","bomb"]},
+    {"id":9,"kind":"normal","pass":0.7,"mechanics":["bomb"]},
+    {"id":10,"kind":"normal","pass":0.55,"mechanics":["crate","bomb"]},
+    {"id":11,"kind":"normal","pass":0.5,"mechanics":["crate","bomb"]},
+    {"id":12,"kind":"hard","pass":0.35,"mechanics":["crate","bomb"]},
+    {"id":13,"kind":"normal","pass":0.5,"mechanics":["crate","bomb"]},
+    {"id":14,"kind":"normal","pass":0.45,"mechanics":["crate","bomb"]},
+    {"id":15,"kind":"normal","pass":0.45,"mechanics":["crate","bomb"]},
+    {"id":16,"kind":"hard","pass":0.3,"mechanics":["crate","bomb"]},
+    {"id":17,"kind":"normal","pass":0.45,"mechanics":["crate","bomb"]},
+    {"id":18,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":19,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":20,"kind":"boss","pass":0.18,"mechanics":["crate","bomb"]},
+    {"id":21,"kind":"normal","pass":0.6,"mechanics":["crate","bomb"]},
+    {"id":22,"kind":"normal","pass":0.42,"mechanics":["crate","bomb"]},
+    {"id":23,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":24,"kind":"hard","pass":0.28,"mechanics":["crate","bomb"]},
+    {"id":25,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":26,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":27,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":28,"kind":"hard","pass":0.25,"mechanics":["crate","bomb"]},
+    {"id":29,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]},
+    {"id":30,"kind":"normal","pass":0.4,"mechanics":["crate","bomb"]}
+  ]
+}

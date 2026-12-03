@@ -1,0 +1,75 @@
+{
+  "_comment": "布置小空间（docs/01 4.21，core/meta/decor.ts）：空间 → 物件槽（位置 x/y/w/h、层次 z，空间画面中心为原点、y 向上）→ 每槽 2–3 种样式（价格、图）。图一个物件一张透明 PNG：不写 img 就是 ui/decor/<空间>/<样式 id>（./run.sh theme 先画占位，换成 Codex 出的同名图），背景 ui/decor/<空间>/<空间>_bg。价格按「每过一关大约能买 0.5–1 件」定：一关净剩约 260 金币（有广告，eco-sim），基础款 ≈ 1 关、精致款 ≈ 1.6 关、稀有款 ≈ 2.5 关；填满一个空间（每槽最便宜的）约 6 关。开关：game.json 的 decor（总开关）、economy.json 的 features.decor（第几关开放）",
+  "spaces": [
+    {
+      "id": "parlor",
+      "name": "DECOR_SPACE_PARLOR",
+      "unlock": { "level": 6 },
+      "w": 700,
+      "h": 860,
+      "reward": { "coins": 300, "skills": { "hint": 1, "rope": 1 } },
+      "slots": [
+        {
+          "id": "painting",
+          "name": "DECOR_SLOT_PAINTING",
+          "x": 0, "y": 205, "w": 240, "h": 190, "z": 1,
+          "styles": [
+            { "id": "painting_a", "price": 220 },
+            { "id": "painting_b", "price": 360 },
+            { "id": "painting_c", "price": 580 }
+          ]
+        },
+        {
+          "id": "lamp",
+          "name": "DECOR_SLOT_LAMP",
+          "x": 235, "y": -20, "w": 140, "h": 320, "z": 2,
+          "styles": [
+            { "id": "lamp_a", "price": 260 },
+            { "id": "lamp_b", "price": 400 },
+            { "id": "lamp_c", "price": 620 }
+          ]
+        },
+        {
+          "id": "sofa",
+          "name": "DECOR_SLOT_SOFA",
+          "x": -40, "y": -95, "w": 360, "h": 220, "z": 3,
+          "styles": [
+            { "id": "sofa_a", "price": 320 },
+            { "id": "sofa_b", "price": 480 },
+            { "id": "sofa_c", "price": 720 }
+          ]
+        },
+        {
+          "id": "plant",
+          "name": "DECOR_SLOT_PLANT",
+          "x": -265, "y": -150, "w": 150, "h": 230, "z": 4,
+          "styles": [
+            { "id": "plant_a", "price": 200 },
+            { "id": "plant_b", "price": 340 },
+            { "id": "plant_c", "price": 540 }
+          ]
+        },
+        {
+          "id": "rug",
+          "name": "DECOR_SLOT_RUG",
+          "x": -40, "y": -290, "w": 480, "h": 150, "z": 0,
+          "styles": [
+            { "id": "rug_a", "price": 240 },
+            { "id": "rug_b", "price": 380 },
+            { "id": "rug_c", "price": 600 }
+          ]
+        },
+        {
+          "id": "table",
+          "name": "DECOR_SLOT_TABLE",
+          "x": 150, "y": -300, "w": 230, "h": 150, "z": 5,
+          "styles": [
+            { "id": "table_a", "price": 280 },
+            { "id": "table_b", "price": 440 },
+            { "id": "table_c", "price": 680 }
+          ]
+        }
+      ]
+    }
+  ]
+}

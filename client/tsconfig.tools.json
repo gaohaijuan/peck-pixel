@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.core.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "resolveJsonModule": true
+  },
+  "include": [
+    "assets/scripts/core/**/*.ts",
+    "assets/scripts/game/rules/**/*.ts",
+    "tests/**/*.ts",
+    "tools/**/*.ts"
+  ]
+}

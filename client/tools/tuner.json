@@ -1,0 +1,32 @@
+{
+  "game": "腾达底座 · 排序玩法（GAME=tapclear 时是点消模板）",
+  "_note": "game-tuner 配置（/home/dev/game-tuner/docs/PROTOCOL.md）。在 client/ 下跑：./run.sh tuner audit / check / report（等于 python3 /home/dev/game-tuner/game_tuner/tuner.py <子命令> -c tools/tuner.json）。252 重活限量：并行最多 4，开跑前可用内存 ≥ 8GB",
+  "root": "..",
+  "out": "build/tuner",
+  "run": ["npx", "tsx", "tools/tuner/audit.ts", "part={part}/{parts}", "trials={trials}", "batch={batch}", ["only={only}"]],
+  "trials": 100,
+  "parallel": 4,
+  "pool": ["casual", "expert", "random", "moves", "lostAt", "seconds"],
+  "rates": ["casual", "expert", "random"],
+  "checks": [
+    {
+      "name": "正常打法",
+      "metric": "casual",
+      "target": "target.casual",
+      "below": 0.1,
+      "above": 0.1,
+      "by_role": { "learn": { "above": 1.0, "below": 0.15 } }
+    },
+    { "name": "想清楚能过", "metric": "expert", "min": 0.6, "unless": { "role": "boss" } },
+    { "name": "防无脑过关", "metric": "random", "max": 0.5, "roles": ["normal", "hard", "boss"], "if": { "n": { "min": 10 } } },
+    { "name": "单局时长", "metric": "seconds", "max": 150, "harder": "higher" }
+  ],
+  "rhythm": [
+    { "type": "before", "metric": "casual", "role": "boss" },
+    { "type": "after", "metric": "casual", "role": "boss", "margin": 0.1 },
+    { "type": "after", "metric": "casual", "role": "hard", "margin": 0.05 }
+  ],
+  "chart": { "metric": "casual", "target": "target.casual" },
+  "show": ["casual", "target.casual", "expert", "random", "moves"],
+  "labels": { "casual": "随手玩能过", "target.casual": "目标", "expert": "高手能过", "random": "乱点能过", "moves": "平均步数", "lostAt": "输在几成", "seconds": "估计秒数" }
+}

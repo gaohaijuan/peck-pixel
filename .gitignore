@@ -1,6 +1,44 @@
-node_modules/
-dist/
-dist-wx/
+# 构建产物与签名
+/build/
+# package.sh 构建时临时挪出的难度调试数据（构建完挪回去）
+client/.levels_lab_stash/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# 美术原始产出与工具的中间产物
+art/raw/
+client/tools/audio/.synth/
+__pycache__/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 密钥
+.env
+*.pem
+google-services.json
+# Firebase 客户端配置也不进仓库（工作室基线第 22 条）：放 Windows 的 C:\work\secrets\<codeName>\，
+# tools/windows/build-android.ps1 打包时拷进构建目录、结束删掉
+
+# 本机工具留下的翻译中间文件，不进仓库
+i18n/*.translation
+
+client/build-config/.android.local.json
+client/build-config/.web-mobile.local.json
+
+# 本机浏览器自动化留下的截图和日志
 .playwright-mcp/
+
+# 上架图按商店尺寸导出的成品（python3 tools/store/export.py 从 store/posters/ 生成，一套近百兆）；图标照常进仓库
+store/images/*
+!store/images/icon/
+
+# 旧版（legacy/，0.2.x 自写引擎，只当参考）的产物
+node_modules/
+legacy/dist/
+legacy/dist-wx/
 *.log
-levels/preview.png

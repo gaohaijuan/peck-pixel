@@ -1,0 +1,129 @@
+{
+  "_comment": "游戏的身份信息（docs/10-开发底座.md 第 3 节、docs/new-game.md 第 1 步）。底座里全是占位：开新游戏第一步改这里（名字、代号、包名、广告位、法律网址），然后 ./run.sh native-apply。打包前 tools/native/apply.mjs 按它改写各平台的构建配置和原生工程",
+  "codeName": "tengdabase",
+  "name": {
+    "en": "Tengda Base",
+    "zh_CN": "腾达底座",
+    "zh_TW": "騰達底座",
+    "ja": "Tengda Base",
+    "ko": "Tengda Base",
+    "de": "Tengda Base",
+    "fr": "Tengda Base",
+    "es": "Tengda Base",
+    "pt": "Tengda Base",
+    "it": "Tengda Base",
+    "ru": "Tengda Base",
+    "tr": "Tengda Base"
+  },
+  "languages": {
+    "_comment": "各端带哪些语言；第一个是认不出系统语言时的默认语言。加语言见 docs/10 第 8 节",
+    "app": [
+      "en",
+      "zh_CN",
+      "zh_TW",
+      "ja",
+      "ko",
+      "de",
+      "fr",
+      "es",
+      "pt",
+      "it",
+      "ru",
+      "tr"
+    ],
+    "wechat": [
+      "zh_CN",
+      "en"
+    ]
+  },
+  "version": "3.0.0",
+  "build": 1,
+  "ios": {
+    "bundleId": "com.tengdagames.placeholder",
+    "build": 1,
+    "team": "",
+    "minVersion": "15.0",
+    "appStoreId": "",
+    "_appStoreIdComment": "上架后填 App Store Connect 里的 Apple ID（一串数字）：设置里的「给个好评」才出现，打开商店的写评价页",
+    "cloudSave": false,
+    "_cloudSaveComment": "云存档用 iCloud（docs/01 4.13）：true 时签上 iCloud 权限（client/native/engine/ios/game.entitlements），自动签名会给 App ID 开上 iCloud。签名报 iCloud 的错又急着打包，先改 false",
+    "admobAppId": "ca-app-pub-3940256099942544~1458002511",
+    "trackingText": {
+      "en": "This lets us show you ads that are more relevant to you.",
+      "zh_CN": "用来给你推荐更相关的广告。",
+      "zh_TW": "用來為你推薦更相關的廣告。",
+      "ja": "あなたの興味に合った広告を表示するために使います。",
+      "ko": "관심사에 더 잘 맞는 광고를 보여 드리는 데 사용됩니다.",
+      "de": "Damit zeigen wir dir Werbung, die besser zu dir passt.",
+      "fr": "Cela nous permet de vous montrer des publicités plus pertinentes.",
+      "es": "Así podemos mostrarte anuncios más relevantes para ti.",
+      "pt": "Assim podemos mostrar anúncios mais relevantes para você.",
+      "it": "Così possiamo mostrarti annunci più adatti a te.",
+      "ru": "Так мы сможем показывать вам более подходящую рекламу.",
+      "tr": "Böylece sana daha ilgi çekici reklamlar gösterebiliriz."
+    },
+    "_identityComment": "占位：开新游戏时按 com.tengdagames.<英文名小写> 定 bundleId（基准 00），admobAppId 在公司 AdMob 账号里建。现在是 Google 测试值"
+  },
+  "android": {
+    "packageName": "com.tengdagames.placeholder",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "admobAppId": "ca-app-pub-3940256099942544~3347511713",
+    "uploadCertSha256": "",
+    "_uploadCertComment": "Google Play 上传密钥证书的 SHA-256 指纹，打 AAB 时核对",
+    "playGamesAppId": "",
+    "_playGamesAppIdComment": "云存档用 Play 游戏服务的存档（docs/01 4.13、docs/06 第 4 节）。Play 管理中心建好 Play 游戏服务、打开「已保存的游戏」后，把项目 ID（一串数字）填这里；空着 = Android 版没有云存档",
+    "_identityComment": "占位：包名到上架准备（开发顺序第 7 步）才定，定了永久不能改；admobAppId 现在是 Google 官方测试应用 ID。Firebase 的 google-services.json 不进仓库（基线第 22 条）"
+  },
+  "wechat": {
+    "_comment": "TODO：appid 是微信小游戏后台的 AppID；cloudEnv 是云开发环境 ID（也是云存档用的数据库，要先建集合 saves，docs/06 第 2 节）；remoteUrl 是静态网站托管的域名（资源放网上，安装包只能 4 MB）。都空着时资源留在包里，只能在开发者工具的模拟器里跑（docs/10 第 4 节）",
+    "appid": "",
+    "cloudEnv": "",
+    "remoteUrl": ""
+  },
+  "privacyPolicy": "https://www.tengdagames.com/games/PLACEHOLDER/privacy/en/",
+  "terms": "https://www.tengdagames.com/games/PLACEHOLDER/terms/en/",
+  "_termsComment": "用户协议网页（设置 → 隐私与条款里打开；中文界面自动换成 /zh/）。工作室基线第 25 条：隐私政策、用户协议、联系方式都放设置里",
+  "contactEmail": "tengdagames@gmail.com",
+  "_contactEmailComment": "设置 → 隐私与条款里显示的联系邮箱（玩家要删除统计数据时连同统计 ID 发到这里，用户层技能 game-studio-pipeline 11 第 4.7 节）",
+  "_privacyPolicyComment": "隐私政策网页地址（占位，新游戏上架准备时在工作室法律站建好再填；中文版把 /en/ 换成 /zh/）。check 不拦占位，但正式包门禁会拦（tools/native/apply.mjs）",
+  "decor": true,
+  "_decorComment": "布置小空间（docs/01 4.21）总开关：false = 主页没有入口、过关不提示，config/decor.json 不读；第几关开放在 economy.json 的 features.decor",
+  "levelLab": false,
+  "_levelLabComment": "旧的难度调试页已去掉（v3 用 ./run.sh level-pick 和 game-tuner），保留字段只为兼容打包脚本",
+  "iap": {
+    "_comment": "内购总开关（docs/01 4.22、docs/06）：true = iOS（StoreKit）、Android（Play 结算库 8）能买商品（config/offers.json 里 live 的）；false = 不链结算库，商店只剩看广告领的。商品 ID 在两端商店后台建，和 offers.json 的 id 一致，一经上线不改",
+    "enabled": true
+  },
+  "ads": {
+    "_comment": "默认只用激励视频（基线第 31 条）。ios/android 是 AdMob 真实广告位，只有上架包（IPA、AAB）用；底座里是 Google 官方测试广告位（占位）",
+    "enabled": true,
+    "ios": {
+      "rewarded": "ca-app-pub-3940256099942544/1712485313",
+      "interstitial": "",
+      "banner": ""
+    },
+    "android": {
+      "rewarded": "ca-app-pub-3940256099942544/5224354917",
+      "interstitial": "",
+      "banner": ""
+    },
+    "test": {
+      "ios": {
+        "rewarded": "ca-app-pub-3940256099942544/1712485313",
+        "interstitial": "",
+        "banner": ""
+      },
+      "android": {
+        "rewarded": "ca-app-pub-3940256099942544/5224354917",
+        "interstitial": "",
+        "banner": ""
+      }
+    },
+    "wechat": {
+      "rewarded": "",
+      "interstitial": "",
+      "banner": ""
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "placements": {
+  "rv_double_coin": {
+   "type": "rewarded"
+  },
+  "rv_finish": {
+   "type": "rewarded"
+  },
+  "rv_revive": {
+   "type": "rewarded"
+  },
+  "rv_daily_retry": {
+   "type": "rewarded"
+  },
+  "rv_free_coin": {
+   "type": "rewarded"
+  },
+  "rv_tool": {
+   "type": "rewarded"
+  },
+  "rv_life": {
+   "type": "rewarded"
+  },
+  "rv_wheel": {
+   "type": "rewarded"
+  },
+  "rv_signin_double": {
+   "type": "rewarded"
+  },
+  "int_level_end": {
+   "type": "interstitial"
+  },
+  "bn_result": {
+   "type": "banner"
+  }
+ },
+ "quietUntilLevel": 10,
+ "interstitial": {
+  "enabled": false,
+  "minLevel": 11,
+  "minSeconds": 60,
+  "minLevelsBetween": 0,
+  "skipAfterRewardedSeconds": 60,
+  "protectByDay": [
+   5,
+   2
+  ],
+  "cdByDay": [
+   180,
+   120
+  ]
+ }
+}

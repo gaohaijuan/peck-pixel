@@ -1,0 +1,52 @@
+{
+  "_comment": "主题表（docs/theme.md）：改完跑 ./run.sh theme 重画全部界面部件和占位图；运行时文字、背景、棋盘、粒子颜色也从这里取。光从左上来，影子落右下（shadow.dx、dy 不能是负的）",
+  "name": "sky",
+  "palette": {
+    "bgTop": "#66CCFF",
+    "bgBottom": "#2E7BEA",
+    "bgDeco": "#FFFFFF",
+    "board": "#203F86",
+    "boardEdge": "#142B60",
+    "cell": "#2C5099",
+    "panel": "#FFF8EA",
+    "panelEdge": "#E2C08E",
+    "panelInk": "#2D3E73",
+    "panelSub": "#8A7A63",
+    "inset": "#F4E6CC",
+    "hud": "#1A2F6B",
+    "hudInk": "#FFFFFF",
+    "outline": "#1D2B5E",
+    "shadow": "#0E1E4F",
+    "dim": "#0B1433",
+    "accent": "#FFD23F",
+    "gold": "#FFC21A",
+    "good": "#3DCB4A",
+    "bad": "#F2453A"
+  },
+  "buttons": {
+    "green": "#47D14B",
+    "blue": "#3B8CFF",
+    "yellow": "#FFB41F",
+    "red": "#FF5A47",
+    "gray": "#B4BFD0",
+    "purple": "#9D5CFF"
+  },
+  "rarity": {
+    "common": "#9FB2C8",
+    "uncommon": "#47C45A",
+    "rare": "#3B8CFF",
+    "epic": "#A55CFF",
+    "legend": "#FFB41F"
+  },
+  "pieces": ["#FF4757", "#2E9BFF", "#FFC21A", "#2FCB55", "#A259FF", "#FF7A12"],
+  "confetti": ["#FF4757", "#FFC21A", "#2FCB55", "#2E9BFF", "#A259FF", "#FF6FD8"],
+  "shape": {
+    "radius": 0.3,
+    "thick": 0.11,
+    "bevel": 0.06,
+    "shadow": { "blur": 0.13, "dx": 0.025, "dy": 0.07, "alpha": 0.32 },
+    "gradient": { "top": 0.16, "bottom": 0.14 },
+    "highlight": { "soft": 0.26, "dot": 0.7, "gloss": 0.42 }
+  },
+  "images": { "homeBg": "bg/home", "logo": "bg/title" }
+}

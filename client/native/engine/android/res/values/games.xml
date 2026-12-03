@@ -1,0 +1,4 @@
+<resources>
+    <!-- Play 游戏服务的项目 ID（云存档，tools/native/apply.mjs 按 game.json 的 android.playGamesAppId 生成） -->
+    <string name="game_services_project_id" translatable="false"></string>
+</resources>
