@@ -32,7 +32,7 @@ import { native, sys } from 'cc';
 import { AdResult, AGE_BANDS, AgeBand, Capability, PlatformBase, PurchaseResult, VibrateKind } from './platformBase';
 import { adUnits, legalUrl, loadPlatformConfig, PlatformConfig } from './platformConfig';
 
-const PREFIX = 'tengdabase.'; // 存档键前缀 = game.json 的 codeName + '.'（./run.sh check 会查两边一致）
+const PREFIX = 'antparade.'; // 存档键前缀 = game.json 的 codeName + '.'（./run.sh check 会查两边一致）
 
 const EV = {
   init: 'game.init',

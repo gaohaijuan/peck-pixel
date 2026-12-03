@@ -4,7 +4,7 @@ import { sys } from 'cc';
 import { AdResult, AgeBand, Capability, PlatformBase, Profile, PurchaseResult, RankEntry, VibrateKind, WindowRect } from './platformBase';
 import { legalUrl, loadPlatformConfig } from './platformConfig';
 
-const PREFIX = 'tengdabase.'; // 存档键前缀 = game.json 的 codeName + '.'（./run.sh check 会查两边一致）
+const PREFIX = 'antparade.'; // 存档键前缀 = game.json 的 codeName + '.'（./run.sh check 会查两边一致）
 
 /** 模拟广告页由界面层提供（平台层不碰界面）：Boot 启动时注入 */
 export interface MockAdView {

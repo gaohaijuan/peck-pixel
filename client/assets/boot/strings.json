@@ -2,7 +2,7 @@
  "zh_CN": {
   "BOOT_FAIL": "网络不太好，加载失败",
   "BOOT_HEALTH": "抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。\n适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",
-  "BOOT_NAME": "腾达底座",
+  "BOOT_NAME": "糖画小蚂蚁",
   "BOOT_RETRY": "重试",
   "BOOT_TIP_1": "把糖果拖到同色糖果下面",
   "BOOT_TIP_2": "一串挂满罐子的颜色就装满一罐",
@@ -16,7 +16,7 @@
  "en": {
   "BOOT_FAIL": "Couldn't load. Check your connection",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Ant Parade",
   "BOOT_RETRY": "Retry",
   "BOOT_TIP_1": "Drag a candy under a matching one",
   "BOOT_TIP_2": "Fill a string in its jar’s color to pack a jar",
@@ -30,7 +30,7 @@
  "zh_TW": {
   "BOOT_FAIL": "網路不太好，載入失敗",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "騰達底座",
+  "BOOT_NAME": "糖畫小螞蟻",
   "BOOT_RETRY": "重試",
   "BOOT_TIP_1": "把糖果拖到同色糖果下面",
   "BOOT_TIP_2": "一串掛滿罐子的顏色就裝滿一罐",
@@ -44,7 +44,7 @@
  "ja": {
   "BOOT_FAIL": "読み込めませんでした。通信を確認してね",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "アリのパレード",
   "BOOT_RETRY": "もう一度",
   "BOOT_TIP_1": "同じ色のキャンディの下へドラッグ",
   "BOOT_TIP_2": "瓶と同じ色でひもを埋めると1瓶完成",
@@ -58,7 +58,7 @@
  "ko": {
   "BOOT_FAIL": "불러오지 못했어요. 연결을 확인해 주세요",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "개미 퍼레이드",
   "BOOT_RETRY": "다시 시도",
   "BOOT_TIP_1": "같은 색 사탕 아래로 끌어 놓으세요",
   "BOOT_TIP_2": "병과 같은 색으로 줄을 채우면 한 병 완성",
@@ -72,7 +72,7 @@
  "de": {
   "BOOT_FAIL": "Laden fehlgeschlagen. Prüfe deine Verbindung",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Ameisenparade",
   "BOOT_RETRY": "Nochmal",
   "BOOT_TIP_1": "Zieh Bonbons unter die gleiche Farbe",
   "BOOT_TIP_2": "Füll eine Schnur in Glasfarbe – Glas voll!",
@@ -86,7 +86,7 @@
  "fr": {
   "BOOT_FAIL": "Échec du chargement. Vérifie ta connexion",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Parade des fourmis",
   "BOOT_RETRY": "Réessayer",
   "BOOT_TIP_1": "Glisse un bonbon sous un bonbon de même couleur",
   "BOOT_TIP_2": "Remplis un fil de la couleur du bocal !",
@@ -100,7 +100,7 @@
  "es": {
   "BOOT_FAIL": "No se pudo cargar. Revisa tu conexión",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Desfile de hormigas",
   "BOOT_RETRY": "Reintentar",
   "BOOT_TIP_1": "Arrastra un caramelo bajo otro del mismo color",
   "BOOT_TIP_2": "Llena un hilo del color del frasco",
@@ -114,7 +114,7 @@
  "pt": {
   "BOOT_FAIL": "Falha ao carregar. Verifique sua conexão",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Desfile das Formigas",
   "BOOT_RETRY": "Tentar de novo",
   "BOOT_TIP_1": "Arraste a bala para baixo de uma da mesma cor",
   "BOOT_TIP_2": "Encha um fio da cor do pote",
@@ -128,7 +128,7 @@
  "it": {
   "BOOT_FAIL": "Caricamento non riuscito. Controlla la connessione",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Parata di formiche",
   "BOOT_RETRY": "Riprova",
   "BOOT_TIP_1": "Trascina una caramella sotto una dello stesso colore",
   "BOOT_TIP_2": "Riempi un filo del colore del barattolo",
@@ -142,7 +142,7 @@
  "ru": {
   "BOOT_FAIL": "Не удалось загрузить. Проверь интернет",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Парад муравьёв",
   "BOOT_RETRY": "Повторить",
   "BOOT_TIP_1": "Тащи конфету под такую же",
   "BOOT_TIP_2": "Заполни нить цветом банки",
@@ -156,7 +156,7 @@
  "tr": {
   "BOOT_FAIL": "Yüklenemedi. Bağlantını kontrol et",
   "BOOT_HEALTH": "",
-  "BOOT_NAME": "Tengda Base",
+  "BOOT_NAME": "Karınca Geçidi",
   "BOOT_RETRY": "Tekrar dene",
   "BOOT_TIP_1": "Şekeri aynı renk şekerin altına sürükle",
   "BOOT_TIP_2": "Kavanoz rengindeki ipi doldur",

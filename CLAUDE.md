@@ -1,13 +1,21 @@
-# 腾达底座 v3 / Tengda Base
+# Ant Parade（中文名：糖画小蚂蚁）
 
-> 腾达游戏（郑州腾达游戏科技有限公司 / Tengda Games）的 Cocos 手游底座第 3 版。新游戏从这里开：步骤见 `docs/new-game.md`。
+> 像素画颜色排序解谜：每关一幅彩色方糖拼成的像素画，点托盘里的颜色盒放出同色蚂蚁，蚂蚁从画的边上往里一块一块把糖搬回家，搬空过关。
 >
-> - 来历：2026-12-01 从果园集市（Orchard Bazaar，`/home/dev/orca/projects/claude-work/star-ring-mobile`）抽出来。**代码、系统、特效**照果园（规则层、出题器、连击、庆祝、结算原样搬，参数不动）；**界面部件和手感**照糖果屋（Sweet Candy House / Sweet Triple）实测的参数，做成主题表默认值（`docs/theme.md` 第 5 节）
-> - 代号 `tengdabase`、名字「腾达底座 / Tengda Base」、包名 `com.tengdagames.placeholder`、AdMob 测试值、法律网址 PLACEHOLDER：全是占位，新游戏第 1 步换（`docs/new-game.md`）
-> - 默认玩法块 **sort**（排序：把元素挪到同色的盆下面，一根绳挂满自己颜色就收一盆，收够过关；果园 Flower Sort 的规则和关卡）；另有 **tapclear**（点消，最小模板，写新玩法照它）。规则层仍叫花和盆（`docs/01` 第 1–3 节），界面文案叫糖果、罐子、串
-> - 开发流程照用户层技能 game-studio-pipeline；本文件的规矩优先
+> - **0.3.0 起基于腾达底座 v3**（scaffold `5d7f20c`，2026-12-03 用户定）：0.2.x 是自写 Canvas 引擎，红米上卡顿发烫、关卡画从 Twemoji 缩出来「颜色丑爆了」，整体换底座。旧代码、规则、机器人、出题器、关卡源文件、文档都在 `legacy/` 当参考（`legacy/PAUSED.md` 是暂停时的状态），**不进包、不再维护**。
+> - 身份：代号 `antparade`，商店名「Ant Parade: Pixel Sort Puzzle」，包名 `com.tengdagames.antparade`（开发包 `.qa`），法律页 slug `antparade`。首发只上 Google Play（0.2.7 / versionCode 207 在内部测试轨道，正式版没建）。
+> - 玩法块 **`antsort`**（`game/antsort/`，规则见 `docs/01` 第 1–3 节）；底座自带的 `sort`、`tapclear` 只留作对照，接好后删掉。
+> - 下面是底座的规矩，本作照办；旧 `legacy/CLAUDE.md` 和底座冲突的以底座为准，差别记在本节末尾。
 
-竖屏休闲手游。一个仓库、一个主干出两端：Android 上 **Google Play**，iOS 上 **App Store**，都只上海外。外壳（界面、外围系统、平台层、打包、工具、文档）定版，新游戏只换**玩法块、主题表和图、数值、文案、身份**。
+**本作额外的规矩（从 0.2.x 带过来、用户定过的）**
+- 玩法不变：点颜色盒 → 蚂蚁从画的边上往里搬；5 个窝 + 2 个看广告解锁的窝；托盘 4 列、只能拿最前排；问号盒、连体盒、冰块（`docs/01` 第 1–3 节）。
+- 画面：像素格画成一颗颗凸起的方糖，外轮廓纯黑，颜色鲜亮、黑要纯黑；界面是上漆彩绘木头的风格（`legacy/docs/art/style.md`、`legacy/docs/art/level-art-standard.md`）。质感对标 Colony Flow。
+- 关卡画按 `docs/level-art.md`：Codex 出平涂总图 → `client/tools/art/pixel_sheet.py` 转格子；**不再从 Twemoji 缩**。部分 0.2.x 的画是 Twemoji 改编（CC-BY 4.0），只在 `legacy/` 里，进包的画都是新画的。
+- 不要用参考原型（「蚂蚁搬画」）的任何素材、关卡数据或代码；只借鉴玩法类型。
+- 年龄和广告（规则 C）：三档年龄题，答之前不启动 SDK；未满 18 一律 CHILD+G、UMP 带 TFUA、不收统计和崩溃报告。底座平台层已有，不另写。
+- 性能：静止画面不重画；红米上帧时 p90 ≤ 17ms（0.2.7 卡顿的教训，`legacy/PAUSED.md`）。
+- 版本号：`game.json` 的 `version` 是唯一来源，从 0.3.0 起每出一个给用户的试玩版加一个子版本，x.y.9 之后是 x.(y+1).0。
+- 冲突处（以底座为准）：旧版「只有英文界面」→ 底座 12 种语言；旧版「只画在一张画布上、不用 DOM」→ Cocos 节点；旧版命令 `npm run …` → `./run.sh …`。
 
 ## 文档索引（动手前先读对应文档）
 
