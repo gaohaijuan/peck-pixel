@@ -141,3 +141,28 @@
 ## 第 03 批（2026-12-03 派给项目美术师 Codex；提示词 art/prompts/levels/figures_03.prompt.txt，风格锚图 = 第 02 批）
 难关补货：前 4 个是第 02 批退回的重画，后 12 个是大物件。每个造型在提示词里逐个写了外沿颜色和藏色（上面「出图单必备条款」第 4 条）。
 1 lemonade_stand_v2 · 2 cake_palace_v2 · 3 donut_shop_v2 · 4 sweets_cupboard_v2（门改红）· 5 sweet_shop_house · 6 candy_cottage · 7 candy_clock_tower · 8 candy_windmill · 9 sweet_bus · 10 candy_tram · 11 sundae_boat · 12 candy_floss_stand · 13 cake_slice · 14 chocolate_box · 15 gumball_tower · 16 cupcake_van
+
+### 第 03 批验收（2026-12-03，Claude 自己验收；三个数按关卡用的格数量）
+
+逐个写藏色这条起作用了：16 个里 7 个够难关，只退回 1 个。全部认得出。
+
+| # | 造型 | 用哪个格数 | 最大色 | 藏色 | 碎块 | 用在哪档 | 说明 |
+|---|---|---|---|---|---|---|---|
+| 1 | lemonade_stand_v2 | 20–28 | 31–35% | 3 | 2 | **难关** | 壶和杯子是实心块了 |
+| 2 | cake_palace_v2 | 24 / 28 | 49–50% | 2 | 0 | 放松 | 粉墙占一半，降档 |
+| 3 | donut_shop_v2 | 24 / 28 | 24–25% | 5 | 0–2 | **难关 / 超难** | 20 格碎块 5，别用 |
+| 4 | sweets_cupboard_v2 | 24 | 31% | 5 | 2 | **难关** | 门改红后够难关了 |
+| 5 | sweet_shop_house | — | 27–29% | 4 | 7–9 | ✗ 退回 | 橱窗里两根螺旋棒棒糖转出来全是碎块：改成两颗实心圆糖（一色一颗），不画螺旋 |
+| 6 | candy_cottage | 24 / 28 | 32–33% | 4 | 4 | 普通（差一个碎块到难关） | |
+| 7 | candy_clock_tower | 20–28 | 40–41% | 2 | 0–1 | 普通 | 蓝墙偏多 |
+| 8 | candy_windmill | 24 / 28 | 39–41% | 2 | 3–4 | 普通 | 20 格碎块 8 |
+| 9 | sweet_bus | 28 | 36% | 3 | 0 | 普通 | 差 1 个点到难关 |
+| 10 | candy_tram | 20–28 | 28–30% | 3 | 0–3 | **难关** | |
+| 11 | sundae_boat | 20–28 | 32–33% | 2 | 0 | **难关** | |
+| 12 | candy_floss_stand | 24 / 28 | 37% | 2 | 2 | 普通 | |
+| 13 | cake_slice | 20 / 24 | 34–35% | 3 | 0 | **难关** | 夹心层次正是想要的「打穿外壳露出芯」 |
+| 14 | chocolate_box | 20–28 | 36–38% | 5 | 2–3 | 普通 | 红边略多 |
+| 15 | gumball_tower | 28 | 36% | 6 | 1 | 普通 | 24 格碎块 5 |
+| 16 | cupcake_van | 24 / 28 | 29–30% | 3 | 0 | **难关** | |
+
+**难关能用的现在一共 10 个**：ice_cream_truck、sweet_stall_v2、ice_cream_parlour、lemonade_stand_v2、donut_shop_v2、sweets_cupboard_v2、candy_tram、sundae_boat、cake_slice、cupcake_van。
