@@ -360,7 +360,9 @@
   "IAP_RESTORE_FAIL": "暂时连不上商店，请稍后再试",
   "H_REVIVE_FREE": "免费复活",
   "RETRY_GIFT_TITLE": "送你一个道具",
-  "RETRY_GIFT_LINE": "再试一次！格子快满的时候用上它"
+  "RETRY_GIFT_LINE": "再试一次！格子快满的时候用上它",
+  "UI_LOSE_NESTS": "蚁窝挤满了",
+  "REVIVE_NEST": "多开一个窝"
  },
  "en": {
   "AGE_TITLE": "Your Age",
@@ -723,7 +725,9 @@
   "IAP_RESTORE_FAIL": "Can't reach the store. Try again later",
   "H_REVIVE_FREE": "Free Revive",
   "RETRY_GIFT_TITLE": "A Little Help",
-  "RETRY_GIFT_LINE": "Try again! Use it when your slots are almost full"
+  "RETRY_GIFT_LINE": "Try again! Use it when your slots are almost full",
+  "UI_LOSE_NESTS": "The nests are full",
+  "REVIVE_NEST": "+1 nest"
  },
  "zh_TW": {
   "AGE_TITLE": "你的年齡",
@@ -1086,7 +1090,9 @@
   "IAP_RESTORE_FAIL": "暫時連不上商店，請稍後再試",
   "H_REVIVE_FREE": "免費復活",
   "RETRY_GIFT_TITLE": "送你一個道具",
-  "RETRY_GIFT_LINE": "再試一次！格子快滿的時候用上它"
+  "RETRY_GIFT_LINE": "再試一次！格子快滿的時候用上它",
+  "UI_LOSE_NESTS": "蟻窩擠滿了",
+  "REVIVE_NEST": "多開一個窩"
  },
  "ja": {
   "AGE_TITLE": "あなたの年齢",
@@ -1449,7 +1455,9 @@
   "IAP_RESTORE_FAIL": "ストアに接続できません。後でお試しください",
   "H_REVIVE_FREE": "無料で復活",
   "RETRY_GIFT_TITLE": "プレゼント",
-  "RETRY_GIFT_LINE": "もう一回！マスが埋まりそうな時に使ってね"
+  "RETRY_GIFT_LINE": "もう一回！マスが埋まりそうな時に使ってね",
+  "UI_LOSE_NESTS": "巣がいっぱい！",
+  "REVIVE_NEST": "巣を1つ追加"
  },
  "ko": {
   "AGE_TITLE": "나이 선택",
@@ -1812,7 +1820,9 @@
   "IAP_RESTORE_FAIL": "스토어에 연결할 수 없어요. 나중에 다시 시도해 주세요",
   "H_REVIVE_FREE": "무료 부활",
   "RETRY_GIFT_TITLE": "선물이에요",
-  "RETRY_GIFT_LINE": "다시 해 봐요! 칸이 꽉 차기 전에 써 보세요"
+  "RETRY_GIFT_LINE": "다시 해 봐요! 칸이 꽉 차기 전에 써 보세요",
+  "UI_LOSE_NESTS": "개미굴이 꽉 찼어요",
+  "REVIVE_NEST": "개미굴 +1"
  },
  "de": {
   "AGE_TITLE": "Dein Alter",
@@ -2175,7 +2185,9 @@
   "IAP_RESTORE_FAIL": "Store nicht erreichbar. Später erneut versuchen",
   "H_REVIVE_FREE": "Gratis weiter",
   "RETRY_GIFT_TITLE": "Kleine Hilfe",
-  "RETRY_GIFT_LINE": "Nochmal! Nutze es, wenn die Plätze fast voll sind"
+  "RETRY_GIFT_LINE": "Nochmal! Nutze es, wenn die Plätze fast voll sind",
+  "UI_LOSE_NESTS": "Die Nester sind voll",
+  "REVIVE_NEST": "+1 Nest"
  },
  "fr": {
   "AGE_TITLE": "Ton âge",
@@ -2538,7 +2550,9 @@
   "IAP_RESTORE_FAIL": "Boutique injoignable. Réessaie plus tard",
   "H_REVIVE_FREE": "Reprise gratuite",
   "RETRY_GIFT_TITLE": "Petit coup de pouce",
-  "RETRY_GIFT_LINE": "Réessaie ! Utilise-le quand les cases sont presque pleines"
+  "RETRY_GIFT_LINE": "Réessaie ! Utilise-le quand les cases sont presque pleines",
+  "UI_LOSE_NESTS": "Les nids sont pleins",
+  "REVIVE_NEST": "+1 nid"
  },
  "es": {
   "AGE_TITLE": "Tu edad",
@@ -2901,7 +2915,9 @@
   "IAP_RESTORE_FAIL": "No hay conexión con la tienda. Inténtalo luego",
   "H_REVIVE_FREE": "Revivir gratis",
   "RETRY_GIFT_TITLE": "Una ayudita",
-  "RETRY_GIFT_LINE": "¡Otra vez! Úsalo cuando los huecos estén casi llenos"
+  "RETRY_GIFT_LINE": "¡Otra vez! Úsalo cuando los huecos estén casi llenos",
+  "UI_LOSE_NESTS": "¡Los nidos están llenos!",
+  "REVIVE_NEST": "+1 nido"
  },
  "pt": {
   "AGE_TITLE": "Sua idade",
@@ -3264,7 +3280,9 @@
   "IAP_RESTORE_FAIL": "Loja indisponível. Tente mais tarde",
   "H_REVIVE_FREE": "Reviver grátis",
   "RETRY_GIFT_TITLE": "Uma ajudinha",
-  "RETRY_GIFT_LINE": "Tente de novo! Use quando as vagas estiverem quase cheias"
+  "RETRY_GIFT_LINE": "Tente de novo! Use quando as vagas estiverem quase cheias",
+  "UI_LOSE_NESTS": "Os ninhos estão cheios",
+  "REVIVE_NEST": "+1 ninho"
  },
  "it": {
   "AGE_TITLE": "La tua età",
@@ -3627,7 +3645,9 @@
   "IAP_RESTORE_FAIL": "Store non raggiungibile. Riprova più tardi",
   "H_REVIVE_FREE": "Riprova gratis",
   "RETRY_GIFT_TITLE": "Un aiutino",
-  "RETRY_GIFT_LINE": "Riprova! Usalo quando i posti sono quasi pieni"
+  "RETRY_GIFT_LINE": "Riprova! Usalo quando i posti sono quasi pieni",
+  "UI_LOSE_NESTS": "I nidi sono pieni",
+  "REVIVE_NEST": "+1 nido"
  },
  "ru": {
   "AGE_TITLE": "Ваш возраст",
@@ -3990,7 +4010,9 @@
   "IAP_RESTORE_FAIL": "Магазин недоступен. Попробуйте позже",
   "H_REVIVE_FREE": "Бесплатно",
   "RETRY_GIFT_TITLE": "Небольшая помощь",
-  "RETRY_GIFT_LINE": "Ещё раз! Используй, когда места почти заняты"
+  "RETRY_GIFT_LINE": "Ещё раз! Используй, когда места почти заняты",
+  "UI_LOSE_NESTS": "Гнёзда заполнены",
+  "REVIVE_NEST": "+1 гнездо"
  },
  "tr": {
   "AGE_TITLE": "Yaşın",
@@ -4353,6 +4375,8 @@
   "IAP_RESTORE_FAIL": "Mağazaya ulaşılamıyor. Sonra tekrar dene",
   "H_REVIVE_FREE": "Ücretsiz canlan",
   "RETRY_GIFT_TITLE": "Küçük bir yardım",
-  "RETRY_GIFT_LINE": "Tekrar dene! Yerler dolmak üzereyken kullan"
+  "RETRY_GIFT_LINE": "Tekrar dene! Yerler dolmak üzereyken kullan",
+  "UI_LOSE_NESTS": "Yuvalar doldu",
+  "REVIVE_NEST": "+1 yuva"
  }
 }

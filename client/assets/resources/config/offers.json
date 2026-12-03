@@ -1,7 +1,7 @@
 {
   "_comment": "内购商品（CLAUDE.md 第 11 条、docs/01 第 4.22 节）。id = 两端商店的商品 ID，一经上线永远不改（内容、价格可以改）；usd = 商店没回价格时显示的参考价（真实价格以商店回的本地价为准）。live = 正式包卖不卖：首版只卖去广告，留存达标再打开金币包、新手礼包、失败礼包；开发版（./run.sh）全部显示，看版式。from = 第几关起出现；once = 只能买一次；badge = 角标（best 最划算、popular 最受欢迎）。数量和价格是底座草案（照喷喷小龙 2026-12-02），新游戏按自己的经济用 eco-sim 算账、用户确认后再定；礼包里的道具 id 要在 economy.json 的 skills.order 里（offers.test.ts 查）",
   "offers": [
-    { "id": "starter_pack", "kind": "bundle", "name": "OFFER_STARTER", "usd": 1.99, "consumable": false, "once": true, "from": 8, "live": false, "coins": 1500, "skills": { "undo": 2, "hint": 2, "rope": 2 }, "badge": "best" },
+    { "id": "starter_pack", "kind": "bundle", "name": "OFFER_STARTER", "usd": 1.99, "consumable": false, "once": true, "from": 8, "live": false, "coins": 1500, "skills": { "undo": 3, "hint": 3 }, "badge": "best" },
     { "id": "no_ads", "kind": "noads", "name": "OFFER_NO_ADS", "usd": 3.99, "consumable": false, "once": true, "from": 1, "live": true, "noAds": true },
     { "id": "coins_t1", "kind": "coins", "name": "OFFER_COINS", "usd": 1.99, "consumable": true, "from": 1, "live": false, "coins": 1000 },
     { "id": "coins_t2", "kind": "coins", "name": "OFFER_COINS", "usd": 4.99, "consumable": true, "from": 1, "live": false, "coins": 2800, "badge": "popular" },
@@ -9,6 +9,6 @@
     { "id": "coins_t4", "kind": "coins", "name": "OFFER_COINS", "usd": 19.99, "consumable": true, "from": 1, "live": false, "coins": 13000 },
     { "id": "coins_t5", "kind": "coins", "name": "OFFER_COINS", "usd": 49.99, "consumable": true, "from": 1, "live": false, "coins": 36000 },
     { "id": "coins_t6", "kind": "coins", "name": "OFFER_COINS", "usd": 99.99, "consumable": true, "from": 1, "live": false, "coins": 80000, "badge": "best" },
-    { "id": "fail_pack", "kind": "fail", "name": "OFFER_FAIL", "usd": 4.99, "consumable": true, "from": 35, "live": false, "coins": 2000, "skills": { "undo": 1, "hint": 1, "rope": 1 }, "revive": true }
+    { "id": "fail_pack", "kind": "fail", "name": "OFFER_FAIL", "usd": 4.99, "consumable": true, "from": 35, "live": false, "coins": 2000, "skills": { "undo": 2, "hint": 1 }, "revive": true }
   ]
 }

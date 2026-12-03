@@ -2,7 +2,7 @@
 //   ui/skin   按钮、面板、弹窗、格子、条、开关、图标键、白色图标（程序画的立体部件）
 //   ui/kit    粒子和特效用的白图
 //   ui/icon   金币、生命、星星、宝箱、入口……（占位：新游戏换成 Codex 出的图，尺寸和键名照这里）
-//   ui/game   玩法块的图：排序玩法 s_*（svg/sort.ts）、点消示例 p_*（换玩法时一起换）
+//   ui/game   玩法块的图：蚂蚁搬糖 a_*（svg/antsort.ts）、排序玩法 s_*（svg/sort.ts）、点消示例 p_*（换玩法时一起换）
 //   ui/decor  布置小空间的房间背景和物件（config/decor.json，一个物件一张透明 PNG；svg/decor.ts）
 //   ui/bg、card、boot  背景、收藏卡、吉祥物、Logo（占位）
 // 写完更新九宫格边距（tools/art/slices_skin.json）、影子边（config/skin.json）、.meta，记一个戳（tools/art/theme.stamp）。
@@ -21,6 +21,7 @@ import { resetIds } from './svg/material';
 import { skinPieces, type Piece } from './svg/pieces';
 import { sortPieces } from './svg/sort';
 import { decorPieces } from './svg/decor';
+import { antPieces } from './svg/antsort';
 import type { DecorConfig } from '../../assets/scripts/core/config';
 
 const CLIENT = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -32,7 +33,7 @@ const SLICES = join(CLIENT, 'tools/art/slices_skin.json');
 const SKIN_META = join(RES, 'config/skin.json');
 const FONT = join(CLIENT, 'assets/boot/game.ttf');
 /** 画法改了就加一，戳跟着变，check 会提醒重画 */
-const GENERATOR = 5;
+const GENERATOR = 6;
 /** 这些目录里的图全是本工具画的：重画前先清掉旧图（.meta 按路径算 UUID，重画后不变） */
 const OWNED = ['ui/skin', 'ui/kit', 'ui/icon', 'ui/game', 'ui/bg', 'ui/bg/thumb', 'card', ...decorTable().spaces.map((s) => `ui/decor/${s.id}`)];
 /** 调色板压缩（256 色）：图标、卡面、白图；部件和棋子有大块渐变，保持真彩 */
@@ -99,7 +100,7 @@ export function allPieces(t: Theme): Piece[] {
   resetIds();
   const { ids, rarity } = cardIds();
   const font = 'GameFont, Inter, DejaVu Sans, sans-serif';
-  return [...skinPieces(t), ...iconPieces(t), ...cardPieces(t, ids, (id) => rarity.get(id) ?? 'common'), ...digitPieces(t, font), ...scenePieces(t, gameTitle(), font, chapterIds()), ...piecePieces(t), ...(sortKinds().length ? sortPieces(t, sortKinds()) : []), ...decorPieces(t, decorTable())];
+  return [...skinPieces(t), ...iconPieces(t), ...cardPieces(t, ids, (id) => rarity.get(id) ?? 'common'), ...digitPieces(t, font), ...scenePieces(t, gameTitle(), font, chapterIds()), ...piecePieces(t), ...(sortKinds().length ? sortPieces(t, sortKinds()) : []), ...decorPieces(t, decorTable()), ...(existsSync(join(RES, 'config/game/antsort')) ? antPieces(t) : [])];
 }
 
 export function stampOf(themeText: string): string {

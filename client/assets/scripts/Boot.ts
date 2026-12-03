@@ -4,7 +4,7 @@
 import { _decorator, Camera, Canvas, Color, Component, Game, Label, Layers, Node, ResolutionPolicy, UITransform, Widget, director, dynamicAtlasManager, game, macro, profiler, tween, view } from 'cc';
 import { DEBUG } from 'cc/env';
 // 玩法块：换玩法 = 换这一行 import（docs/gameplay-block.md）
-import { gameplay } from './game/sort/index';
+import { gameplay } from './game/antsort/index';
 import { PlayPage } from './pages/play';
 import { ResultPage } from './pages/result';
 import { HomePage } from './pages/home';

@@ -53,7 +53,7 @@
    },
    {
     "kind": "skill",
-    "id": "rope",
+    "id": "undo",
     "amount": 1,
     "weight": 20
    }
@@ -61,21 +61,15 @@
  },
  "toolAdGrant": {
   "undo": 1,
-  "hint": 1,
-  "rope": 1,
-  "fill": 1
+  "hint": 1
  },
  "toolStart": {
   "undo": 0,
-  "hint": 0,
-  "rope": 0,
-  "fill": 0
+  "hint": 0
  },
  "toolPrice": {
   "undo": 400,
-  "hint": 400,
-  "rope": 1200,
-  "fill": 1200
+  "hint": 400
  },
  "toolMaxFree": 2,
  "toolMaxFreeById": {
@@ -123,10 +117,8 @@
   "until": 5,
   "freeRevive": true,
   "gift": [
-   "rope",
    "undo",
-   "hint",
-   "fill"
+   "hint"
   ]
  },
  "doubleCoins": {
@@ -188,7 +180,7 @@
    {
     "weight": 20,
     "tools": {
-     "rope": 1
+     "undo": 1
     }
    },
    {
@@ -291,12 +283,7 @@
   "adDaily": 5
  },
  "skills": {
-  "order": [
-   "undo",
-   "hint",
-   "rope",
-   "fill"
-  ],
+  "order": ["undo", "hint"],
   "grantOnUnlock": 1,
   "freePerDay": 1,
   "freeDaily": 1,
@@ -460,7 +447,7 @@
     "id": "skill",
     "goal": 1,
     "points": 20,
-    "feature": "skill_rope"
+    "feature": "skill_undo"
    },
    {
     "id": "daily",
@@ -540,8 +527,6 @@
   "wheel": 10,
   "tasks": 11,
   "daily": 20,
-  "skill_rope": 5,
-  "skill_fill": 7,
   "challenge": 99999,
   "endless": 99999,
   "decor": 6

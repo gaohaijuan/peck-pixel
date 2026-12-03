@@ -9,6 +9,7 @@
 
 | 玩法块 | 位置 | 用途 |
 |---|---|---|
+| **`antsort` 蚂蚁搬糖（本作，Boot 登记的就是它）** | `game/antsort/`（规则 `rules/` 纯逻辑、场地 `view.ts`）、`config/game/antsort/`、出题 `tools/level/antsort/gen.ts`、图 `tools/art/svg/antsort.ts` | 0.2.x 的规则、机器人、出题器搬来（`legacy/src/core`、`legacy/src/gen`），规则见 `docs/01` 第 1–3 节；底座的 sort、tapclear 下面两行只留作对照，接完首页等页面后删 |
 | `sort` 排序（**默认**） | `client/assets/scripts/game/sort/`、`core/sort/`、`config/game/sort/` | 果园 Flower Sort 的规则、出题器、160 关的出题参数、场地和手感原样搬来（只改了 import 和类型）。规则见 `docs/01` 第 1–3 节，发行关卡顺序见 `docs/campaign-sort-order.md` |
 | `tapclear` 点消（模板） | `game/tapclear/`、`config/game/tapclear/` | 最小的完整玩法块（点同色块消除、步数、目标、炸弹、木箱、30 关），**照它写新玩法**；不再加新功能 |
 

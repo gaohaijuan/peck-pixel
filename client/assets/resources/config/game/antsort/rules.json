@@ -1,0 +1,15 @@
+{
+  "_comment": "蚂蚁搬糖的规则数值（docs/01 第 1–3 节；规则层 game/antsort/rules/ 读，局内、机器人、出题器共用同一份，机器人测出来的就是玩家玩到的）。改了出题会变：rules/index.ts 的 version 加一，./run.sh level-gen 重出",
+  "tickHz": 60,
+  "slots": 5,
+  "adSlots": 2,
+  "trayCols": 4,
+  "trayVisibleRows": 3,
+  "dispatchTicks": 9,
+  "pickDelayTicks": 14,
+  "speed": 13,
+  "gateWalk": 3,
+  "biteTicks": 5,
+  "undoDepth": 6,
+  "barrageShots": 12
+}
