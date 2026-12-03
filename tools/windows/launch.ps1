@@ -1,6 +1,6 @@
 ﻿# 启动桌面试玩：本机 127.0.0.1 起一个静态网页服务（没有就起），用 Edge / Chrome 的应用窗口打开。
 # start.bat 调它；--real 按真实存档进度玩，不带是试玩模式（金币、技能加满，所有关能点开；两种存档分开）。
-param([switch]$Real, [switch]$ServerOnly, [int]$Port = 8766)
+param([switch]$Real, [switch]$ServerOnly, [int]$Port = 8786)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $web = Join-Path $root 'web'

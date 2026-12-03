@@ -1,12 +1,12 @@
 ﻿# 桌面试玩包（Windows）：构建网页版 → 放进试玩目录 → 更新桌面快捷方式（文件名带版本号）。
 # 由 Windows Codex 按任务单运行（用户层技能 game-studio-pipeline：打包交给 Codex 跑既定脚本）。
-# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File tools\windows\build-web-play.ps1 [-Ref origin/main] [-PlayRoot C:\work\orchard-play] [-NoShortcut]
+# 用法：powershell -NoProfile -ExecutionPolicy Bypass -File tools\windows\build-web-play.ps1 [-Ref origin/main] [-PlayRoot C:\work\antparade-play] [-NoShortcut]
 # 只读仓库：构建前切到 -Ref 的分离提交，构建完还原 Cocos 写过的 .meta，不提交、不推送。
 param(
     [string]$Ref = 'origin/main',
-    [string]$PlayRoot = 'C:\work\orchard-play',
+    [string]$PlayRoot = 'C:\work\antparade-play',
     [string]$Engine = 'C:\ProgramData\cocos\editors\Creator\3.8.8\CocosCreator.exe',
-    [int]$Port = 8766,
+    [int]$Port = 8786,
     # 只验证构建、不碰桌面快捷方式（调脚本时用）
     [switch]$NoShortcut
 )
