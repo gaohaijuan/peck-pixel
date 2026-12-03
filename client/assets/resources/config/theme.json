@@ -38,7 +38,7 @@
     "epic": "#B07BEF",
     "legend": "#FFB52E"
   },
-  "pieces": ["#FA3449", "#3786FF", "#FFD423", "#3FC458", "#A957EA", "#FF9025"],
+  "pieces": ["#F2283C", "#FF8A1A", "#FFD21F", "#9BDB2E", "#20B84A", "#22CCE0", "#2F7BFF", "#8E44EC", "#FF7EC0", "#FFF1D6", "#8A4B24", "#000000"],
   "confetti": ["#FF4F8B", "#FFD23F", "#7CC84A", "#4DA8F2", "#B07BEF", "#FF9A3C"],
   "shape": {
     "radius": 0.42,

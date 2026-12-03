@@ -24,7 +24,7 @@
 | | `accent`、`gold`、`good`、`bad` | 强调（金币数、标题）、金色、好 / 坏（对勾、红点） |
 | `buttons` | `green` `blue` `yellow` `red` `gray` `purple` | 按钮顶面色；侧面、字影自动加深 |
 | `rarity` | `common` … `legend` | 收藏卡框、开箱光 |
-| `pieces` | 6 个颜色 | 玩法元素的占位色（排序的糖果、点消的方块），目标图标、粒子也用 |
+| `pieces` | 6 个颜色（本作 12 个：关卡方糖色，见 `art/briefs/level_figures.md`，最后一个纯黑是轮廓色） | 玩法元素的占位色（排序的糖果、点消的方块），目标图标、粒子也用 |
 | `confetti` | 6 个颜色 | 过关彩纸 |
 | `shape` | `radius` | 圆角 = 高 × radius（0.5 = 圆头药丸） |
 | | `thick` | 下沿厚度 = 高 × thick（按下时顶面沉下去这么多） |
