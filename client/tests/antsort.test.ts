@@ -211,3 +211,13 @@ test('规则层接口：读写原样、机器人可复现、参考解能重放�
     assert.ok(r.progress >= 0 && r.progress <= 1);
   }
 });
+
+test('画面：画框底色和每种方糖色都分得清（RGB 距离 ≥ 60，搬空以后奶白、黄的糖不会糊进底色）', async () => {
+  const { BED } = await import('../tools/art/svg/antsort');
+  const theme = JSON.parse(readFileSync(new URL('../assets/resources/config/theme.json', import.meta.url), 'utf8')) as { pieces: string[] };
+  const rgb = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  for (const p of theme.pieces) {
+    const d = Math.hypot(...rgb(p).map((v, i) => v - rgb(BED)[i]));
+    assert.ok(d >= 60, `方糖色 ${p} 和画框底色 ${BED} 只差 ${Math.round(d)}`);
+  }
+});
