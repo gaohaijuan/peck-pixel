@@ -1,12 +1,11 @@
 // 蚂蚁搬糖的玩法块入口（docs/gameplay-block.md）：实现 ui/gameHost.ts 的 GameplayModule，Boot 里一行登记。
 // 规则 rules/（纯逻辑）、场地 view.ts、图 ui/game/a_*（tools/art/svg/antsort.ts 程序画）、数值 config/game/antsort/。
-import { Node } from 'cc';
+import { Node, Sprite } from 'cc';
 import { App } from '../../services/app';
 import * as fx from '../../ui/fx';
 import type { GameplayModule } from '../../ui/gameHost';
 import { at, box, img } from '../../ui/kit';
 import { pieceColor } from '../../ui/theme';
-import { Sprite } from 'cc';
 import { setRuleConfig, type RuleConfig } from './rules/config';
 import { rules, saveCodec } from './rules/index';
 import type { AntLevel } from './rules/types';

@@ -106,29 +106,39 @@ export class AntField implements GameView {
     return this.g.board;
   }
 
-  /** 画框（含一圈跑道）占上面 picShare，下面依次是门洞、窝、托盘 */
+  /** 从下往上：托盘（固定高）、窝，剩下的给画框（含一圈跑道）；地方不够时盒子和窝一起按比例缩 */
   private layout(): void {
     const a = this.host.area;
     const T = this.T;
+    const vis = rc().trayVisibleRows;
+    const trayH0 = vis * T.boxH + (vis - 1) * T.rowGap + T.boxH * 0.35;
+    const nestH0 = T.nestS * 1.2;
+    this.ui = Math.min(1, (a.h * (1 - T.picShare)) / (trayH0 + nestH0), a.w / (rc().trayCols * (T.boxW + T.boxGap)));
+    const trayH = trayH0 * this.ui;
+    const nestH = nestH0 * this.ui;
+    const bottom = -a.h / 2;
+    this.trayTop = bottom + trayH;
+    this.nestY = this.trayTop + nestH / 2;
+    const picTop = a.h / 2;
+    const picBottom = this.trayTop + nestH;
+    const picH = picTop - picBottom;
     const cols = this.b.w + 2;
     const rows = this.b.h + 2;
-    const picH = a.h * T.picShare;
     const border = T.frameK;
-    this.cell = Math.floor(Math.min(T.cellMax, a.w / (cols + border * 2), picH / (rows + border * 2)));
+    this.cell = Math.max(8, Math.floor(Math.min(T.cellMax, a.w / (cols + border * 2), picH / (rows + border * 2 + 0.8))));
     const k = this.cell;
     const frameH = (rows + border * 2) * k;
-    const top = a.h / 2 - Math.max(0, (picH - frameH) / 2);
+    // 画框在剩下的地方里靠下放（门洞挨着窝），上面空出来的给顶栏留呼吸
+    const frameTop = picBottom + k * 0.8 + frameH;
     // 跑道格 (x=-1, y=-1) 的中心
-    this.ox = -((cols - 1) / 2) * k - k;
-    this.oy = top - border * k - k / 2 + k;
-    const gateIdx = this.b.gate;
-    const g = this.cellPos(gateIdx);
+    this.ox = -((cols - 1) / 2) * k;
+    this.oy = frameTop - border * k - k / 2;
+    const g = this.cellPos(this.b.gate);
     this.gatePos = { x: g.x, y: g.y - k * (border + 0.6) };
-    const nestY = top - frameH - T.nestS * 0.75;
-    this.trayTop = nestY - T.nestS * 0.65;
-    this.nestY = nestY;
   }
 
+  /** 盒子、窝的缩放（地方不够时 < 1） */
+  private ui = 1;
   private nestY = 0;
 
   /** 画板下标 → 场地坐标（跑道格也能算） */
@@ -173,7 +183,7 @@ export class AntField implements GameView {
     this.nestPos = [];
     const locked = rc().adSlots - this.g.adSlots;
     const total = this.g.slotCap + locked;
-    const s = this.T.nestS;
+    const s = this.T.nestS * this.ui;
     const gap = Math.min(s * 1.08, (this.host.area.w - s) / Math.max(1, total - 1));
     const left = Math.ceil(locked / 2);
     for (let i = 0; i < total; i++) {
@@ -189,7 +199,8 @@ export class AntField implements GameView {
   private trayPos(col: number, row: number): { x: number; y: number } {
     const T = this.T;
     const n = rc().trayCols;
-    return { x: (col - (n - 1) / 2) * (T.boxW + T.boxGap), y: this.trayTop - T.boxH / 2 - row * (T.boxH + T.rowGap) };
+    const u = this.ui;
+    return { x: (col - (n - 1) / 2) * (T.boxW + T.boxGap) * u, y: this.trayTop - (T.boxH / 2 + row * (T.boxH + T.rowGap)) * u };
   }
 
   // ---------------------------------------------------------------- 盒子
@@ -211,12 +222,12 @@ export class AntField implements GameView {
       col.forEach((cr, r) => {
         if (r >= vis) return;
         const p = this.trayPos(ci, r);
-        want.set(cr.id, { cr, x: p.x, y: p.y, scale: 1 });
+        want.set(cr.id, { cr, x: p.x, y: p.y, scale: this.ui });
       }),
     );
     this.g.slots.forEach((cr, si) => {
       const p = this.nestPos[si] ?? this.nestPos[this.nestPos.length - 1];
-      want.set(cr.id, { cr, x: p.x, y: p.y + this.T.nestS * 0.08, scale: (this.T.nestS * 0.92) / this.T.boxW });
+      want.set(cr.id, { cr, x: p.x, y: p.y + this.T.nestS * this.ui * 0.08, scale: (this.T.nestS * this.ui * 0.92) / this.T.boxW });
     });
     for (const [id, cn] of this.crates) {
       if (want.has(id)) continue;
@@ -280,7 +291,7 @@ export class AntField implements GameView {
         l = text(this.layerCrates, '', 28);
         this.moreLabels[ci] = l;
         const p = this.trayPos(ci, vis);
-        at(l.node, p.x, p.y + this.T.boxH * 0.3);
+        at(l.node, p.x, p.y + this.T.boxH * this.ui * 0.3);
       }
       l.string = extra > 0 ? `+${extra}` : '';
     });
@@ -377,9 +388,6 @@ export class AntField implements GameView {
         }
         return false;
       }
-      case 'won':
-        feedback('win', 1, this.host.stage);
-        return false;
       default:
         return false;
     }
